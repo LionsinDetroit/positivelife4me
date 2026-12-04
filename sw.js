@@ -2,9 +2,15 @@
 const CACHE="pl4m-v10";
 const CORE=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE).then(()=>c.add("flare-forecast").catch(()=>{}))));self.skipWaiting()});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!=="pl4m-share").map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{
-  const r=e.request;if(r.method!=="GET")return;
+  const r=e.request;
+  // a run shared from another app (the phone's Share menu): keep its picture here on the phone, then open the Activity page to read it
+  if(r.method==="POST"&&new URL(r.url).pathname==="/share-run"){e.respondWith((async()=>{const q=new URLSearchParams({share:"1"});
+    try{const f=await r.formData();[["title","st"],["text","sx"],["url","su"]].forEach(([k,n])=>{const v=f.get(k);if(typeof v==="string"&&v)q.set(n,v.slice(0,2000))});
+      const m=f.getAll("media").find(x=>x&&typeof x!=="string"&&x.size);if(m){const c=await caches.open("pl4m-share");await c.put("/shared-image",new Response(m,{headers:{"content-type":m.type||"image/jpeg"}}));q.set("img","1")}}catch(err){}
+    return Response.redirect(new URL("/?"+q.toString()+"#activity",self.location.origin).href,303)})());return}
+  if(r.method!=="GET")return;
   // never cache the private profile and workout helpers
   if(new URL(r.url).pathname.startsWith("/api/"))return;
   // meditation voice clips stream straight from the site (the browser asks for them in pieces)
