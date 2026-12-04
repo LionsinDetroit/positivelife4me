@@ -552,6 +552,63 @@ async function scanPost({ request, env }) {
   return json({ error: "Couldn't make sense of that page. Try a brighter, straighter photo of just the one page." }, 422);
 }
 
+// A screenshot or share picture from a running app (MapMyRun and others): read distance, time, pace and the rest.
+const RUN_SCHEMA = {
+  type: "object",
+  properties: {
+    distance: { type: ["number", "null"] }, distanceUnit: { type: ["string", "null"] },
+    duration: { type: ["string", "null"] }, pace: { type: ["string", "null"] },
+    calories: { type: ["number", "null"] }, steps: { type: ["number", "null"] },
+    activity: { type: ["string", "null"] }, date: { type: ["string", "null"] },
+  },
+  required: ["distance", "distanceUnit", "duration", "pace", "calories", "steps", "activity", "date"],
+};
+const runPrompt = () => `You read screenshots and share pictures from running and fitness apps such as MapMyRun, Strava, Nike Run Club or a watch app.
+Return ONLY a JSON object with these keys:
+- distance: the distance as a number (for example 0.93), or null
+- distanceUnit: "mi" or "km" (assume "mi" for MapMyRun in the US unless the picture says km)
+- duration: the total time as h:mm:ss or mm:ss exactly as shown (for example "13:02"), or null
+- pace: the average pace as mm:ss per mile or km (for example "12:06"), or null
+- calories, steps: numbers if shown, otherwise null
+- activity: "run", "walk", "hike" or "ride"
+- date: the workout date as YYYY-MM-DD if shown, otherwise null
+On MapMyRun share pictures the three numbers along the bottom are usually distance, duration and average pace, in that order. Never guess numbers that aren't in the picture.`;
+const mmss = (s) => { const m = String(s || "").match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/); if (!m) return null; return m[3] !== undefined ? (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]) : (+m[1]) * 60 + (+m[2]); };
+async function runScanPost({ request, env }) {
+  const u = await verify(env, request);
+  if (!u) return json({ error: "Please sign in again." }, 401);
+  if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
+  if (!env.AI) return json({ error: "Reading pictures isn't connected. Add a Workers AI binding named AI in the Cloudflare project settings." }, 500);
+  const type = (request.headers.get("content-type") || "").split(";")[0].trim();
+  if (!/^image\/(jpeg|png|webp)$/.test(type)) return json({ error: "Send the picture as a JPEG." }, 415);
+  const buf = await request.arrayBuffer();
+  if (!buf.byteLength) return json({ error: "The picture was empty." }, 400);
+  if (buf.byteLength > 4_000_000) return json({ error: "That picture is too large." }, 413);
+  let r;
+  try {
+    r = await env.AI.run(SCAN_MODEL, {
+      messages: [
+        { role: "system", content: runPrompt() },
+        { role: "user", content: [{ type: "text", text: "Read this workout picture and return the JSON." }, { type: "image_url", image_url: { url: `data:${type};base64,${toB64(buf)}` } }] },
+      ],
+      response_format: { type: "json_schema", json_schema: RUN_SCHEMA }, max_tokens: 400, temperature: 0,
+    });
+  } catch (e) { return json({ error: "Couldn't read the picture right now. Try again in a minute." }, 502); }
+  let o;
+  try { o = pickJson(r); } catch (e) { return json({ error: "Couldn't find the run's numbers in that picture." }, 422); }
+  const d = num(o && o.distance), km = /^k/i.test(String(o && o.distanceUnit || ""));
+  const out = {
+    mi: d === null ? null : Math.round((km ? d * 0.621371 : d) * 100) / 100,
+    sec: mmss(o && o.duration), pace: mmss(o && o.pace),
+    cal: num(o && o.calories), steps: num(o && o.steps),
+    type: ["run", "walk", "hike", "ride"].includes(String(o && o.activity)) ? o.activity : "run",
+    date: scanDate(o && o.date),
+  };
+  if (!out.sec && out.pace && d) out.sec = Math.round(out.pace * d);   // pace is per mile or per km, the same unit as the distance shown
+  if (!out.mi && !out.sec) return json({ error: "Couldn't find the run's numbers in that picture." }, 422);
+  return json({ run: out });
+}
+
 const lifts = (env) => {
   if (!env.DB) throw new Error("Workout storage isn't connected. Add a D1 binding named DB in the Cloudflare project settings.");
   return env.DB;
@@ -697,6 +754,7 @@ export default {
       if (path === "/api/shared") return await sharedGet(ctx);
       if (path === "/api/activities") return await actsGet(ctx);
       if (path === "/api/scan") return await scanPost(ctx);
+      if (path === "/api/runscan") return await runScanPost(ctx);
       if (path === "/api/lifts") return await liftsAll(ctx);
       if (path === "/api/sync") return await syncAll(ctx);
       if (path === "/api/share") return await sharePost(ctx);
