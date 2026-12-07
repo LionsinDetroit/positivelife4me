@@ -3344,16 +3344,27 @@ const EX={
     ["Lateral raise","Lead with the elbows, lift to shoulder height, lower slowly.",["Dumbbell"],["delts"],["traps"]],
     ["Rear-delt fly","Hinge forward, arms wide, squeeze the back of the shoulders.",["Dumbbell"],["reardelt"],["upperback"]],
     ["Dumbbell shrug","Lift the shoulders straight up toward the ears, pause, lower.",["Dumbbell"],["traps"],["forearms"]]
+  ],
+  Core:[
+    ["Heel touches","On your back with knees bent, lift the shoulders and reach side to side to tap each heel.",["Bodyweight"],["obliques","abs"],[]],
+    ["Rope pulldown abs","Kneel facing the cable with the rope by your head, then curl your ribs down toward your hips. Also called a cable crunch.",["Cable"],["abs"],["obliques"]],
+    ["Knee wipers","On your back, knees bent and lifted over the hips, lower them slowly side to side like windshield wipers.",["Bodyweight"],["obliques"],["abs","lowerback"]],
+    ["Plank","Forearms down, body in one straight line, squeeze the glutes and brace.",["Bodyweight"],["abs"],["delts","glutes"]],
+    ["Hanging knee raise","Hang from a bar and bring the knees up toward the chest without swinging.",["Pull-up bar"],["abs","hipflex"],["forearms"]],
+    ["Russian twist","Lean back a little and rotate side to side, feet down or lifted.",["Bodyweight","Dumbbell"],["obliques"],["abs"]],
+    ["Dead bug","On your back, slowly lower the opposite arm and leg while the low back stays flat.",["Bodyweight"],["abs"],["hipflex"]],
+    ["Bicycle crunch","Bring each elbow toward the opposite knee in a slow pedal.",["Bodyweight"],["abs","obliques"],["hipflex"]]
   ]
 };
-const GROUP={Chest:["chest"],Triceps:["triceps"],Back:["lats","upperback"],Legs:["quads","hamstrings","glutes","calves"],Biceps:["biceps"],Shoulders:["delts","reardelt"]};
+const GROUP={Chest:["chest"],Triceps:["triceps"],Back:["lats","upperback"],Legs:["quads","hamstrings","glutes","calves"],Biceps:["biceps"],Shoulders:["delts","reardelt"],Core:["abs","obliques"]};
 const STRETCH_FOR={
   Chest:["doorway","crossbody","thread"],
   Triceps:["triceps","crossbody","lat"],
   Back:["lat","child","twist"],
   Legs:["quad","ham","hipflex","fig4","calf"],
   Biceps:["biceps","doorway"],
-  Shoulders:["crossbody","doorway","neck"]
+  Shoulders:["crossbody","doorway","neck"],
+  Core:["sphinx","twist","catcow"]
 };
 
 /* ---------- Stretching ---------- */
@@ -4449,7 +4460,7 @@ A.forEach(a=>{if(!a.edited&&a.source!=="manual"&&a.type==="strength"&&/^(morning
   const LIB=[];Object.entries(EX).forEach(([g,l])=>l.forEach(e=>LIB.push({w:words(e[0]),g})));
   const libExact={};LIB.forEach(e=>{const k=e.w.join(" ");if(!libExact[k])libExact[k]=e.g});
   // name keywords, checked in this order (so "hamstring curl" is Legs, "rear fly" is Shoulders, "close-grip bench" is Triceps)
-  const KW=[["Core",/plank|crunch|sit ?ups?|\babs?\b|core|russian twist|leg raise|knee raise|dead ?bug|bird ?dog|hollow|wood ?chop|pallof|oblique|ab wheel|rollout/],
+  const KW=[["Core",/plank|crunch|sit ?ups?|\babs?\b|core|russian twist|leg raise|knee raise|dead ?bug|bird ?dog|hollow|wood ?chop|pallof|oblique|ab wheel|rollout|heel touch|wiper|flutter|scissor|\bv ?ups?\b|toe touch|bicycle|mountain climber|hanging|side bend|jack ?knife|l ?sit|hip dip|knee tuck|toe tap|bear crawl|\bstir the pot\b/],
     ["Legs",/squat|lunge|dead ?lift|\brdl\b|leg (press|ext|curl)|hamstring|\bhams?\b|calf|calves|glute|thrust|step ?ups?|bridge|adduct|abduct|good ?morning|quad|\blegs?\b|swing/],
     ["Back",/back ext|hyper ?ext|superman/],
     ["Shoulders",/\brear\b|reverse fl|lateral|side raise|front raise|overhead press|shoulder|military|arnold|\bohp\b|upright row|delt|shrug|face ?pull/],
