@@ -1570,6 +1570,29 @@ input,select,textarea{background:#0C1F27!important;color:#E6F5EC!important;borde
 .dq-dot{position:absolute;right:-6px;bottom:.45rem;font-size:1.4rem;color:#fff}
 .dq-rule{text-align:center;font-weight:900;margin:.2rem 0}
 .dq-done{text-align:center}.dq-done h4{font-size:1.6rem;margin:.4rem 0}.dq-score{font-size:2.2rem;font-weight:900;margin:0}.dq-stars{font-size:2rem;margin:.2rem 0;color:var(--dq2)}.dq-nb{color:var(--dq1);font-weight:800}
+/* Decimal Quest and Cards: full screen on phones while playing */
+.dq-resume{display:grid;gap:.15rem;width:100%;text-align:left;font:inherit;color:inherit;background:linear-gradient(90deg,rgba(114,220,174,.22),rgba(114,220,174,.08));border:2px solid var(--dq1);border-radius:18px;padding:.8rem 1rem;margin:0 0 .8rem;cursor:pointer}
+.dq-resume b{font-size:1.1rem;color:var(--dq1)}.dq-resume span{color:#B5CCC4;font-size:.88rem}
+.dq-dots i.x{background:#E5536B}.dq-dots i.s{background:#F2A65A;cursor:pointer;height:12px;margin-top:-2px}
+.dq-skip{background:#3A3420!important;color:#FFE7B3!important}
+.dq-acts .dq-hint,.dq-acts .dq-go{padding:.7rem 1.2rem}
+@media (max-width:760px){
+  body.dq-lock{overflow:hidden}
+  .dq-card.dq-fs{position:fixed;inset:0;z-index:3000;max-width:none;margin:0;border-radius:0;border:0;overflow-y:auto;background:#0E2A33;padding:max(10px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column}
+  .dq-card.dq-fs>h3,.dq-card.dq-fs>.g-help{display:none}
+  .dq-card.dq-fs .dq{flex:1;display:flex;flex-direction:column}
+  .dq-card.dq-fs .dq-play,.dq-card.dq-fs .dc-play{display:flex;flex-direction:column;flex:1}
+  .dq-fs .dq-top{margin-bottom:.5rem}.dq-fs .dq-back{width:46px;height:46px;font-size:1.3rem}
+  .dq-fs .dq-qwrap{flex-direction:row;text-align:left;padding:.7rem .8rem;gap:.6rem}.dq-fs .dq-ted{width:48px}
+  .dq-fs .dq-q{font-size:1.2rem}.dq-fs .dq-vert{font-size:1.45rem}
+  .dq-fs .dq-ans{margin:.6rem 0 .5rem}.dq-fs .dq-in{font-size:1.8rem;padding:.2rem .7rem}
+  .dq-fs .dq-pad{gap:.45rem;max-width:none;width:100%;margin-top:auto}.dq-fs .dq-pad button{padding:.75rem 0;font-size:1.55rem}
+  .dq-fs .dq-acts{margin:.7rem 0 .2rem}.dq-fs .dq-acts button{flex:1;padding:.85rem .5rem;font-size:1.05rem}
+  .dq-fs .dq-fb{min-height:0}
+  .dq-fs .fc{height:min(52vh,340px);max-width:none}
+  .dq-fs .dc-grid{flex:1;align-content:center;gap:.5rem}.dq-fs .dc-tile{height:auto;min-height:96px;aspect-ratio:1/1}
+  .dq-fs .dq-done{margin:auto 0}
+}
 /* Decimal Cards */
 .dc-modes{display:flex;gap:.4rem;background:#0B1F27;border-radius:999px;padding:4px;margin:.2rem auto .6rem;max-width:420px}.dc-modes button{flex:1;font:inherit;font-weight:800;border:0;border-radius:999px;padding:.6rem .8rem;background:transparent;color:#B5CCC4;cursor:pointer}
 .dc-modes button[aria-pressed="true"]{background:var(--dq1);color:#06261A}.dc-sub{max-width:460px}.dc-sub button{font-size:.85rem;padding:.45rem .6rem}
@@ -6796,30 +6819,50 @@ document.addEventListener("DOMContentLoaded",()=>{
   const yay=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.18,.1,i*.08)),hmm=()=>{tone(330,.2,.08);tone(262,.3,.08,.18)};
 
   // ----- game state -----
-  const N=10;let skill="",cur=null,qn=0,right=0,streak=0,lvl={},answered=false,input="",tries=0,boxVals=[];
-  function home(){const best=PRG.best||{};
+  // a round is 10 slots: new, skip (saved for later), right or wrong. It's saved as it goes, so she can come back to it.
+  const N=10;let skill="",cur=null,qn=0,right=0,streak=0,lvl={},answered=false,input="",tries=0,boxVals=[],slots=[],cs=-1;
+  const RKEY="dq-round",saveRound=()=>{try{localStorage.setItem(RKEY,JSON.stringify({skill,slots,right,streak,lvl,cs}))}catch(e){}},
+    loadRound=()=>{try{const r=JSON.parse(localStorage.getItem(RKEY));return r&&r.slots&&r.slots.some(s=>s.st==="new"||s.st==="skip")?r:null}catch(e){return null}},
+    clearRound=()=>{try{localStorage.removeItem(RKEY)}catch(e){}};
+  const SKN=Object.fromEntries(SK.map(s=>[s[0],s[1]]));
+  // full screen while playing on a phone, so nothing covers the pad
+  const card=root.closest(".dq-card"),fs=on=>{card.classList.toggle("dq-fs",on);document.body.classList.toggle("dq-lock",on);if(on)card.scrollTop=0};
+  function home(){const best=PRG.best||{},rr=loadRound();fs(false);
+    const left=rr?rr.slots.filter(s=>s.st==="new"||s.st==="skip").length:0,sk=rr?rr.slots.filter(s=>s.st==="skip").length:0;
     root.innerHTML=`<div class="dq-home"><div class="dq-hello"><img src="ted-stand.webp" alt="" width="110"><div><b>Hi Annabelle!</b><span>Pick a skill to practise. Ted's cheering you on.</span><span class="dq-total">⭐ ${PRG.stars||0} stars collected</span></div></div>
+      ${rr?`<button type="button" class="dq-resume" id="dqResume"><b>▶ Continue where you left off</b><span>${SKN[rr.skill]||"Practice"} · ${N-left} of ${N} done${sk?` · ${sk} skipped to come back to`:""}</span></button>`:""}
       <div class="dq-skills">${SK.map(([k,n,ex,ic])=>`<button type="button" class="dq-skill" data-k="${k}"><i>${ic}</i><b>${n}</b><span>${ex}</span><em>${best[k]!=null?`Best ${best[k]}/${N}`:"Not tried yet"}</em></button>`).join("")}</div></div>`;
-    root.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>start(b.dataset.k))}
-  function start(k){skill=k;qn=0;right=0;streak=0;lvl=PRG.lvl?{...PRG.lvl}:{};next()}
-  function next(){if(qn>=N)return done();qn++;answered=false;input="";tries=0;
-    const k=skill==="mixed"?pick(["expanded","rounding","addsub","times"]):skill;cur=MK[k](lvl[k]||0);boxVals=cur.boxes?cur.boxes.map(()=>""):[];draw()}
+    root.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>start(b.dataset.k));
+    if(rr)$("dqResume").onclick=()=>{({skill,slots,right,streak,lvl}=rr);cs=-1;next()}}
+  function start(k){skill=k;qn=0;right=0;streak=0;lvl=PRG.lvl?{...PRG.lvl}:{};slots=Array.from({length:N},()=>({q:null,st:"new"}));cs=-1;saveRound();next()}
+  const left=()=>slots.filter(s=>s.st==="new"||s.st==="skip").length;
+  // new questions first, then the skipped ones (the next skipped one after this, so skipping again moves along)
+  function next(go){let i=go!=null?go:slots.findIndex(s=>s.st==="new");
+    if(i<0){const sk=slots.map((s,j)=>s.st==="skip"?j:-1).filter(j=>j>=0);i=sk.find(j=>j>cs);if(i==null)i=sk[0]}
+    if(i==null||i<0){clearRound();return done()}
+    cs=i;answered=false;input="";tries=0;const s=slots[i];
+    if(!s.q){const k=skill==="mixed"?pick(["expanded","rounding","addsub","times"]):skill;s.q=MK[k](lvl[k]||0)}
+    cur=s.q;qn=N-left()+1;boxVals=cur.boxes?cur.boxes.map(()=>""):[];saveRound();fs(true);draw()}
+  function skip(){if(answered)return;slots[cs].st="skip";saveRound();const others=slots.some((s,j)=>j!==cs&&(s.st==="new"||s.st==="skip"));
+    if(!others){$("dqFb").innerHTML='<div class="dq-tip">This is the last one left. Give it a try, or use 💡 Hint!</div>';slots[cs].st="new";return}next()}
   function draw(msg){const c=cur;
     root.innerHTML=`<div class="dq-play">
-      <div class="dq-top"><button type="button" class="dq-back" aria-label="Back to skills">←</button><div class="dq-dots">${Array.from({length:N},(_,i)=>`<i class="${i<qn-1?"d":i===qn-1?"n":""}"></i>`).join("")}</div><span class="dq-st">${streak>1?`🔥 ${streak}`:""} ⭐ ${right}</span></div>
+      <div class="dq-top"><button type="button" class="dq-back" aria-label="Save and go back to skills">✕</button><div class="dq-dots">${slots.map((s,i)=>`<i class="${i===cs?"n":s.st==="right"?"d":s.st==="wrong"?"x":s.st==="skip"?"s":""}"${s.st==="skip"&&i!==cs?` data-go="${i}" role="button" aria-label="Go back to skipped question ${i+1}"`:""}></i>`).join("")}</div><span class="dq-st">${streak>1?`🔥 ${streak}`:""} ⭐ ${right}</span></div>
       <div class="dq-qwrap"><img class="dq-ted" id="dqTed" src="ted-stand.webp" alt=""><div class="dq-q">${c.q}</div></div>
       ${c.kind==="choice"?`<div class="dq-choices">${c.choices.map((o,i)=>`<button type="button" data-c="${i}">${o.t}</button>`).join("")}</div>`:
         c.kind==="boxes"?`<div class="dq-boxes">${c.boxes.map((b,i)=>`<span class="dq-bx">(<input inputmode="numeric" maxlength="1" data-b="${i}" value="${boxVals[i]}" aria-label="digit ${i+1}"> ${b.label}</span>${i<c.boxes.length-1?"<span>+</span>":""}`).join("")}</div>`:
         `<div class="dq-ans"><span class="dq-in" id="dqIn">${input||'<i>?</i>'}</span>${c.unit?`<b>${c.unit}</b>`:""}</div>
          <div class="dq-pad">${["7","8","9","4","5","6","1","2","3",".","0","⌫"].map(k=>`<button type="button" data-p="${k}">${k}</button>`).join("")}</div>`}
-      <div class="dq-acts"><button type="button" class="dq-hint" id="dqHint">💡 Hint</button><button type="button" class="dq-go" id="dqGo">${answered?(qn>=N?"See my score":"Next →"):"Check"}</button></div>
+      <div class="dq-acts">${answered?"":`<button type="button" class="dq-hint dq-skip" id="dqSkip">⏭ Skip</button><button type="button" class="dq-hint" id="dqHint">💡 Hint</button>`}<button type="button" class="dq-go" id="dqGo">${answered?(left()===0?"See my score":"Next →"):"Check"}</button></div>
       <div class="dq-fb" id="dqFb" aria-live="polite">${msg||""}</div></div>`;
     root.querySelector(".dq-back").onclick=home;
+    root.querySelectorAll("[data-go]").forEach(d=>d.onclick=()=>{if(!answered&&slots[cs].st==="new")slots[cs].st="skip";next(+d.dataset.go)});
+    if($("dqSkip"))$("dqSkip").onclick=skip;
     root.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>key(b.dataset.p));
     root.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{if(answered)return;check(cur.choices[+b.dataset.c].v,b)});
     root.querySelectorAll("[data-b]").forEach(inp=>{inp.oninput=()=>{inp.value=inp.value.replace(/\D/g,"").slice(-1);boxVals[+inp.dataset.b]=inp.value;if(inp.value){const n=root.querySelector(`[data-b="${+inp.dataset.b+1}"]`);if(n)n.focus()}};inp.onkeydown=e=>{if(e.key==="Enter")go()}});
     const first=root.querySelector("[data-b]");if(first&&!answered&&matchMedia("(pointer:fine)").matches)first.focus();
-    $("dqHint").onclick=()=>{if(answered)return;$("dqFb").innerHTML=`<div class="dq-tip">💡 ${cur.hint}</div>`};
+    if($("dqHint"))$("dqHint").onclick=()=>{if(answered)return;$("dqFb").innerHTML=`<div class="dq-tip">💡 ${cur.hint}</div>`};
     $("dqGo").onclick=go}
   function key(k){if(answered)return;if(k==="⌫")input=input.slice(0,-1);else if(k==="."){if(!input.includes("."))input+=input?".":"0."}else if(input.length<10)input=(input==="0"&&k!=="."?"":input)+k;
     const el=$("dqIn");if(el)el.innerHTML=input||'<i>?</i>'}
@@ -6829,25 +6872,26 @@ document.addEventListener("DOMContentLoaded",()=>{
     else $("dqFb").innerHTML='<div class="dq-tip">Tap the answer you think is right.</div>'}
   function check(v,btn){const c=cur,ok=c.kind==="boxes"?v.every((d,i)=>d===c.boxes[i].ans):same(v,c.ans);
     if(!ok&&tries===0&&c.kind!=="choice"){tries=1;hmm();$("dqFb").innerHTML=`<div class="dq-tip">Not quite. Have another go! 💡 ${c.hint}</div>`;return}
-    answered=true;const k=c.skill;
+    answered=true;const k=c.skill;slots[cs].st=ok?"right":"wrong";
     if(ok){right++;streak++;PRG.stars=(PRG.stars||0)+1;if(streak>=3&&(lvl[k]||0)<2){lvl[k]=(lvl[k]||0)+1;streak=0}yay()}
     else{streak=0;if((lvl[k]||0)>0)lvl[k]--;hmm()}
-    PRG.lvl=lvl;save();
+    PRG.lvl=lvl;save();if(left())saveRound();else clearRound();
     draw(ok?`<div class="dq-ok">${pick(["Yes! 🎉","You got it! ⭐","Awesome!","Nailed it! 🙌","Ted is so proud! 🐾"])} <span>${c.show}</span></div>`:`<div class="dq-no"><b>The answer is ${c.show}.</b> Here's how:</div><div class="dq-why">${c.why}</div>`);
     if(c.kind==="choice")root.querySelectorAll("[data-c]").forEach(b=>{const o=c.choices[+b.dataset.c];b.classList.add(same(o.v,c.ans)?"right":b===btn?"wrong":"dim")});
     if(c.kind==="num"){const el=$("dqIn");if(el){el.textContent=input;el.classList.add(ok?"right":"wrong")}}
     if(c.kind==="boxes")root.querySelectorAll("[data-b]").forEach(inp=>{inp.disabled=true;inp.classList.add(+inp.value===c.boxes[+inp.dataset.b].ans?"right":"wrong")});
     const t=$("dqTed");if(t&&ok){t.src="ted-jump.webp";t.classList.add("hop")}}
-  function done(){const best=PRG.best=PRG.best||{};const nb=best[skill]==null||right>best[skill];if(nb)best[skill]=right;save();
+  function done(){clearRound();const best=PRG.best=PRG.best||{};const nb=best[skill]==null||right>best[skill];if(nb)best[skill]=right;save();
     const stars=right>=9?3:right>=7?2:right>=5?1:0;if(right>=7)yay();
     root.innerHTML=`<div class="dq-done"><img src="${right>=7?"ted-jump.webp":"ted-stand.webp"}" alt="" width="150"><h4>${right>=9?"Amazing work!":right>=7?"Great job!":right>=5?"Good practice!":"Keep going, you've got this!"}</h4>
       <p class="dq-score">${right} out of ${N}</p><p class="dq-stars">${"⭐".repeat(stars)}${"☆".repeat(3-stars)}</p>${nb&&right>0?'<p class="dq-nb">New best for this skill!</p>':""}
       <div class="dq-acts"><button type="button" class="dq-hint" id="dqHome">Pick a skill</button><button type="button" class="dq-go" id="dqAgain">Play again</button></div></div>`;
     $("dqHome").onclick=home;$("dqAgain").onclick=()=>start(skill)}
+  window.addEventListener("pl4m-game-tab",()=>{if($("gameDecimal").hidden)fs(false)});window.addEventListener("pl4m-page",()=>fs(false));
   document.addEventListener("keydown",e=>{if($("gameDecimal").hidden||!cur||!root.querySelector(".dq-play")||e.target.tagName==="INPUT")return;
     if(/^[0-9.]$/.test(e.key))key(e.key);else if(e.key==="Backspace")key("⌫");else if(e.key==="Enter")go();else return;e.preventDefault()});
   home();
-  window.PL4M_DQ={MK,start,state:()=>({skill,qn,right,cur,lvl})};
+  window.PL4M_DQ={MK,start,home,state:()=>({skill,qn,right,cur,lvl,slots:slots.map(s=>s.st),cs})};
 })();
 
 
@@ -6902,25 +6946,33 @@ document.addEventListener("DOMContentLoaded",()=>{
   const flipS=()=>tone(660,.08,.05),yes=()=>[659,880].forEach((f,i)=>tone(f,.16,.09,i*.08)),no=()=>tone(260,.2,.06),win=()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.18,.1,i*.09));
 
   let mode="flash",topic="";
-  function home(){const b=PRG.best||{};
+  // full screen while playing on a phone; an unfinished flashcard deck is kept so she can come back to it
+  const wrap=root.closest(".dq-card"),fs=on=>{wrap.classList.toggle("dq-fs",on);document.body.classList.toggle("dq-lock",on);if(on)wrap.scrollTop=0};
+  const FKEY="dc-round",saveDeck=()=>{try{localStorage.setItem(FKEY,JSON.stringify({topic,deck,first,total,seen:[...seenIds]}))}catch(e){}},
+    loadDeck=()=>{try{const r=JSON.parse(localStorage.getItem(FKEY));return r&&r.deck&&r.deck.length?r:null}catch(e){return null}},clearDeck=()=>{try{localStorage.removeItem(FKEY)}catch(e){}};
+  function home(){const b=PRG.best||{},rd=mode==="flash"?loadDeck():null;fs(false);clearInterval(tick);
     root.innerHTML=`<div class="dc-home"><div class="dc-modes" role="group" aria-label="Game"><button type="button" data-m="flash" aria-pressed="${mode==="flash"}">🃏 Flashcards</button><button type="button" data-m="match" aria-pressed="${mode==="match"}">🧩 Matching</button></div>
       <p class="dc-say">${mode==="flash"?"Tap a card to flip it. Say the answer in your head first!":"Find the pairs that mean the same thing."}</p>
+      ${rd?`<button type="button" class="dq-resume" id="dcResume"><b>▶ Continue your deck</b><span>${(TOPICS.find(t=>t[0]===rd.topic)||[])[1]||"Flashcards"} · ${rd.total-rd.deck.length} of ${rd.total} done · ${rd.deck.length} to go</span></button>`:""}
       ${mode==="match"?`<div class="dc-modes dc-sub" role="group" aria-label="Cards"><button type="button" data-v="up" aria-pressed="${(PRG.view||"up")==="up"}">Easy: cards face up</button><button type="button" data-v="down" aria-pressed="${PRG.view==="down"}">Memory: face down</button></div>`:""}
       <div class="dq-skills">${TOPICS.map(([k,n,ex,ic])=>{const s=b[mode+"-"+k+(mode==="match"?"-"+(PRG.view||"up"):"")];return `<button type="button" class="dq-skill" data-t="${k}"><i>${ic}</i><b>${n}</b><span>${ex}</span><em>${s?(mode==="flash"?`Best: ${s} of 12 first try`:`Best: ${s.m} moves · ${fmt(s.s)}`):"Not tried yet"}</em></button>`}).join("")}</div></div>`;
     root.querySelectorAll("[data-m]").forEach(x=>x.onclick=()=>{mode=x.dataset.m;home()});
     root.querySelectorAll("[data-v]").forEach(x=>x.onclick=()=>{PRG.view=x.dataset.v;save();home()});
-    root.querySelectorAll("[data-t]").forEach(x=>x.onclick=()=>{topic=x.dataset.t;mode==="flash"?flash():match()})}
+    root.querySelectorAll("[data-t]").forEach(x=>x.onclick=()=>{topic=x.dataset.t;mode==="flash"?flash():match()});
+    if(rd)$("dcResume").onclick=()=>{topic=rd.topic;deck=rd.deck;first=rd.first;total=rd.total;seenIds=new Set(rd.seen);card()}}
   const fmt=s=>Math.floor(s/60)+":"+String(Math.round(s)%60).padStart(2,"0");
 
   // ----- flashcards: "I knew it" clears a card, "Still learning" sends it to the back of the deck -----
   let deck=[],first=0,total=0,flipped=false,seenIds=new Set();
   function flash(){deck=deal(topic,12).map((c,i)=>({...c,id:i}));total=deck.length;first=0;seenIds=new Set();flipped=false;card()}
-  function card(){if(!deck.length)return flashDone();const c=deck[0];flipped=false;
-    root.innerHTML=`<div class="dc-play"><div class="dq-top"><button type="button" class="dq-back" aria-label="Back">←</button><div class="dq-dots">${Array.from({length:total},(_,i)=>`<i class="${i<total-deck.length?"d":i===total-deck.length?"n":""}"></i>`).join("")}</div><span class="dq-st">${deck.length} left</span></div>
+  function card(){if(!deck.length){clearDeck();return flashDone()}const c=deck[0];flipped=false;saveDeck();fs(true);
+    root.innerHTML=`<div class="dc-play"><div class="dq-top"><button type="button" class="dq-back" aria-label="Save and go back">✕</button><div class="dq-dots">${Array.from({length:total},(_,i)=>`<i class="${i<total-deck.length?"d":i===total-deck.length?"n":""}"></i>`).join("")}</div><span class="dq-st">${deck.length} left</span></div>
       <button type="button" class="fc" id="fc" aria-label="Flashcard. Tap to flip."><span class="fc-in"><span class="fc-face fc-front"><small>${seenIds.has(c.id)?"Try again":"What's the match?"}</small><span class="dc-c">${c.a}</span><em>Tap to flip</em></span><span class="fc-face fc-back"><span class="dc-c">${c.b}</span><small class="fc-why">${c.why}</small></span></span></button>
-      <div class="dq-acts fc-acts" id="fcActs" hidden><button type="button" class="dq-hint" id="fcAgain">↺ Still learning</button><button type="button" class="dq-go" id="fcGot">✓ I knew it</button></div></div>`;
+      <div class="dq-acts fc-acts" id="fcActs" hidden><button type="button" class="dq-hint" id="fcAgain">↺ Still learning</button><button type="button" class="dq-go" id="fcGot">✓ I knew it</button></div>
+      <div class="dq-acts" id="fcPre"><button type="button" class="dq-hint dq-skip" id="fcSkip"${deck.length<2?" hidden":""}>⏭ Skip for now</button></div></div>`;
     root.querySelector(".dq-back").onclick=home;
-    $("fc").onclick=()=>{flipped=!flipped;$("fc").classList.toggle("flip",flipped);flipS();if(flipped)$("fcActs").hidden=false};
+    $("fc").onclick=()=>{flipped=!flipped;$("fc").classList.toggle("flip",flipped);flipS();if(flipped){$("fcActs").hidden=false;$("fcPre").hidden=true}};
+    $("fcSkip").onclick=()=>{deck.push(deck.shift());card()};   // to the back of the deck, no penalty
     $("fcGot").onclick=()=>{if(!seenIds.has(c.id))first++;deck.shift();yes();card()};
     $("fcAgain").onclick=()=>{seenIds.add(c.id);deck.push(deck.shift());if(deck.length>2){const x=deck.pop();deck.splice(Math.min(deck.length,3),0,x)}no();card()}}
   function flashDone(){const k="flash-"+topic,b=PRG.best=PRG.best||{},nb=!b[k]||first>b[k];if(nb)b[k]=first;PRG.stars=(PRG.stars||0)+first;save();win();
@@ -6930,8 +6982,8 @@ document.addEventListener("DOMContentLoaded",()=>{
 
   // ----- matching: six pairs; face up (tap two that go together) or face down (memory) -----
   let tiles=[],open=[],moves=0,t0=0,tick=null,lock=false,found=0;
-  function match(){const down=PRG.view==="down",pairs=deal(topic,6);tiles=shuffle(pairs.flatMap((c,i)=>[{p:i,h:c.a,side:"a"},{p:i,h:c.b,side:"b"}]));open=[];moves=0;found=0;lock=false;t0=Date.now();clearInterval(tick);
-    root.innerHTML=`<div class="dc-play"><div class="dq-top"><button type="button" class="dq-back" aria-label="Back">←</button><span class="dc-stat" id="dcStat">0 moves · 0:00</span><span class="dq-st" id="dcFound">0 / 6</span></div>
+  function match(){fs(true);const down=PRG.view==="down",pairs=deal(topic,6);tiles=shuffle(pairs.flatMap((c,i)=>[{p:i,h:c.a,side:"a"},{p:i,h:c.b,side:"b"}]));open=[];moves=0;found=0;lock=false;t0=Date.now();clearInterval(tick);
+    root.innerHTML=`<div class="dc-play"><div class="dq-top"><button type="button" class="dq-back" aria-label="Back">✕</button><span class="dc-stat" id="dcStat">0 moves · 0:00</span><span class="dq-st" id="dcFound">0 / 6</span></div>
       <div class="dc-grid${down?" down":""}">${tiles.map((t,i)=>`<button type="button" class="dc-tile" data-i="${i}"><span class="dc-tin"><span class="dc-face dc-back">🐾</span><span class="dc-face dc-front"><span class="dc-c">${t.h}</span></span></span></button>`).join("")}</div>
       <p class="dc-msg" id="dcMsg" aria-live="polite">${down?"Flip two cards. If they mean the same thing, they stay up.":"Tap a card, then tap the card that means the same thing."}</p></div>`;
     root.querySelector(".dq-back").onclick=()=>{clearInterval(tick);home()};
@@ -6951,6 +7003,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       <div class="dq-acts"><button type="button" class="dq-hint" id="dcHome">Pick a topic</button><button type="button" class="dq-go" id="dcAgain">New board</button></div></div>`;
     $("dcHome").onclick=home;$("dcAgain").onclick=match}
 
+  window.addEventListener("pl4m-game-tab",()=>{if($("gameCards").hidden)fs(false)});window.addEventListener("pl4m-page",()=>fs(false));
   document.addEventListener("keydown",e=>{if($("gameCards").hidden||!$("fc"))return;if(e.key===" "||e.key==="Enter"){if(e.target.id!=="fc"){e.preventDefault();$("fc").click()}}else if(e.key==="ArrowRight"&&flipped)$("fcGot").click();else if(e.key==="ArrowLeft"&&flipped)$("fcAgain").click()});
   home();
   window.PL4M_DC={MK,deal:(t,n)=>deal(t,n),state:()=>({mode,topic,deck:deck.length,tiles:tiles.map(t=>({p:t.p,side:t.side,done:!!t.done})),moves,found})};
