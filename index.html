@@ -1570,6 +1570,31 @@ input,select,textarea{background:#0C1F27!important;color:#E6F5EC!important;borde
 .dq-dot{position:absolute;right:-6px;bottom:.45rem;font-size:1.4rem;color:#fff}
 .dq-rule{text-align:center;font-weight:900;margin:.2rem 0}
 .dq-done{text-align:center}.dq-done h4{font-size:1.6rem;margin:.4rem 0}.dq-score{font-size:2.2rem;font-weight:900;margin:0}.dq-stars{font-size:2rem;margin:.2rem 0;color:var(--dq2)}.dq-nb{color:var(--dq1);font-weight:800}
+/* Decimal Cards */
+.dc-modes{display:flex;gap:.4rem;background:#0B1F27;border-radius:999px;padding:4px;margin:.2rem auto .6rem;max-width:420px}.dc-modes button{flex:1;font:inherit;font-weight:800;border:0;border-radius:999px;padding:.6rem .8rem;background:transparent;color:#B5CCC4;cursor:pointer}
+.dc-modes button[aria-pressed="true"]{background:var(--dq1);color:#06261A}.dc-sub{max-width:460px}.dc-sub button{font-size:.85rem;padding:.45rem .6rem}
+.dc-say{text-align:center;color:#B5CCC4;margin:.2rem 0 .8rem}
+.dc-c{display:block;text-align:center}.dc-c small{display:block}
+.dc-num{font-size:1.5em;font-weight:900;letter-spacing:.01em}.dc-words{font-weight:700;font-size:1.05em;line-height:1.3}
+.fc{display:block;width:100%;max-width:520px;height:clamp(230px,45vw,300px);margin:.4rem auto;perspective:1200px;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit}
+.fc-in{position:relative;display:block;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;padding:1.2rem;border-radius:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-size:clamp(1.3rem,4.5vw,1.8rem);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.fc-front{background:linear-gradient(145deg,#1D4E5C,#12303A);border:2px solid #2D6878}.fc-back{background:linear-gradient(145deg,#2A5B3F,#173A2A);border:2px solid var(--dq1);transform:rotateY(180deg)}
+.fc-face small{font-size:.8rem;color:#B5CCC4;font-weight:700}.fc-face em{font-style:normal;font-size:.8rem;color:#7FA8B2}.fc-why{max-width:34ch;font-weight:600!important;color:#D8F5E6!important}
+.fc-face u,.dc-front u{text-decoration-thickness:3px;text-decoration-color:var(--dq2)}
+.dc-stat{flex:1;color:#B5CCC4;font-weight:700}
+.dc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem;margin:.4rem 0}
+.dc-tile{position:relative;height:clamp(86px,15vw,112px);perspective:900px;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit}
+.dc-tin{position:relative;display:block;width:100%;height:100%;transition:transform .4s;transform-style:preserve-3d}
+.dc-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.3rem;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:center;font-size:clamp(.78rem,2.4vw,1rem);line-height:1.25}
+.dc-face small{display:block;font-size:.72em;color:#B5CCC4}.dc-face .dc-num{font-size:1.25em}
+.dc-back{background:linear-gradient(145deg,#2D6878,#1D4E5C);border:2px solid #3A7C8C;font-size:1.6rem;transform:rotateY(180deg)}
+.dc-front{background:#12303A;border:2px solid #1F4A57}
+.dc-grid.down .dc-tin{transform:rotateY(180deg)}.dc-grid.down .dc-tile.show .dc-tin{transform:none}
+.dc-tile.sel .dc-front{border-color:var(--dq2);background:#2E3A1E}.dc-tile.ok .dc-front{border-color:var(--dq1);background:#1C4A3C}.dc-tile.ok{cursor:default}
+.dc-tile.bad .dc-front{border-color:#E5536B;background:#4A1C26;animation:dcShake .3s}@keyframes dcShake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.dc-msg{text-align:center;color:#B5CCC4;min-height:1.4em;margin:.5rem 0 0}.dc-msg b{color:var(--dq1)}
+@media (max-width:560px){.dc-grid{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:560px){.dq-qwrap{flex-direction:column;text-align:center}.dq-ted{width:60px}.dq-choices{grid-template-columns:1fr}.dq-col{min-width:52px}}
 .hop-chars{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;margin:.2rem 0 .6rem}
 .hop-chars button{display:inline-flex;align-items:center;gap:.4rem;font:inherit;font-size:.82rem;font-weight:700;padding:.35rem .7rem;border-radius:999px;border:1.5px solid #1F3D47;background:#0F2630;color:#B5CCC4;cursor:pointer}
@@ -2719,7 +2744,7 @@ footer{padding:1.1rem 0 1.3rem}
     <div class="wrap">
       <h2>Games</h2>
       <p class="sub">Quick games that train memory and focus. A few minutes is a great mental warm-up or reset.</p>
-      <div class="breath-modes game-tabs" id="gameTabs"><button type="button" data-g="echo" aria-selected="true">Echo</button><button type="button" data-g="match" aria-selected="false">Match</button><button type="button" data-g="leaves" aria-selected="false">Leaf Catch</button><button type="button" data-g="chakra" aria-selected="false">Chakra Align</button><button type="button" data-g="hop" aria-selected="false">Hop Across</button><button type="button" data-g="fetch" aria-selected="false">Fetch with Ted</button><button type="button" data-g="water" aria-selected="false">Grow a Flower</button><button type="button" data-g="decimal" aria-selected="false">Decimal Quest</button></div>
+      <div class="breath-modes game-tabs" id="gameTabs"><button type="button" data-g="echo" aria-selected="true">Echo</button><button type="button" data-g="match" aria-selected="false">Match</button><button type="button" data-g="leaves" aria-selected="false">Leaf Catch</button><button type="button" data-g="chakra" aria-selected="false">Chakra Align</button><button type="button" data-g="hop" aria-selected="false">Hop Across</button><button type="button" data-g="fetch" aria-selected="false">Fetch with Ted</button><button type="button" data-g="water" aria-selected="false">Grow a Flower</button><button type="button" data-g="decimal" aria-selected="false">Decimal Quest</button><button type="button" data-g="cards" aria-selected="false">Decimal Cards</button></div>
       <div class="tool game" id="gameEcho">
         <h3>Echo</h3>
         <p class="g-help">Watch the pattern light up, then tap it back in the same order. Each round adds one more.</p>
@@ -2808,6 +2833,11 @@ footer{padding:1.1rem 0 1.3rem}
         <h3>Decimal Quest</h3>
         <p class="g-help">Practice for the 5th grade decimals unit: expanded form, rounding, adding and subtracting, and multiplying by 10, 100 and 1,000. Ten questions a round, with the steps shown when an answer isn't right.</p>
         <div id="dqRoot" class="dq"></div>
+      </div>
+      <div class="tool game dq-card" id="gameCards" hidden>
+        <h3>Decimal Cards</h3>
+        <p class="g-help">Flashcards and matching for the 5th grade decimals unit. Flip cards to practise, or find the pairs that mean the same thing.</p>
+        <div id="dcRoot" class="dq"></div>
       </div>
       <div class="tool game" id="gameWater" hidden>
         <h3>Grow a Flower</h3>
@@ -6818,6 +6848,112 @@ document.addEventListener("DOMContentLoaded",()=>{
     if(/^[0-9.]$/.test(e.key))key(e.key);else if(e.key==="Backspace")key("⌫");else if(e.key==="Enter")go();else return;e.preventDefault()});
   home();
   window.PL4M_DQ={MK,start,state:()=>({skill,qn,right,cur,lvl})};
+})();
+
+
+/* ---------- Games > Decimal Cards: flashcards and matching for the 5th grade decimals unit ---------- */
+(function(){
+  const root=$("dcRoot");if(!root)return;
+  const KEY="dq-cards",load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
+  let PRG=load();const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(PRG))}catch(e){}};
+  const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
+  const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const fr=d=>`<span class="dq-frac"><i>${d[0]}</i><i>${d[1]}</i></span>`;
+  const commas=s=>{const [a,b]=String(s).split(".");return a.replace(/\B(?=(\d{3})+(?!\d))/g,",")+(b!==undefined?"."+b:"")};
+  const clean=n=>String(+(+n).toFixed(6));
+  const PL=["tenths","hundredths","thousandths"],DEN=[10,100,1000];
+  // number words for the "word form" cards: 2.35 -> two and thirty-five hundredths
+  const ONES=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"],TENS=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+  const words=n=>{n=+n;if(n<20)return ONES[n];if(n<100)return TENS[Math.floor(n/10)]+(n%10?"-"+ONES[n%10]:"");return ONES[Math.floor(n/100)]+" hundred"+(n%100?" "+words(n%100):"")};
+
+  // each maker returns one pair: a (front / left card), b (back / its match), why (short explanation), key (the value, so a board never has two cards that match the same way)
+  const MK={
+    expanded(){const dp=R(1,3),dg=[R(1,9),...Array.from({length:dp},(_,i)=>i===dp-1?R(1,9):R(0,9))],s=dg[0]+"."+dg.slice(1).join("");
+      const parts=[String(dg[0]),...dg.slice(1).map((d,i)=>d?fr([d,DEN[i]]):"").filter(Boolean)];
+      return {a:`<b class="dc-num">${s}</b>`,b:parts.join(" + "),why:`${dg[0]} ones${dg.slice(1).map((d,i)=>d?`, ${d} ${PL[i]}`:"").join("")}`,key:"e"+s}},
+    value(){const dp=R(2,3),k=R(1,dp),d=R(1,9),dg=[R(1,9),...Array.from({length:dp},()=>R(1,9))];dg[k]=d;
+      dg.forEach((x,i)=>{while(i!==k&&dg[i]===d)dg[i]=R(1,9)});   // the digit asked about appears only once in the number
+      const s=dg[0]+"."+dg.slice(1).join("");
+      const shown=s.slice(0,k+1)+`<u>${d}</u>`+s.slice(k+2);
+      return {a:`the <u>${d}</u> in <b>${shown.replace(/<u>(\d)<\/u>/,"<u>$1</u>")}</b>`,b:`<b class="dc-num">${clean(d/DEN[k-1])}</b><small>${d} ${PL[k-1]}</small>`,why:`The ${d} is in the ${PL[k-1]} place, so it's worth ${clean(d/DEN[k-1])}.`,key:"v"+clean(d/DEN[k-1])}},
+    word(){const dp=R(1,2),w=R(1,20),f=dp===1?R(1,9):R(1,99),s=w+"."+String(f).padStart(dp,"0");
+      return {a:`<b class="dc-num">${s}</b>`,b:`<span class="dc-words">${words(w)} and ${words(f)} ${PL[dp-1].replace(/s$/,f===1?"":"s")}</span>`,why:`Say the whole number, then "and", then the decimal part with its last place: ${PL[dp-1]}.`,key:"w"+s}},
+    rounding(){const to=pick([0,1,1,2]),dp=to===2?3:R(2,3),w=R(1,30),fd=Array.from({length:dp},()=>R(0,9)),s=w+"."+fd.join(""),m=Math.pow(10,to),ans=(Math.round(+s*m+1e-9)/m).toFixed(to),name=["whole number","tenth","hundredth"][to];
+      return {a:`<b class="dc-num">${s}</b><small>to the nearest ${name}</small>`,b:`<b class="dc-num">${ans}</b>`,why:`The digit after the ${name==="whole number"?"ones":name+"s"} place is ${fd[to]}: ${fd[to]>=5?"five or more, let it soar":"four or less, let it rest"}.`,key:"r"+ans}},
+    addsub(){const d=R(1,2),sub=Math.random()<.5;let a=R(11,999)/Math.pow(10,d),b=R(11,899)/Math.pow(10,d);if(sub&&b>a)[a,b]=[b,a];if(sub&&a===b)a+=1;
+      const A=a.toFixed(d),B=b.toFixed(d),ans=(sub?a-b:a+b).toFixed(d);
+      return {a:`<b class="dc-num">${A} ${sub?"−":"+"} ${B}</b>`,b:`<b class="dc-num">${ans}</b>`,why:`Line up the decimal points and ${sub?"subtract":"add"} right to left.`,key:"a"+ans}},
+    times(){const p=R(1,3),f=Math.pow(10,p),div=Math.random()<.4,n=pick([R(11,99)/10,R(101,999)/100,R(2,99)/10]),ans=clean(div?n/f:n*f);
+      return {a:`<b class="dc-num">${clean(n)} ${div?"÷":"×"} ${commas(f)}</b>`,b:`<b class="dc-num">${commas(ans)}</b>`,why:`Move the decimal point ${p} place${p>1?"s":""} to the ${div?"left":"right"}.`,key:"t"+ans}},
+    metric(){const C=pick([["km","m",1000],["m","km",.001],["m","cm",100],["cm","m",.01]]),[f,t,k]=C;
+      const n=f==="km"?pick([R(2,90),R(11,99)/10]):f==="m"&&t==="km"?pick([R(2,99),R(101,999)]):f==="m"?pick([R(2,20),R(11,99)/10]):pick([R(20,999)]);
+      const ans=clean(n*k);
+      return {a:`<b class="dc-num">${commas(clean(n))} ${f}</b>`,b:`<b class="dc-num">${commas(ans)} ${t}</b>`,why:`${f==="km"||t==="km"?"1 km = 1,000 m":"1 m = 100 cm"}, so ${k>1?"multiply":"divide"}.`,key:"m"+ans+t}}};
+  const TOPICS=[["place","Place value","Expanded form, digit values, word form","🧩",["expanded","value","word"]],["rounding","Rounding","Nearest whole, tenth, hundredth","🎯",["rounding"]],
+    ["addsub","Add & subtract","Line up the decimal points","➕",["addsub"]],["times","× ÷ 10s & metric","×10, ×100, ×1000, km, m, cm","🚀",["times","metric"]],["mix","Mix it up","A bit of everything","⭐",["expanded","value","word","rounding","addsub","times","metric"]]];
+  // n pairs with no repeats, so every card has exactly one match
+  function deal(topic,n){const mk=TOPICS.find(t=>t[0]===topic)[4],out=[],seen=new Set();let guard=0;
+    // a card's identity: plain numbers by value (so 4.2 and 4.20 count as the same), anything else by its text
+    const id=h=>{const t=h.replace(/<small>.*?<\/small>/g,"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();return /^[\d.,]+$/.test(t)?"N"+parseFloat(t.replace(/,/g,"")):"T"+t};
+    while(out.length<n&&guard++<500){const c=MK[mk[out.length%mk.length]](),A=id(c.a),B=id(c.b);if(seen.has(c.key)||seen.has(A)||seen.has(B)||A===B)continue;seen.add(c.key);seen.add(A);seen.add(B);out.push(c)}
+    return shuffle(out)}
+
+  let ac=null;function tone(f,d,v,w){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime+(w||0),o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v||.1,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
+  const flipS=()=>tone(660,.08,.05),yes=()=>[659,880].forEach((f,i)=>tone(f,.16,.09,i*.08)),no=()=>tone(260,.2,.06),win=()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.18,.1,i*.09));
+
+  let mode="flash",topic="";
+  function home(){const b=PRG.best||{};
+    root.innerHTML=`<div class="dc-home"><div class="dc-modes" role="group" aria-label="Game"><button type="button" data-m="flash" aria-pressed="${mode==="flash"}">🃏 Flashcards</button><button type="button" data-m="match" aria-pressed="${mode==="match"}">🧩 Matching</button></div>
+      <p class="dc-say">${mode==="flash"?"Tap a card to flip it. Say the answer in your head first!":"Find the pairs that mean the same thing."}</p>
+      ${mode==="match"?`<div class="dc-modes dc-sub" role="group" aria-label="Cards"><button type="button" data-v="up" aria-pressed="${(PRG.view||"up")==="up"}">Easy: cards face up</button><button type="button" data-v="down" aria-pressed="${PRG.view==="down"}">Memory: face down</button></div>`:""}
+      <div class="dq-skills">${TOPICS.map(([k,n,ex,ic])=>{const s=b[mode+"-"+k+(mode==="match"?"-"+(PRG.view||"up"):"")];return `<button type="button" class="dq-skill" data-t="${k}"><i>${ic}</i><b>${n}</b><span>${ex}</span><em>${s?(mode==="flash"?`Best: ${s} of 12 first try`:`Best: ${s.m} moves · ${fmt(s.s)}`):"Not tried yet"}</em></button>`}).join("")}</div></div>`;
+    root.querySelectorAll("[data-m]").forEach(x=>x.onclick=()=>{mode=x.dataset.m;home()});
+    root.querySelectorAll("[data-v]").forEach(x=>x.onclick=()=>{PRG.view=x.dataset.v;save();home()});
+    root.querySelectorAll("[data-t]").forEach(x=>x.onclick=()=>{topic=x.dataset.t;mode==="flash"?flash():match()})}
+  const fmt=s=>Math.floor(s/60)+":"+String(Math.round(s)%60).padStart(2,"0");
+
+  // ----- flashcards: "I knew it" clears a card, "Still learning" sends it to the back of the deck -----
+  let deck=[],first=0,total=0,flipped=false,seenIds=new Set();
+  function flash(){deck=deal(topic,12).map((c,i)=>({...c,id:i}));total=deck.length;first=0;seenIds=new Set();flipped=false;card()}
+  function card(){if(!deck.length)return flashDone();const c=deck[0];flipped=false;
+    root.innerHTML=`<div class="dc-play"><div class="dq-top"><button type="button" class="dq-back" aria-label="Back">←</button><div class="dq-dots">${Array.from({length:total},(_,i)=>`<i class="${i<total-deck.length?"d":i===total-deck.length?"n":""}"></i>`).join("")}</div><span class="dq-st">${deck.length} left</span></div>
+      <button type="button" class="fc" id="fc" aria-label="Flashcard. Tap to flip."><span class="fc-in"><span class="fc-face fc-front"><small>${seenIds.has(c.id)?"Try again":"What's the match?"}</small><span class="dc-c">${c.a}</span><em>Tap to flip</em></span><span class="fc-face fc-back"><span class="dc-c">${c.b}</span><small class="fc-why">${c.why}</small></span></span></button>
+      <div class="dq-acts fc-acts" id="fcActs" hidden><button type="button" class="dq-hint" id="fcAgain">↺ Still learning</button><button type="button" class="dq-go" id="fcGot">✓ I knew it</button></div></div>`;
+    root.querySelector(".dq-back").onclick=home;
+    $("fc").onclick=()=>{flipped=!flipped;$("fc").classList.toggle("flip",flipped);flipS();if(flipped)$("fcActs").hidden=false};
+    $("fcGot").onclick=()=>{if(!seenIds.has(c.id))first++;deck.shift();yes();card()};
+    $("fcAgain").onclick=()=>{seenIds.add(c.id);deck.push(deck.shift());if(deck.length>2){const x=deck.pop();deck.splice(Math.min(deck.length,3),0,x)}no();card()}}
+  function flashDone(){const k="flash-"+topic,b=PRG.best=PRG.best||{},nb=!b[k]||first>b[k];if(nb)b[k]=first;PRG.stars=(PRG.stars||0)+first;save();win();
+    root.innerHTML=`<div class="dq-done"><img src="ted-jump.webp" alt="" width="140"><h4>Deck done!</h4><p class="dq-score">${first} of ${total}</p><p>knew it the first time${first<total?". The rest you practised until you got them.":"!"}</p>${nb&&first?'<p class="dq-nb">New best!</p>':""}
+      <div class="dq-acts"><button type="button" class="dq-hint" id="dcHome">Pick a topic</button><button type="button" class="dq-go" id="dcAgain">New deck</button></div></div>`;
+    $("dcHome").onclick=home;$("dcAgain").onclick=flash}
+
+  // ----- matching: six pairs; face up (tap two that go together) or face down (memory) -----
+  let tiles=[],open=[],moves=0,t0=0,tick=null,lock=false,found=0;
+  function match(){const down=PRG.view==="down",pairs=deal(topic,6);tiles=shuffle(pairs.flatMap((c,i)=>[{p:i,h:c.a,side:"a"},{p:i,h:c.b,side:"b"}]));open=[];moves=0;found=0;lock=false;t0=Date.now();clearInterval(tick);
+    root.innerHTML=`<div class="dc-play"><div class="dq-top"><button type="button" class="dq-back" aria-label="Back">←</button><span class="dc-stat" id="dcStat">0 moves · 0:00</span><span class="dq-st" id="dcFound">0 / 6</span></div>
+      <div class="dc-grid${down?" down":""}">${tiles.map((t,i)=>`<button type="button" class="dc-tile" data-i="${i}"><span class="dc-tin"><span class="dc-face dc-back">🐾</span><span class="dc-face dc-front"><span class="dc-c">${t.h}</span></span></span></button>`).join("")}</div>
+      <p class="dc-msg" id="dcMsg" aria-live="polite">${down?"Flip two cards. If they mean the same thing, they stay up.":"Tap a card, then tap the card that means the same thing."}</p></div>`;
+    root.querySelector(".dq-back").onclick=()=>{clearInterval(tick);home()};
+    tick=setInterval(()=>{const el=$("dcStat");if(!el){clearInterval(tick);return}el.textContent=`${moves} moves · ${fmt((Date.now()-t0)/1000)}`},500);
+    root.querySelectorAll(".dc-tile").forEach(b=>b.onclick=()=>tap(+b.dataset.i,b))}
+  function tap(i,b){const t=tiles[i];if(lock||t.done||open.includes(i))return;
+    if(PRG.view==="down"){b.classList.add("show");flipS()}else b.classList.add("sel");
+    open.push(i);if(open.length<2)return;moves++;const [x,y]=open,A=tiles[x],B=tiles[y],els=open.map(k=>root.querySelector(`[data-i="${k}"]`));
+    if(A.p===B.p&&A.side!==B.side){A.done=B.done=true;found++;els.forEach(e=>{e.classList.remove("sel");e.classList.add("show","ok")});open=[];yes();$("dcFound").textContent=`${found} / 6`;$("dcMsg").innerHTML=`<b>Match!</b> ${(dealWhy(A)||"")}`;
+      if(found===6)setTimeout(matchDone,700)}
+    else{lock=true;els.forEach(e=>e.classList.add("bad"));no();$("dcMsg").textContent="Not a pair. Try again!";
+      setTimeout(()=>{els.forEach(e=>{e.classList.remove("bad","sel");if(PRG.view==="down")e.classList.remove("show")});open=[];lock=false},PRG.view==="down"?1000:500)}}
+  let whyOf={};function dealWhy(t){return whyOf[t.p]}
+  const _deal=deal;deal=function(tp,n){const d=_deal(tp,n);whyOf={};d.forEach((c,i)=>whyOf[i]=c.why);return d};
+  function matchDone(){clearInterval(tick);const s=(Date.now()-t0)/1000,k="match-"+topic+"-"+(PRG.view||"up"),b=PRG.best=PRG.best||{},nb=!b[k]||moves<b[k].m||(moves===b[k].m&&s<b[k].s);if(nb)b[k]={m:moves,s:Math.round(s)};PRG.stars=(PRG.stars||0)+6;save();win();
+    root.innerHTML=`<div class="dq-done"><img src="ted-jump.webp" alt="" width="140"><h4>All matched!</h4><p class="dq-score">${moves} moves</p><p>in ${fmt(s)}${moves===6?" · perfect, no misses!":""}</p>${nb?'<p class="dq-nb">New best!</p>':""}
+      <div class="dq-acts"><button type="button" class="dq-hint" id="dcHome">Pick a topic</button><button type="button" class="dq-go" id="dcAgain">New board</button></div></div>`;
+    $("dcHome").onclick=home;$("dcAgain").onclick=match}
+
+  document.addEventListener("keydown",e=>{if($("gameCards").hidden||!$("fc"))return;if(e.key===" "||e.key==="Enter"){if(e.target.id!=="fc"){e.preventDefault();$("fc").click()}}else if(e.key==="ArrowRight"&&flipped)$("fcGot").click();else if(e.key==="ArrowLeft"&&flipped)$("fcAgain").click()});
+  home();
+  window.PL4M_DC={MK,deal:(t,n)=>deal(t,n),state:()=>({mode,topic,deck:deck.length,tiles:tiles.map(t=>({p:t.p,side:t.side,done:!!t.done})),moves,found})};
 })();
 
 
