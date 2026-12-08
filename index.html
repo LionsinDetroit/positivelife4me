@@ -2854,7 +2854,7 @@ footer{padding:1.1rem 0 1.3rem}
       </div>
       <div class="tool game dq-card" id="gameDecimal" hidden>
         <h3>Decimal Quest</h3>
-        <p class="g-help">Practice for the 5th grade decimals unit: expanded form, rounding, adding and subtracting, and multiplying by 10, 100 and 1,000. Ten questions a round, with the steps shown when an answer isn't right.</p>
+        <p class="g-help">Practice for the 5th grade decimals unit: expanded form, rounding, adding and subtracting, multiplying, and fractions. Ten questions a round, with the steps shown when an answer isn't right.</p>
         <div id="dqRoot" class="dq"></div>
       </div>
       <div class="tool game dq-card" id="gameCards" hidden>
@@ -6800,19 +6800,36 @@ document.addEventListener("DOMContentLoaded",()=>{
       return {skill:"addsub",kind:"num",q:`<div class="dq-vert">${line(fmt(a,dA))}${line(fmt(b,dB),sub?"−":"+")}<div class="dq-bar"></div></div>`,qText:`${fmt(a,dA)} ${sub?"−":"+"} ${fmt(b,dB)}`,ans,show:C,
         why:`<p>Line up the decimal points${dA!==dB?" and add a zero so both have the same number of places":""}:</p><div class="dq-vert">${line(A)}${line(B,sub?"−":"+")}<div class="dq-bar"></div>${line(C)}</div><p>${sub?"Subtract":"Add"} from right to left${sub?", regrouping when the top digit is smaller":", carrying when a column makes 10 or more"}. The answer is <b>${C}</b>.</p>`,
         hint:dA!==dB?"Line up the decimal points first. Add a zero to the end of the shorter number so they match.":"Line up the decimal points, then work right to left."}},
-    times(lv){const conv=Math.random()<.45;
-      if(conv){const C=pick([["km","m",1000],["m","km",1/1000],["m","cm",100],["cm","m",1/100]]),[from,to,f]=C;
-        const n=from==="km"?pick([R(2,90),R(11,99)/10,R(101,999)/100]):from==="m"&&to==="km"?pick([R(2,99),R(101,999),R(1001,9999)/10]):from==="m"?pick([R(2,20),R(11,99)/10,R(101,999)/100]):pick([R(20,999),R(5,99)]);
-        const ans=Math.round(n*f*1e6)/1e6,big=f>1,p=Math.round(Math.log10(big?f:1/f));
-        return {skill:"times",kind:"num",q:`<span class="dq-unit">1 kilometer = 1,000 meters · 1 meter = 100 centimeters</span>How many <b>${to==="km"?"kilometers":to==="m"?"meters":"centimeters"}</b> is <b>${commas(n)} ${from}</b>?`,unit:to,ans,show:commas(String(ans)),
-          why:`<p>${from==="km"||to==="km"?"1 km = 1,000 m":"1 m = 100 cm"}, so ${big?"multiply":"divide"} by ${big?commas(f):commas(1/f)}: move the decimal point <b>${p} place${p>1?"s":""} to the ${big?"right":"left"}</b>.</p><p class="dq-big">${commas(n)} ${from} = <b>${commas(String(ans))} ${to}</b></p>`,
-          hint:big?"Going to a smaller unit means more of them: multiply.":"Going to a bigger unit means fewer of them: divide."}}
-      const p=R(1,3),f=Math.pow(10,p),div=lv>=1&&Math.random()<.4,n=pick([R(11,99)/10,R(101,999)/100,R(1001,9999)/1000,R(2,99)/(lv>=2?100:10)]);
-      const ans=Math.round((div?n/f:n*f)*1e6)/1e6;
-      return {skill:"times",kind:"num",q:`<b>${n} ${div?"÷":"×"} ${commas(f)}</b> = ?`,ans,show:commas(String(ans)),
-        why:`<p>${div?"Dividing":"Multiplying"} by ${commas(f)} moves the decimal point <b>${p} place${p>1?"s":""} to the ${div?"left":"right"}</b> (one place for each zero).</p><p class="dq-big">${n} ${div?"÷":"×"} ${commas(f)} = <b>${commas(String(ans))}</b></p>`,
-        hint:`Count the zeros in ${commas(f)}: that's how many places the decimal point moves, ${div?"left when you divide":"right when you multiply"}.`}}};
-  const SK=[["expanded","Expanded form","2.349 = (2 × 1) + (3 × 1/10) + …","🧩"],["rounding","Rounding","Five or more, let it soar!","🎯"],["addsub","Add & subtract","4.98 + 2.34 · 5.01 − 2.40","➕"],["times","× 10, 100, 1000","…and km, m, cm","🚀"],["mixed","Mixed review","A bit of everything","⭐"]];
+    // multiplying: by 10, 100, 1000; a whole number times a decimal; a decimal times a decimal
+    times(lv){const kind=lv===0?pick(["ten","ten","wd"]):lv===1?pick(["ten","wd","wd","dd"]):pick(["ten","wd","dd","dd"]);
+      if(kind==="ten"){const p=R(1,3),f=Math.pow(10,p),n=pick([R(11,99)/10,R(101,999)/100,R(1001,9999)/1000,R(2,99)/(lv>=2?100:10)]),ans=Math.round(n*f*1e6)/1e6;
+        return {skill:"times",kind:"num",q:`<b>${n} × ${commas(f)}</b> = ?`,ans,show:commas(String(ans)),
+          why:`<p>Multiplying by ${commas(f)} moves the decimal point <b>${p} place${p>1?"s":""} to the right</b> (one place for each zero).</p><p class="dq-big">${n} × ${commas(f)} = <b>${commas(String(ans))}</b></p>`,
+          hint:`Count the zeros in ${commas(f)}: that's how many places the decimal point moves to the right.`}}
+      // whole numbers underneath, then put back the decimal places
+      const da=kind==="wd"?(lv>=1?pick([1,2]):1):(lv>=2?pick([1,2]):1),db=kind==="wd"?0:1;
+      const ia=kind==="wd"?R(11,lv>=1?999:99):R(2,lv>=2?99:9),ib=kind==="wd"?R(2,9):R(2,9);
+      const A=(ia/Math.pow(10,da)).toFixed(da),B=db?(ib/10).toFixed(1):String(ib),places=da+db,prod=ia*ib,ans=+(prod/Math.pow(10,places)).toFixed(places),show=String(ans);
+      const ord=Math.random()<.5&&kind==="wd";const left=ord?B:A,right=ord?A:B;
+      return {skill:"times",kind:"num",q:`<b>${left} × ${right}</b> = ?`,ans,show,
+        why:`<p>1. Multiply as if there were no decimal points: <b>${ia} × ${ib} = ${prod}</b>.</p><p>2. Count the decimal places in the numbers you multiplied: ${A} has ${da}${db?`, ${B} has 1`:""}, so <b>${places}</b> in all.</p><p>3. Put ${places} decimal place${places>1?"s":""} in the answer: <b>${(prod/Math.pow(10,places)).toFixed(places)}</b>${(prod/Math.pow(10,places)).toFixed(places)!==show?` = <b>${show}</b>`:""}.</p>`,
+        hint:"Multiply like whole numbers first. Then count how many digits are after the decimal points in both numbers, and give the answer that many decimal places."}},
+    // decimals and fractions: tenths, hundredths, thousandths, and everyday fractions like 3/4
+    fractions(lv){const fq=(n,d)=>`<span class="dq-frac"><i>${n}</i><i>${d}</i></span>`,kind=pick(lv===0?["toF","toD","toD","common"]:["toF","toD","common","common","pick"]);
+      const P=R(1,lv===0?2:3),D=Math.pow(10,P),n=P===1?R(1,9):P===2?R(1,99):R(1,999),dec=(n/D).toFixed(P),PN=["tenths","hundredths","thousandths"][P-1];
+      if(kind==="toF")return {skill:"fractions",kind:"num",q:`Write <b>${dec}</b> as a fraction.<div class="dq-exp"><b>${dec}</b> = ${fq("?",D)}</div>`,ans:n,show:`${n}/${D}`,
+        why:`<p>${dec} has ${P} decimal place${P>1?"s":""}, so it's <b>${PN}</b>: the bottom number is ${commas(D)}.</p><p class="dq-big">${dec} = ${fq(n,D)}</p>`,hint:`Count the digits after the decimal point. 1 digit = tenths (10), 2 = hundredths (100), 3 = thousandths (1,000).`};
+      if(kind==="toD")return {skill:"fractions",kind:"num",q:`Write ${fq(n,D)} as a decimal.`,ans:+dec,show:dec,
+        why:`<p>The bottom number is ${commas(D)}, so the answer has <b>${P} decimal place${P>1?"s":""}</b> (${PN}).</p><p class="dq-big">${fq(n,D)} = <b>${dec}</b></p>`,hint:`Over ${commas(D)} means ${P} digit${P>1?"s":""} after the decimal point.${P>1&&String(n).length<P?" Fill the empty places with zeros.":""}`};
+      const C=pick([[1,2,50],[1,4,25],[3,4,75],[1,5,20],[2,5,40],[3,5,60],[4,5,80],[1,10,10],[1,20,5],[3,10,30],[1,25,4],[7,20,35]]),[cn,cd,h100]=C,cv=+(h100/100).toFixed(2);
+      if(kind==="common")return {skill:"fractions",kind:"num",q:`Write ${fq(cn,cd)} as a decimal.`,ans:cv,show:String(cv),
+        why:`<p>Make the bottom number 100: ${cd} × ${100/cd} = 100, so multiply the top by ${100/cd} too.</p><p class="dq-big">${fq(cn,cd)} = ${fq(h100,100)} = <b>${cv}</b></p>`,hint:`What do you multiply ${cd} by to make 100? Do the same to the top number.`};
+      // which fraction matches this decimal?
+      const opts=[[n,D],[n,D*10],[n,D/10>=10?D/10:D*100]];const t=(a,b)=>fq(a,b);
+      return {skill:"fractions",kind:"choice",q:`Which fraction is the same as <b>${dec}</b>?`,choices:shuffle0(opts.map(([a,b])=>({v:a/b,t:t(a,b)}))),ans:n/D,show:`${n}/${D}`,
+        why:`<p>${dec} has ${P} decimal place${P>1?"s":""}, so it's ${PN}: <b>${n}/${D}</b>.</p>`,hint:"Count the digits after the decimal point to find tenths, hundredths or thousandths."}}};
+  const shuffle0=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const SK=[["expanded","Expanded form","2.349 = (2 × 1) + (3 × 1/10) + …","🧩"],["rounding","Rounding","Five or more, let it soar!","🎯"],["addsub","Add & subtract","4.98 + 2.34 · 5.01 − 2.40","➕"],["times","Multiply","× 10, 100, 1000 · 2.4 × 3 · 0.4 × 0.6","✖️"],["fractions","Fractions","0.37 = 37/100 · 3/4 = 0.75","🍕"],["mixed","Mixed review","A bit of everything","⭐"]];
 
   // ----- sound -----
   let ac=null;function tone(f,d,v,w){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime+(w||0),o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v||.12,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
@@ -6821,8 +6838,8 @@ document.addEventListener("DOMContentLoaded",()=>{
   // ----- game state -----
   // a round is 10 slots: new, skip (saved for later), right or wrong. It's saved as it goes, so she can come back to it.
   const N=10;let skill="",cur=null,qn=0,right=0,streak=0,lvl={},answered=false,input="",tries=0,boxVals=[],slots=[],cs=-1;
-  const RKEY="dq-round",saveRound=()=>{try{localStorage.setItem(RKEY,JSON.stringify({skill,slots,right,streak,lvl,cs}))}catch(e){}},
-    loadRound=()=>{try{const r=JSON.parse(localStorage.getItem(RKEY));return r&&r.slots&&r.slots.some(s=>s.st==="new"||s.st==="skip")?r:null}catch(e){return null}},
+  const RKEY="dq-round",saveRound=()=>{try{localStorage.setItem(RKEY,JSON.stringify({v:2,skill,slots,right,streak,lvl,cs}))}catch(e){}},
+    loadRound=()=>{try{const r=JSON.parse(localStorage.getItem(RKEY));return r&&r.v===2&&r.slots&&r.slots.some(s=>s.st==="new"||s.st==="skip")?r:null}catch(e){return null}},
     clearRound=()=>{try{localStorage.removeItem(RKEY)}catch(e){}};
   const SKN=Object.fromEntries(SK.map(s=>[s[0],s[1]]));
   // full screen while playing on a phone, so nothing covers the pad
@@ -6841,7 +6858,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     if(i<0){const sk=slots.map((s,j)=>s.st==="skip"?j:-1).filter(j=>j>=0);i=sk.find(j=>j>cs);if(i==null)i=sk[0]}
     if(i==null||i<0){clearRound();return done()}
     cs=i;answered=false;input="";tries=0;const s=slots[i];
-    if(!s.q){const k=skill==="mixed"?pick(["expanded","rounding","addsub","times"]):skill;s.q=MK[k](lvl[k]||0)}
+    if(!s.q){const k=skill==="mixed"?pick(["expanded","rounding","addsub","times","fractions"]):skill;s.q=MK[k](lvl[k]||0)}
     cur=s.q;qn=N-left()+1;boxVals=cur.boxes?cur.boxes.map(()=>""):[];saveRound();fs(true);draw()}
   function skip(){if(answered)return;slots[cs].st="skip";saveRound();const others=slots.some((s,j)=>j!==cs&&(s.st==="new"||s.st==="skip"));
     if(!others){$("dqFb").innerHTML='<div class="dq-tip">This is the last one left. Give it a try, or use 💡 Hint!</div>';slots[cs].st="new";return}next()}
@@ -6927,14 +6944,17 @@ document.addEventListener("DOMContentLoaded",()=>{
     addsub(){const d=R(1,2),sub=Math.random()<.5;let a=R(11,999)/Math.pow(10,d),b=R(11,899)/Math.pow(10,d);if(sub&&b>a)[a,b]=[b,a];if(sub&&a===b)a+=1;
       const A=a.toFixed(d),B=b.toFixed(d),ans=(sub?a-b:a+b).toFixed(d);
       return {a:`<b class="dc-num">${A} ${sub?"−":"+"} ${B}</b>`,b:`<b class="dc-num">${ans}</b>`,why:`Line up the decimal points and ${sub?"subtract":"add"} right to left.`,key:"a"+ans}},
-    times(){const p=R(1,3),f=Math.pow(10,p),div=Math.random()<.4,n=pick([R(11,99)/10,R(101,999)/100,R(2,99)/10]),ans=clean(div?n/f:n*f);
-      return {a:`<b class="dc-num">${clean(n)} ${div?"÷":"×"} ${commas(f)}</b>`,b:`<b class="dc-num">${commas(ans)}</b>`,why:`Move the decimal point ${p} place${p>1?"s":""} to the ${div?"left":"right"}.`,key:"t"+ans}},
-    metric(){const C=pick([["km","m",1000],["m","km",.001],["m","cm",100],["cm","m",.01]]),[f,t,k]=C;
-      const n=f==="km"?pick([R(2,90),R(11,99)/10]):f==="m"&&t==="km"?pick([R(2,99),R(101,999)]):f==="m"?pick([R(2,20),R(11,99)/10]):pick([R(20,999)]);
-      const ans=clean(n*k);
-      return {a:`<b class="dc-num">${commas(clean(n))} ${f}</b>`,b:`<b class="dc-num">${commas(ans)} ${t}</b>`,why:`${f==="km"||t==="km"?"1 km = 1,000 m":"1 m = 100 cm"}, so ${k>1?"multiply":"divide"}.`,key:"m"+ans+t}}};
+    times(){const kind=pick(["ten","wd","dd"]);
+      if(kind==="ten"){const p=R(1,3),f=Math.pow(10,p),n=pick([R(11,99)/10,R(101,999)/100,R(2,99)/10]),ans=clean(n*f);
+        return {a:`<b class="dc-num">${clean(n)} × ${commas(f)}</b>`,b:`<b class="dc-num">${commas(ans)}</b>`,why:`Move the decimal point ${p} place${p>1?"s":""} to the right.`,key:"t"+ans}}
+      const da=kind==="wd"?pick([1,2]):1,ia=kind==="wd"?R(11,299):R(2,9),ib=R(2,9),places=da+(kind==="dd"?1:0),A=(ia/Math.pow(10,da)).toFixed(da),B=kind==="dd"?(ib/10).toFixed(1):String(ib),ans=clean(ia*ib/Math.pow(10,places));
+      return {a:`<b class="dc-num">${A} × ${B}</b>`,b:`<b class="dc-num">${ans}</b>`,why:`${ia} × ${ib} = ${ia*ib}, then ${places} decimal place${places>1?"s":""}.`,key:"t"+ans}},
+    fraction(){if(Math.random()<.45){const C=pick([[1,2,"0.5"],[1,4,"0.25"],[3,4,"0.75"],[1,5,"0.2"],[2,5,"0.4"],[3,5,"0.6"],[4,5,"0.8"],[1,20,"0.05"],[1,25,"0.04"],[7,20,"0.35"]]);
+        return {a:fr([C[0],C[1]]),b:`<b class="dc-num">${C[2]}</b>`,why:`Make the bottom 100: ${C[0]}/${C[1]} = ${Math.round(C[0]*100/C[1])}/100 = ${C[2]}.`,key:"f"+C[2]}}
+      const P=R(1,3),D=Math.pow(10,P),n=P===1?R(1,9):P===2?R(1,99):R(1,999),dec=(n/D).toFixed(P);
+      return {a:`<b class="dc-num">${dec}</b>`,b:fr([n,D]),why:`${P} decimal place${P>1?"s":""} means ${["tenths","hundredths","thousandths"][P-1]}.`,key:"f"+dec}}};
   const TOPICS=[["place","Place value","Expanded form, digit values, word form","🧩",["expanded","value","word"]],["rounding","Rounding","Nearest whole, tenth, hundredth","🎯",["rounding"]],
-    ["addsub","Add & subtract","Line up the decimal points","➕",["addsub"]],["times","× ÷ 10s & metric","×10, ×100, ×1000, km, m, cm","🚀",["times","metric"]],["mix","Mix it up","A bit of everything","⭐",["expanded","value","word","rounding","addsub","times","metric"]]];
+    ["addsub","Add & subtract","Line up the decimal points","➕",["addsub"]],["times","Multiply","× 10s, whole × decimal, decimal × decimal","✖️",["times"]],["fractions","Fractions","Decimals as fractions, 3/4 = 0.75","🍕",["fraction"]],["mix","Mix it up","A bit of everything","⭐",["expanded","value","word","rounding","addsub","times","fraction"]]];
   // n pairs with no repeats, so every card has exactly one match
   function deal(topic,n){const mk=TOPICS.find(t=>t[0]===topic)[4],out=[],seen=new Set();let guard=0;
     // a card's identity: plain numbers by value (so 4.2 and 4.20 count as the same), anything else by its text
@@ -6948,8 +6968,8 @@ document.addEventListener("DOMContentLoaded",()=>{
   let mode="flash",topic="";
   // full screen while playing on a phone; an unfinished flashcard deck is kept so she can come back to it
   const wrap=root.closest(".dq-card"),fs=on=>{wrap.classList.toggle("dq-fs",on);document.body.classList.toggle("dq-lock",on);if(on)wrap.scrollTop=0};
-  const FKEY="dc-round",saveDeck=()=>{try{localStorage.setItem(FKEY,JSON.stringify({topic,deck,first,total,seen:[...seenIds]}))}catch(e){}},
-    loadDeck=()=>{try{const r=JSON.parse(localStorage.getItem(FKEY));return r&&r.deck&&r.deck.length?r:null}catch(e){return null}},clearDeck=()=>{try{localStorage.removeItem(FKEY)}catch(e){}};
+  const FKEY="dc-round",saveDeck=()=>{try{localStorage.setItem(FKEY,JSON.stringify({v:2,topic,deck,first,total,seen:[...seenIds]}))}catch(e){}},
+    loadDeck=()=>{try{const r=JSON.parse(localStorage.getItem(FKEY));return r&&r.v===2&&r.deck&&r.deck.length?r:null}catch(e){return null}},clearDeck=()=>{try{localStorage.removeItem(FKEY)}catch(e){}};
   function home(){const b=PRG.best||{},rd=mode==="flash"?loadDeck():null;fs(false);clearInterval(tick);
     root.innerHTML=`<div class="dc-home"><div class="dc-modes" role="group" aria-label="Game"><button type="button" data-m="flash" aria-pressed="${mode==="flash"}">🃏 Flashcards</button><button type="button" data-m="match" aria-pressed="${mode==="match"}">🧩 Matching</button></div>
       <p class="dc-say">${mode==="flash"?"Tap a card to flip it. Say the answer in your head first!":"Find the pairs that mean the same thing."}</p>
