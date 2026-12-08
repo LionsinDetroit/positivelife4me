@@ -1534,6 +1534,43 @@ input,select,textarea{background:#0C1F27!important;color:#E6F5EC!important;borde
 .ft-tr{color:#FFE7C2!important}.ft-tr.pop{animation:ftPop .35s}
 @keyframes ftPop{50%{transform:scale(1.25)}}
 #ftOver .hf-stats{gap:1.6rem}
+/* Decimal Quest */
+.dq-card{max-width:760px}
+.dq{--dq1:#72DCAE;--dq2:#FFD54A;color:#E6F5EC;text-align:left}
+.dq-hello{display:flex;gap:1rem;align-items:center;margin:.4rem 0 1rem}.dq-hello img{width:96px;height:auto}.dq-hello b{display:block;font-size:1.4rem}.dq-hello span{display:block;color:#B5CCC4}.dq-hello .dq-total{color:var(--dq2);font-weight:800;margin-top:.2rem}
+.dq-skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.7rem}
+.dq-skill{display:grid;gap:.15rem;text-align:left;font:inherit;color:inherit;background:#12303A;border:1.5px solid #1F4A57;border-radius:18px;padding:.9rem 1rem;cursor:pointer}
+.dq-skill:hover{border-color:var(--dq1)}.dq-skill i{font-style:normal;font-size:1.8rem}.dq-skill b{font-size:1.1rem}.dq-skill span{color:#B5CCC4;font-size:.85rem}.dq-skill em{font-style:normal;color:var(--dq2);font-weight:800;font-size:.8rem;margin-top:.2rem}
+.dq-top{display:flex;align-items:center;gap:.7rem;margin-bottom:.8rem}.dq-back{font:inherit;font-size:1.2rem;width:42px;height:42px;border-radius:12px;border:1.5px solid #1F4A57;background:#12303A;color:#fff;cursor:pointer}
+.dq-dots{display:flex;gap:5px;flex:1}.dq-dots i{flex:1;height:8px;border-radius:8px;background:#1F4A57}.dq-dots i.d{background:var(--dq1)}.dq-dots i.n{background:var(--dq2)}
+.dq-st{font-weight:900;color:var(--dq2);white-space:nowrap}
+.dq-qwrap{display:flex;gap:.8rem;align-items:center;background:#12303A;border-radius:20px;padding:1rem}
+.dq-ted{width:74px;height:auto;flex:none}.dq-ted.hop{animation:dqHop .6s ease}@keyframes dqHop{40%{transform:translateY(-14px) rotate(-6deg)}}
+.dq-q{font-size:clamp(1.15rem,3.6vw,1.5rem);line-height:1.5;flex:1}.dq-q u{text-decoration-thickness:3px;text-decoration-color:var(--dq2)}
+.dq-unit{display:block;font-size:.82rem;color:#B5CCC4;margin-bottom:.3rem}
+.dq-exp{font-size:1.1rem;margin-top:.4rem;line-height:2}
+.dq-frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.72em;line-height:1.05;margin:0 .1em}.dq-frac i{font-style:normal}.dq-frac i:first-child{border-bottom:2px solid currentColor;padding:0 .2em}
+.dq-vert{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.6rem;line-height:1.3;display:inline-block;text-align:right}.dq-row{white-space:pre}.dq-op{display:inline-block;width:1.2em;text-align:left;color:var(--dq2)}.dq-bar{border-top:3px solid #E6F5EC;margin:.15rem 0}
+.dq-ans{display:flex;justify-content:center;align-items:center;gap:.5rem;margin:1rem 0 .6rem}.dq-ans b{font-size:1.3rem}
+.dq-in{min-width:9ch;text-align:center;font-size:2rem;font-weight:900;padding:.3rem .8rem;border-radius:14px;background:#0B1F27;border:2px solid #1F4A57;letter-spacing:.04em}.dq-in i{font-style:normal;color:#4E6B73}.dq-in.right{border-color:var(--dq1);color:var(--dq1)}.dq-in.wrong{border-color:#E5536B;color:#FFB3B3}
+.dq-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;max-width:340px;margin:0 auto}
+.dq-pad button{font:inherit;font-size:1.5rem;font-weight:800;padding:.65rem 0;border-radius:14px;border:0;background:#1A4250;color:#fff;cursor:pointer;box-shadow:0 3px 0 #0E2A33}.dq-pad button:active{transform:translateY(2px);box-shadow:none}
+.dq-boxes{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;justify-content:center;font-size:1.25rem;margin:1rem 0}
+.dq-bx{display:inline-flex;align-items:center;gap:.25rem;white-space:nowrap}.dq-bx input{width:2.2em;height:2.2em;text-align:center;font:inherit;font-weight:900;font-size:1.3rem;border-radius:10px;border:2px solid #1F4A57;background:#0B1F27;color:#fff}
+.dq-bx input.right{border-color:var(--dq1)}.dq-bx input.wrong{border-color:#E5536B}
+.dq-choices{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:1rem 0}.dq-choices button{font:inherit;font-size:1.25rem;font-weight:800;padding:.8rem;border-radius:16px;border:2px solid #1F4A57;background:#12303A;color:#fff;cursor:pointer}.dq-choices button small{display:block;font-size:.75rem;color:#B5CCC4;font-weight:600}
+.dq-choices button.right{border-color:var(--dq1);background:#1C4A3C}.dq-choices button.wrong{border-color:#E5536B;background:#4A1C26}.dq-choices button.dim{opacity:.5}
+.dq-acts{display:flex;gap:.6rem;justify-content:center;margin:.9rem 0 .3rem}
+.dq-go,.dq-hint{font:inherit;font-weight:900;font-size:1.1rem;padding:.75rem 1.6rem;border-radius:999px;border:0;cursor:pointer}.dq-go{background:var(--dq1);color:#06261A;box-shadow:0 4px 0 #3E9F78}.dq-hint{background:#1A4250;color:#fff}
+.dq-fb{min-height:1.5em}.dq-tip{background:#1A3540;border-left:4px solid var(--dq2);padding:.6rem .8rem;border-radius:10px;color:#E6F5EC}
+.dq-ok{text-align:center;font-size:1.4rem;font-weight:900;color:var(--dq1)}.dq-ok span{display:block;font-size:1rem;color:#B5CCC4;font-weight:700}
+.dq-no{font-size:1.1rem;color:#FFB3B3;margin-bottom:.4rem}.dq-why{background:#12303A;border-radius:16px;padding:.8rem 1rem}.dq-why p{margin:.4rem 0}.dq-big{font-size:1.3rem}
+.dq-chart{display:flex;justify-content:center;gap:3px;margin:.4rem 0;overflow-x:auto}.dq-col{position:relative;display:flex;flex-direction:column;align-items:center;min-width:62px;background:#0B1F27;border-radius:8px;padding:.3rem .2rem}
+.dq-col small{font-size:.62rem;color:#9FB2B7;writing-mode:horizontal-tb}.dq-col b{font-size:1.6rem;color:#7FB8FF;width:1.6em;height:1.6em;display:grid;place-items:center;border-radius:50%}.dq-col.lit{background:#4A4420}.dq-col b.circ{outline:3px solid #E9C46A}
+.dq-dot{position:absolute;right:-6px;bottom:.45rem;font-size:1.4rem;color:#fff}
+.dq-rule{text-align:center;font-weight:900;margin:.2rem 0}
+.dq-done{text-align:center}.dq-done h4{font-size:1.6rem;margin:.4rem 0}.dq-score{font-size:2.2rem;font-weight:900;margin:0}.dq-stars{font-size:2rem;margin:.2rem 0;color:var(--dq2)}.dq-nb{color:var(--dq1);font-weight:800}
+@media (max-width:560px){.dq-qwrap{flex-direction:column;text-align:center}.dq-ted{width:60px}.dq-choices{grid-template-columns:1fr}.dq-col{min-width:52px}}
 .hop-chars{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;margin:.2rem 0 .6rem}
 .hop-chars button{display:inline-flex;align-items:center;gap:.4rem;font:inherit;font-size:.82rem;font-weight:700;padding:.35rem .7rem;border-radius:999px;border:1.5px solid #1F3D47;background:#0F2630;color:#B5CCC4;cursor:pointer}
 .hop-chars button[aria-pressed="true"]{border-color:#72DCAE;color:#E6F5EC;background:#143340}
@@ -2682,7 +2719,7 @@ footer{padding:1.1rem 0 1.3rem}
     <div class="wrap">
       <h2>Games</h2>
       <p class="sub">Quick games that train memory and focus. A few minutes is a great mental warm-up or reset.</p>
-      <div class="breath-modes game-tabs" id="gameTabs"><button type="button" data-g="echo" aria-selected="true">Echo</button><button type="button" data-g="match" aria-selected="false">Match</button><button type="button" data-g="leaves" aria-selected="false">Leaf Catch</button><button type="button" data-g="chakra" aria-selected="false">Chakra Align</button><button type="button" data-g="hop" aria-selected="false">Hop Across</button><button type="button" data-g="fetch" aria-selected="false">Fetch with Ted</button><button type="button" data-g="water" aria-selected="false">Grow a Flower</button></div>
+      <div class="breath-modes game-tabs" id="gameTabs"><button type="button" data-g="echo" aria-selected="true">Echo</button><button type="button" data-g="match" aria-selected="false">Match</button><button type="button" data-g="leaves" aria-selected="false">Leaf Catch</button><button type="button" data-g="chakra" aria-selected="false">Chakra Align</button><button type="button" data-g="hop" aria-selected="false">Hop Across</button><button type="button" data-g="fetch" aria-selected="false">Fetch with Ted</button><button type="button" data-g="water" aria-selected="false">Grow a Flower</button><button type="button" data-g="decimal" aria-selected="false">Decimal Quest</button></div>
       <div class="tool game" id="gameEcho">
         <h3>Echo</h3>
         <p class="g-help">Watch the pattern light up, then tap it back in the same order. Each round adds one more.</p>
@@ -2766,6 +2803,11 @@ footer{padding:1.1rem 0 1.3rem}
             <div class="hf-stats"><div><small>Score</small><b id="ftOverScore">0</b></div><div><small>Round</small><b id="ftOverRound">1</b></div><div><small>Best</small><b id="ftOverBest">0</b></div></div>
             <p class="hf-c" id="ftOverTr"></p><button type="button" class="hf-go" id="ftAgain">Play again</button></div>
         </div>
+      </div>
+      <div class="tool game dq-card" id="gameDecimal" hidden>
+        <h3>Decimal Quest</h3>
+        <p class="g-help">Practice for the 5th grade decimals unit: expanded form, rounding, adding and subtracting, and multiplying by 10, 100 and 1,000. Ten questions a round, with the steps shown when an answer isn't right.</p>
+        <div id="dqRoot" class="dq"></div>
       </div>
       <div class="tool game" id="gameWater" hidden>
         <h3>Grow a Flower</h3>
@@ -6649,6 +6691,134 @@ document.addEventListener("DOMContentLoaded",()=>{
   window.PL4M_FETCH={state:()=>({T:{X:T.X,z:T.z,h:T.h,mode:T.mode},ball:ball&&{phase:ball.phase,X:ball.X,z:ball.z,h:ball.h},score,round,throws,results:[...results],state,need,started,treats,toy:curToy}),throwTo,give:n=>{treats+=n;toyBox()},toScreen:(X,z)=>[SX(X,z),SY(z)]};
 })();
 
+
+
+/* ---------- Games > Decimal Quest: 5th grade decimals practice (expanded form, rounding, add/subtract, ×10 ×100 ×1000) ---------- */
+(function(){
+  const root=$("dqRoot");if(!root)return;
+  // progress stays on this device and saves even when nobody is signed in
+  const KEY="dq-progress",load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
+  let PRG=load();const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(PRG))}catch(e){}};
+  const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
+  const PLACES=[["ones",1,"1"],["tenths",10,"1/10"],["hundredths",100,"1/100"],["thousandths",1000,"1/1000"]];
+  const fr=d=>d===1?"1":`<span class="dq-frac"><i>1</i><i>${d}</i></span>`;
+  const fmt=(n,d)=>Number(n).toFixed(d);
+  const commas=s=>{const [a,b]=String(s).split(".");return a.replace(/\B(?=(\d{3})+(?!\d))/g,",")+(b!==undefined?"."+b:"")};
+  const num=s=>{s=String(s).replace(/[,\s]/g,"");if(!/^-?\d*\.?\d+$|^-?\d+\.$/.test(s))return NaN;return parseFloat(s)};
+  const same=(a,b)=>Math.abs(a-b)<1e-9*Math.max(1,Math.abs(b));
+  // a place-value chart like the one from class, with one column lit and one digit circled
+  function chart(str,lit,circle,note,noteCol){const [w,f=""]=str.split("."),cols=[];
+    const names=["Tens","Ones","Tenths","Hundredths","Thousandths"],ws=w.padStart(2," ").slice(-2).split(""),fs=f.padEnd(3," ").slice(0,3).split("");
+    const digits=[...ws,...fs];
+    return `<div class="dq-chart">${names.map((n,i)=>`<div class="dq-col${i===lit?" lit":""}"><small>${n}</small><b class="${i===circle?"circ":""}">${digits[i].trim()}</b>${i===1?'<span class="dq-dot">•</span>':""}</div>`).join("")}</div>${note?`<p class="dq-rule" style="color:${noteCol}">${note}</p>`:""}`}
+
+  // ----- question makers: each returns {skill, q (html), kind: num|boxes|choice, ans, show (html for the answer), why (worked solution), hint} -----
+  const MK={
+    expanded(lv){const dp=Math.min(3,lv+1),dg=[R(1,9),...Array.from({length:dp},(_,i)=>i===dp-1?R(1,9):R(0,9))],s=dg[0]+"."+dg.slice(1).join("");
+      const kind=Math.random();
+      if(kind<.45){ // fill in the expanded form
+        return {skill:"expanded",kind:"boxes",q:`Write <b>${s}</b> in expanded form.`,boxes:dg.map((d,i)=>({label:`× ${fr(PLACES[i][1])})`,ans:d})),
+          show:dg.map((d,i)=>`(${d} × ${fr(PLACES[i][1])})`).join(" + "),
+          why:chart(s,-1,-1)+`<p>${dg.map((d,i)=>`<b>${d}</b> is in the <b>${PLACES[i][0]}</b> place → (${d} × ${fr(PLACES[i][1])})`).join("<br>")}</p>`,
+          hint:"Each digit gets multiplied by its place: ones = 1, tenths = 1/10, hundredths = 1/100, thousandths = 1/1000."}}
+      if(kind<.75){ // back to a number
+        return {skill:"expanded",kind:"num",q:`What number is this?<div class="dq-exp">${dg.map((d,i)=>`(${d} × ${fr(PLACES[i][1])})`).join(" + ")}</div>`,ans:+s,show:s,
+          why:`<p>Put each digit in its place:</p>`+chart(s,-1,-1)+`<p>So the number is <b>${s}</b>.</p>`,hint:"The digit with × 1/10 goes right after the decimal point. Then hundredths, then thousandths."}}
+      // the value of one digit
+      const k=R(1,dp),d=dg[k]||(dg[k]=R(1,9)),s2=dg[0]+"."+dg.slice(1).join(""),val=d/PLACES[k][1];
+      const opts=[1,2,3].map(i=>d/PLACES[i][1]);opts.push(d);
+      return {skill:"expanded",kind:"choice",q:`In <b>${s2.replace(new RegExp(`^(\\d\\.\\d{${k-1}})${d}`),`$1<u>${d}</u>`)}</b>, what is the value of the underlined <b>${d}</b>?`,
+        choices:[...new Set(opts)].sort((a,b)=>b-a).map(v=>({v,t:`${v} <small>(${v===d?d+" ones":d+" "+PLACES.find(p=>same(d/p[1],v))[0]})</small>`})),ans:val,show:`${val} (${d} ${PLACES[k][0]})`,
+        why:chart(s2,k+1,-1)+`<p>The ${d} is in the <b>${PLACES[k][0]}</b> place, so it's worth ${d} × ${fr(PLACES[k][1])} = <b>${val}</b>.</p>`,hint:"Count places after the decimal point: 1st = tenths, 2nd = hundredths, 3rd = thousandths."}},
+    rounding(lv){const dp=lv>=2?3:2,to=pick(lv===0?[0,1]:lv===1?[0,1,1,2]:[1,2,2]),place=Math.min(to,dp-1);
+      const ones=R(1,lv>=2?99:9),fracD=Array.from({length:dp},()=>R(0,9));if(fracD[place]===undefined)fracD[place]=R(0,9);
+      const s=ones+"."+fracD.join(""),v=+s,next=fracD[place],m=Math.pow(10,place),ans=Math.round(v*m+1e-9)/m;
+      const name=["whole number","tenth","hundredth"][place],up=next>=5;
+      const w=String(ones),litCol=place===0?1:place+1,circ=place+2;
+      return {skill:"rounding",kind:"num",q:`Round <b>${s}</b> to the nearest <b>${name}</b>.`,ans,show:fmt(ans,place),
+        why:(w.length<=2?chart(s,litCol,circ,up?"Five or more, let it soar":"Four or less, let it rest",up?"#4FC08D":"#E5536B"):"")+
+          `<p>Look at the digit to the right of the ${name==="whole number"?"ones":name+"s"} place: <b>${next}</b>. ${up?"It's 5 or more, so round <b>up</b>.":"It's 4 or less, so the digit stays the same."} The answer is <b>${fmt(ans,place)}</b>.</p>`,
+        hint:"Find the place you're rounding to, then look at the digit just to its right. Five or more, let it soar. Four or less, let it rest."}},
+    addsub(lv){let dA=lv===0?1:2,dB=lv>=2?pick([1,2]):dA;const dp=Math.max(dA,dB),sub=Math.random()<.5;
+      let a=R(lv===0?10:100,lv>=2?2999:999)/Math.pow(10,dA),b=R(lv===0?10:100,lv>=2?1999:899)/Math.pow(10,dB);
+      if(sub&&b>a){[a,b]=[b,a];[dA,dB]=[dB,dA]}   // keep each number's own decimal places when they swapif(sub&&Math.abs(a-b)<.01)a+=1;
+      const ans=Math.round((sub?a-b:a+b)*1000)/1000,A=fmt(a,dp),B=fmt(b,dp),C=fmt(ans,dp),wd=Math.max(A.length,B.length,C.length)+1;
+      const line=(t,op)=>`<div class="dq-row"><span class="dq-op">${op||""}</span>${t.padStart(wd," ").replace(/ /g,"&nbsp;")}</div>`;
+      return {skill:"addsub",kind:"num",q:`<div class="dq-vert">${line(fmt(a,dA))}${line(fmt(b,dB),sub?"−":"+")}<div class="dq-bar"></div></div>`,qText:`${fmt(a,dA)} ${sub?"−":"+"} ${fmt(b,dB)}`,ans,show:C,
+        why:`<p>Line up the decimal points${dA!==dB?" and add a zero so both have the same number of places":""}:</p><div class="dq-vert">${line(A)}${line(B,sub?"−":"+")}<div class="dq-bar"></div>${line(C)}</div><p>${sub?"Subtract":"Add"} from right to left${sub?", regrouping when the top digit is smaller":", carrying when a column makes 10 or more"}. The answer is <b>${C}</b>.</p>`,
+        hint:dA!==dB?"Line up the decimal points first. Add a zero to the end of the shorter number so they match.":"Line up the decimal points, then work right to left."}},
+    times(lv){const conv=Math.random()<.45;
+      if(conv){const C=pick([["km","m",1000],["m","km",1/1000],["m","cm",100],["cm","m",1/100]]),[from,to,f]=C;
+        const n=from==="km"?pick([R(2,90),R(11,99)/10,R(101,999)/100]):from==="m"&&to==="km"?pick([R(2,99),R(101,999),R(1001,9999)/10]):from==="m"?pick([R(2,20),R(11,99)/10,R(101,999)/100]):pick([R(20,999),R(5,99)]);
+        const ans=Math.round(n*f*1e6)/1e6,big=f>1,p=Math.round(Math.log10(big?f:1/f));
+        return {skill:"times",kind:"num",q:`<span class="dq-unit">1 kilometer = 1,000 meters · 1 meter = 100 centimeters</span>How many <b>${to==="km"?"kilometers":to==="m"?"meters":"centimeters"}</b> is <b>${commas(n)} ${from}</b>?`,unit:to,ans,show:commas(String(ans)),
+          why:`<p>${from==="km"||to==="km"?"1 km = 1,000 m":"1 m = 100 cm"}, so ${big?"multiply":"divide"} by ${big?commas(f):commas(1/f)}: move the decimal point <b>${p} place${p>1?"s":""} to the ${big?"right":"left"}</b>.</p><p class="dq-big">${commas(n)} ${from} = <b>${commas(String(ans))} ${to}</b></p>`,
+          hint:big?"Going to a smaller unit means more of them: multiply.":"Going to a bigger unit means fewer of them: divide."}}
+      const p=R(1,3),f=Math.pow(10,p),div=lv>=1&&Math.random()<.4,n=pick([R(11,99)/10,R(101,999)/100,R(1001,9999)/1000,R(2,99)/(lv>=2?100:10)]);
+      const ans=Math.round((div?n/f:n*f)*1e6)/1e6;
+      return {skill:"times",kind:"num",q:`<b>${n} ${div?"÷":"×"} ${commas(f)}</b> = ?`,ans,show:commas(String(ans)),
+        why:`<p>${div?"Dividing":"Multiplying"} by ${commas(f)} moves the decimal point <b>${p} place${p>1?"s":""} to the ${div?"left":"right"}</b> (one place for each zero).</p><p class="dq-big">${n} ${div?"÷":"×"} ${commas(f)} = <b>${commas(String(ans))}</b></p>`,
+        hint:`Count the zeros in ${commas(f)}: that's how many places the decimal point moves, ${div?"left when you divide":"right when you multiply"}.`}}};
+  const SK=[["expanded","Expanded form","2.349 = (2 × 1) + (3 × 1/10) + …","🧩"],["rounding","Rounding","Five or more, let it soar!","🎯"],["addsub","Add & subtract","4.98 + 2.34 · 5.01 − 2.40","➕"],["times","× 10, 100, 1000","…and km, m, cm","🚀"],["mixed","Mixed review","A bit of everything","⭐"]];
+
+  // ----- sound -----
+  let ac=null;function tone(f,d,v,w){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime+(w||0),o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v||.12,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
+  const yay=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.18,.1,i*.08)),hmm=()=>{tone(330,.2,.08);tone(262,.3,.08,.18)};
+
+  // ----- game state -----
+  const N=10;let skill="",cur=null,qn=0,right=0,streak=0,lvl={},answered=false,input="",tries=0,boxVals=[];
+  function home(){const best=PRG.best||{};
+    root.innerHTML=`<div class="dq-home"><div class="dq-hello"><img src="ted-stand.webp" alt="" width="110"><div><b>Hi Annabelle!</b><span>Pick a skill to practise. Ted's cheering you on.</span><span class="dq-total">⭐ ${PRG.stars||0} stars collected</span></div></div>
+      <div class="dq-skills">${SK.map(([k,n,ex,ic])=>`<button type="button" class="dq-skill" data-k="${k}"><i>${ic}</i><b>${n}</b><span>${ex}</span><em>${best[k]!=null?`Best ${best[k]}/${N}`:"Not tried yet"}</em></button>`).join("")}</div></div>`;
+    root.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>start(b.dataset.k))}
+  function start(k){skill=k;qn=0;right=0;streak=0;lvl=PRG.lvl?{...PRG.lvl}:{};next()}
+  function next(){if(qn>=N)return done();qn++;answered=false;input="";tries=0;
+    const k=skill==="mixed"?pick(["expanded","rounding","addsub","times"]):skill;cur=MK[k](lvl[k]||0);boxVals=cur.boxes?cur.boxes.map(()=>""):[];draw()}
+  function draw(msg){const c=cur;
+    root.innerHTML=`<div class="dq-play">
+      <div class="dq-top"><button type="button" class="dq-back" aria-label="Back to skills">←</button><div class="dq-dots">${Array.from({length:N},(_,i)=>`<i class="${i<qn-1?"d":i===qn-1?"n":""}"></i>`).join("")}</div><span class="dq-st">${streak>1?`🔥 ${streak}`:""} ⭐ ${right}</span></div>
+      <div class="dq-qwrap"><img class="dq-ted" id="dqTed" src="ted-stand.webp" alt=""><div class="dq-q">${c.q}</div></div>
+      ${c.kind==="choice"?`<div class="dq-choices">${c.choices.map((o,i)=>`<button type="button" data-c="${i}">${o.t}</button>`).join("")}</div>`:
+        c.kind==="boxes"?`<div class="dq-boxes">${c.boxes.map((b,i)=>`<span class="dq-bx">(<input inputmode="numeric" maxlength="1" data-b="${i}" value="${boxVals[i]}" aria-label="digit ${i+1}"> ${b.label}</span>${i<c.boxes.length-1?"<span>+</span>":""}`).join("")}</div>`:
+        `<div class="dq-ans"><span class="dq-in" id="dqIn">${input||'<i>?</i>'}</span>${c.unit?`<b>${c.unit}</b>`:""}</div>
+         <div class="dq-pad">${["7","8","9","4","5","6","1","2","3",".","0","⌫"].map(k=>`<button type="button" data-p="${k}">${k}</button>`).join("")}</div>`}
+      <div class="dq-acts"><button type="button" class="dq-hint" id="dqHint">💡 Hint</button><button type="button" class="dq-go" id="dqGo">${answered?(qn>=N?"See my score":"Next →"):"Check"}</button></div>
+      <div class="dq-fb" id="dqFb" aria-live="polite">${msg||""}</div></div>`;
+    root.querySelector(".dq-back").onclick=home;
+    root.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>key(b.dataset.p));
+    root.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{if(answered)return;check(cur.choices[+b.dataset.c].v,b)});
+    root.querySelectorAll("[data-b]").forEach(inp=>{inp.oninput=()=>{inp.value=inp.value.replace(/\D/g,"").slice(-1);boxVals[+inp.dataset.b]=inp.value;if(inp.value){const n=root.querySelector(`[data-b="${+inp.dataset.b+1}"]`);if(n)n.focus()}};inp.onkeydown=e=>{if(e.key==="Enter")go()}});
+    const first=root.querySelector("[data-b]");if(first&&!answered&&matchMedia("(pointer:fine)").matches)first.focus();
+    $("dqHint").onclick=()=>{if(answered)return;$("dqFb").innerHTML=`<div class="dq-tip">💡 ${cur.hint}</div>`};
+    $("dqGo").onclick=go}
+  function key(k){if(answered)return;if(k==="⌫")input=input.slice(0,-1);else if(k==="."){if(!input.includes("."))input+=input?".":"0."}else if(input.length<10)input=(input==="0"&&k!=="."?"":input)+k;
+    const el=$("dqIn");if(el)el.innerHTML=input||'<i>?</i>'}
+  function go(){if(answered){next();return}
+    if(cur.kind==="num"){if(!input){$("dqFb").innerHTML='<div class="dq-tip">Type your answer with the number pad first.</div>';return}check(num(input))}
+    else if(cur.kind==="boxes"){if(boxVals.some(v=>v===""))return $("dqFb").innerHTML='<div class="dq-tip">Fill in every box first.</div>';check(boxVals.map(Number))}
+    else $("dqFb").innerHTML='<div class="dq-tip">Tap the answer you think is right.</div>'}
+  function check(v,btn){const c=cur,ok=c.kind==="boxes"?v.every((d,i)=>d===c.boxes[i].ans):same(v,c.ans);
+    if(!ok&&tries===0&&c.kind!=="choice"){tries=1;hmm();$("dqFb").innerHTML=`<div class="dq-tip">Not quite. Have another go! 💡 ${c.hint}</div>`;return}
+    answered=true;const k=c.skill;
+    if(ok){right++;streak++;PRG.stars=(PRG.stars||0)+1;if(streak>=3&&(lvl[k]||0)<2){lvl[k]=(lvl[k]||0)+1;streak=0}yay()}
+    else{streak=0;if((lvl[k]||0)>0)lvl[k]--;hmm()}
+    PRG.lvl=lvl;save();
+    draw(ok?`<div class="dq-ok">${pick(["Yes! 🎉","You got it! ⭐","Awesome!","Nailed it! 🙌","Ted is so proud! 🐾"])} <span>${c.show}</span></div>`:`<div class="dq-no"><b>The answer is ${c.show}.</b> Here's how:</div><div class="dq-why">${c.why}</div>`);
+    if(c.kind==="choice")root.querySelectorAll("[data-c]").forEach(b=>{const o=c.choices[+b.dataset.c];b.classList.add(same(o.v,c.ans)?"right":b===btn?"wrong":"dim")});
+    if(c.kind==="num"){const el=$("dqIn");if(el){el.textContent=input;el.classList.add(ok?"right":"wrong")}}
+    if(c.kind==="boxes")root.querySelectorAll("[data-b]").forEach(inp=>{inp.disabled=true;inp.classList.add(+inp.value===c.boxes[+inp.dataset.b].ans?"right":"wrong")});
+    const t=$("dqTed");if(t&&ok){t.src="ted-jump.webp";t.classList.add("hop")}}
+  function done(){const best=PRG.best=PRG.best||{};const nb=best[skill]==null||right>best[skill];if(nb)best[skill]=right;save();
+    const stars=right>=9?3:right>=7?2:right>=5?1:0;if(right>=7)yay();
+    root.innerHTML=`<div class="dq-done"><img src="${right>=7?"ted-jump.webp":"ted-stand.webp"}" alt="" width="150"><h4>${right>=9?"Amazing work!":right>=7?"Great job!":right>=5?"Good practice!":"Keep going, you've got this!"}</h4>
+      <p class="dq-score">${right} out of ${N}</p><p class="dq-stars">${"⭐".repeat(stars)}${"☆".repeat(3-stars)}</p>${nb&&right>0?'<p class="dq-nb">New best for this skill!</p>':""}
+      <div class="dq-acts"><button type="button" class="dq-hint" id="dqHome">Pick a skill</button><button type="button" class="dq-go" id="dqAgain">Play again</button></div></div>`;
+    $("dqHome").onclick=home;$("dqAgain").onclick=()=>start(skill)}
+  document.addEventListener("keydown",e=>{if($("gameDecimal").hidden||!cur||!root.querySelector(".dq-play")||e.target.tagName==="INPUT")return;
+    if(/^[0-9.]$/.test(e.key))key(e.key);else if(e.key==="Backspace")key("⌫");else if(e.key==="Enter")go();else return;e.preventDefault()});
+  home();
+  window.PL4M_DQ={MK,start,state:()=>({skill,qn,right,cur,lvl})};
+})();
 
 
 /* ---------- Grow a Flower: plant, water, pick, sell, and grow your land ---------- */
