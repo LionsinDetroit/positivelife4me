@@ -5979,12 +5979,15 @@ document.addEventListener("DOMContentLoaded",()=>{
       if(type==="road"){const truck=Math.random()<.3,v=dir*(1.2+lvl*2.6)*rnd(.8,1.2),col=pick(["#E5536B","#F2C14E","#5BA3D9","#F7F7F2","#9B7FD1","#4FC08D","#F08A3C"]);
         return{type,run,v,items:lanes(truck?2:2+Math.floor(Math.random()*2),()=>truck?2.6:1.35,truck?3.4:2.6,truck?6:5).map(it=>({...it,truck,col:truck?pick(["#E5536B","#5BA3D9","#4FC08D"]):Math.random()<.5?col:pick(["#E5536B","#F2C14E","#5BA3D9","#F7F7F2","#9B7FD1"])})),...prizeRow(.3)}}
       if(type==="water"){const pads=prev&&prev.type==="water"&&!prev.pads&&Math.random()<.35;
+        const bridge=prev&&prev.type==="water"?prev.bridge:(Math.random()<(r<30?.5:.3)?1+Math.floor(Math.random()*(COLS-3)):null);
         // plenty of lily pads, and they always line up with a pad or log you can reach
-        if(pads){const set=new Set();while(set.size<5+Math.floor(Math.random()*2))set.add(Math.floor(Math.random()*COLS));return{type,run,pads:[...set],items:[],v:0,prize:null,seed:Math.random()}}
+        if(pads){const set=new Set();while(set.size<5+Math.floor(Math.random()*2))set.add(Math.floor(Math.random()*COLS));return{type,run,pads:[...set],items:[],v:0,prize:null,bridge,seed:Math.random()}}
         // more, longer logs with smaller gaps; prizes ride along on some of them
         const v=dir*(.7+lvl*1.5)*rnd(.8,1.15);
-        return{type,run,v,items:lanes(6,()=>2+Math.floor(Math.random()*2)+(Math.random()<.35?1:0),.7,1.3+lvl*1.3).map(it=>Math.random()<.3?{...it,prize:{dx:Math.floor(Math.random()*it.w),k:prizeFor()}}:it),prize:null,seed:Math.random()}}
+        return{type,run,v,bridge,items:lanes(9,()=>2+Math.floor(Math.random()*2)+(Math.random()<.35?1:0),.45,.9+lvl*1.2).map(it=>Math.random()<.3?{...it,prize:{dx:Math.floor(Math.random()*it.w),k:prizeFor()}}:it),prize:null,seed:Math.random()}}
       if(type==="rail")return{type,run,items:[],train:null,wait:rnd(1.5,5),...prizeRow(.3),dir}}
+    // standing on a river's bridge: two squares, always safe
+    const onBr=(row,x)=>!!row&&row.type==="water"&&row.bridge!=null&&(Math.round(x)===row.bridge||Math.round(x)===row.bridge+1);
     function prizeRow(p,blocks){if(Math.random()>p)return{prize:null};const free=[...Array(COLS).keys()].filter(c=>!blocks||!blocks.has(c));return{prize:{c:pick(free),k:prizeFor()}}}
     function grassRow(r,run){const deco=[],blocks=new Set();
       for(let c=LO-4;c<COLS+8;c++){const out=c<0||c>MAXC;
@@ -6071,9 +6074,10 @@ document.addEventListener("DOMContentLoaded",()=>{
       if(!row)return;
       if(row.type==="road"&&invuln<=0&&row.items.some(it=>c>it.x-.12&&c<it.x+it.w+.12)){die("car");return}
       if(row.type==="rail"&&invuln<=0&&row.train&&c>row.train.x-.1&&c<row.train.x+row.train.len+.1){die("train");return}
-      if(row.type==="water"&&hopT===0&&!row.pads){px+=row.v*dt;fromX=px;if(px<-.55||px>MAXC+.55){die("water");return}}}
+      if(row.type==="water"&&hopT===0&&!row.pads&&!onBr(row,px)){px+=row.v*dt;fromX=px;if(onBr(row,px)){px=Math.round(px);fromX=px}   // a log carries you onto the bridge: step up onto it
+        if(px<-.55||px>MAXC+.55){die("water");return}}}
     function land(){const row=rowAt(pr),c=px+.5;if(!row)return;
-      if(row.type==="water"){if(row.pads){if(!row.pads.includes(Math.round(px))){die("water");return}row.bob=.25}
+      if(row.type==="water"&&!onBr(row,px)){if(row.pads){if(!row.pads.includes(Math.round(px))){die("water");return}row.bob=.25}
         else{const log=row.items.find(it=>c>it.x-.28&&c<it.x+it.w+.28);if(!log){die("water");return}log.dip=.2;px=cl(px,log.x-.5+.32,log.x+log.w-.5-.32);
           if(log.prize&&Math.abs(c-(log.x+log.prize.dx+.5))<.75){collect(log.prize.k,px+.5,pr);log.prize=null}}}
       else safe={r:pr,x:Math.round(px)};
@@ -6156,6 +6160,14 @@ document.addEventListener("DOMContentLoaded",()=>{
       x.fillStyle="rgba(90,50,20,.35)";const tz=(dz+.2)*T;for(let k=1;k<it.w*2;k++)x.fillRect(cx-w*T/2+k*T/2+tz*EX,y-T*.22-tz*EY,T*.05,T*.44);
       x.fillStyle="#D9A066";x.fillRect(cx+w*T/2-T*.14+tz*EX,y-T*.3-tz*EY,T*.12,T*.6);
       x.fillStyle="rgba(255,255,255,.5)";x.fillRect(cx-w*T/2-T*.06,y+T*.3,T*.1,T*.05);x.fillRect(cx+w*T/2-T*.02,y+T*.3,T*.1,T*.05)}
+    // a wooden bridge: planks over two squares, a rail down each side, stone ends at the banks
+    function bridge(r,row,y){const cx=SX(row.bridge+1),up=rowAt(r+1),dn=rowAt(r-1),endUp=!up||up.type!=="water",endDn=!dn||dn.type!=="water";
+      x.fillStyle="rgba(0,40,60,.28)";x.fillRect(cx-T*.9+T*.12,y-T/2,T*1.9,T+1);
+      box(cx,y,1.9,1.02,.12,.08,"#A8733F",{top:"#C98F55",side:"#7E5229",front:"#8E5E31"});
+      x.fillStyle="rgba(90,55,25,.45)";const tz=.2*T;for(let k=0;k<4;k++)x.fillRect(cx-T*.95+tz*EX,y-T/2+k*T/4-tz*EY,T*1.9,T*.03);
+      [-.92,.92].forEach(s=>{box(cx+s*T,y,.08,1.02,.2,.05,"#6E4524",{top:"#8E5E31"});box(cx+s*T,y,.08,1.02,.4,.05,"#6E4524",{top:"#9A6A3A"});box(cx+s*T,y,.1,.1,.2,.26,"#5E3A1E")});
+      if(endUp)[-.92,.92].forEach(s=>box(cx+s*T,y-T*.48,.18,.12,.1,.4,"#9AA0A8",{top:"#B8BEC6"}));
+      if(endDn)[-.92,.92].forEach(s=>box(cx+s*T,y+T*.48,.18,.12,.1,.4,"#9AA0A8",{top:"#B8BEC6"}))}
     function pad(c,y,row){const cx=SX(c+.5),b=row.bob>0?row.bob*.2:0;x.fillStyle="rgba(0,60,80,.25)";x.beginPath();x.ellipse(cx+T*.06,y+T*.06,T*.36,T*.28,0,0,7);x.fill();
       x.fillStyle="#3FA857";x.beginPath();x.ellipse(cx,y+b*T,T*.36,T*.28,0,.35,6.0);x.lineTo(cx,y+b*T);x.fill();x.fillStyle="#58C36B";x.beginPath();x.ellipse(cx,y-T*.03+b*T,T*.3,T*.22,0,.35,6.0);x.lineTo(cx,y-T*.03+b*T);x.fill();
       x.fillStyle="#F6A6C1";if((c*7+Math.floor(row.seed*10))%3===0)x.fillRect(cx-T*.12,y-T*.1+b*T,T*.08,T*.08)}
@@ -6203,7 +6215,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       // objects, far rows first
       const t=hopT>0?1-hopT/HOP:1,hx=fromX+(px-fromX)*t,hr=fromR+(pr-fromR)*t,hz=Math.sin(t*Math.PI)*.42*(hopT>0?1:0);
       for(let r=r1;r>=r0;r--){const row=rowAt(r);if(!row)continue;const y=SY(r);
-        if(row.type==="water"){if(row.pads)row.pads.forEach(c=>pad(c,y,row));else row.items.forEach(it=>{log(it,y,row);if(it.prize)prize(it.prize.k,it.x+it.prize.dx,y,.12)});if(row.bob>0)row.bob-=.016;row.items.forEach(it=>{if(it.dip>0)it.dip-=.016})}
+        if(row.type==="water"){if(row.pads)row.pads.forEach(c=>pad(c,y,row));else row.items.forEach(it=>{log(it,y,row);if(it.prize)prize(it.prize.k,it.x+it.prize.dx,y,.12)});if(row.bob>0)row.bob-=.016;row.items.forEach(it=>{if(it.dip>0)it.dip-=.016});if(row.bridge!=null)bridge(r,row,y)}
         const list=[];
         if(row.type==="grass")row.deco.forEach(d=>{if(d.k!=="flower")list.push([d.c+.5,()=>d.k==="tree"?tree(SX(d.c+.5),y,d.s,d.g,d.c<0||d.c>MAXC,row.z):rock(SX(d.c+.5),y,d.s)])});
         if(row.type==="road")row.items.forEach(it=>list.push([it.x+it.w/2,()=>car(it,y,row)]));
@@ -6253,14 +6265,14 @@ document.addEventListener("DOMContentLoaded",()=>{
     // the preview hops on its own, carefully
     let dT=0;function demo(dt){dT-=dt;if(dT>0||hopT>0)return;dT=.7;const nxt=rowAt(pr+1);if(!nxt)return;const c=Math.round(px)+.5;
       let ok=true;if(nxt.type==="road")ok=!nxt.items.some(it=>{const fx=it.x+nxt.v*.45;return c>fx-1&&c<fx+it.w+1});if(nxt.type==="rail")ok=!nxt.train&&nxt.wait>1.5;
-      if(nxt.type==="water"&&!nxt.pads)ok=nxt.items.some(it=>{const fx=it.x+nxt.v*.15;return c>fx+.2&&c<fx+it.w-.2});if(nxt.type==="water"&&nxt.pads)ok=nxt.pads.includes(Math.round(px));if(nxt.type==="grass")ok=!nxt.blocks.has(Math.round(px));
+      if(nxt.type==="water"&&!nxt.pads)ok=nxt.items.some(it=>{const fx=it.x+nxt.v*.15;return c>fx+.2&&c<fx+it.w-.2});if(nxt.type==="water"&&nxt.pads)ok=nxt.pads.includes(Math.round(px));if(onBr(nxt,px))ok=true;if(nxt.type==="grass")ok=!nxt.blocks.has(Math.round(px));
       if(!ok){const cur=rowAt(pr);if(cur&&cur.type==="grass"){const s=Math.random()<.5?1:-1,tc=Math.round(px)+s;if(tc>=1&&tc<=MAXC-1&&!cur.blocks.has(tc)){fromX=px;fromR=pr;px=tc;hopT=HOP;face=s}}return}
       fromX=px;fromR=pr;pr++;hopT=HOP;if(pr>40){reset()}}
     // the preview needs its own landing check (no sounds, no dying)
     function update(dt){if(full)return playUpdate(dt);time+=dt;const tcx=cl(px+.5,COLS/2-1,COLS/2+1);camX+=(tcx-camX)*Math.min(1,dt*4);camY+=(pr-.6-camY)*Math.min(1,dt*4);ensure();
       for(const [,row] of rows){moveItems(row,dt);
         if(row.type==="rail"){if(row.train){row.train.x+=row.train.v*dt;if(Math.abs(row.train.x)>45){row.train=null;row.wait=rnd(3,6)}}else{row.wait-=dt;if(row.wait<=0){const len=9;row.train={x:row.dir>0?-len-10:COLS+10,len,v:row.dir*18,cars:3}}}}}
-      if(hopT>0){hopT-=dt;if(hopT<=0)hopT=0}const row=rowAt(pr);if(row&&row.type==="water"&&!row.pads&&hopT===0){px+=row.v*dt;fromX=px;if(px<.5||px>MAXC-.5)reset()}
+      if(hopT>0){hopT-=dt;if(hopT<=0)hopT=0}const row=rowAt(pr);if(row&&row.type==="water"&&!row.pads&&hopT===0&&!onBr(row,px)){px+=row.v*dt;fromX=px;if(px<.5||px>MAXC-.5)reset()}
       parts=[]}
 
     // ----- screens -----
@@ -6307,7 +6319,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     window.addEventListener("pl4m-page",()=>{setTimeout(()=>{target();kick()},50)});
     window.addEventListener("storage",()=>{best=Math.max(best,+(store2("pl4m-hop-best")||0));XP=store2("pl4m-hop-xp")||XP;coins=+(store2("pl4m-hop-coins")??coins);owned=store2("pl4m-hop-owned")||owned;updateCard()});
     kick();
-    window.PL4M_HOP={state:()=>({pr,px,score,dead,cause,started,full,coins,best,mist,rows:[...rows.entries()].filter(([r])=>r>=pr-1&&r<=pr+3).map(([r,v])=>[r,v.type])}),hop,die:w=>die(w),at:v=>{time=v},wx:k=>{wx.k=k;wx.t=0;wx.a=1;wx.dur=60;if(k==="rainbow"){wx.k="clear";wx.rainbow=12}if(k==="storm")wx.flash=.35},xp:(k,v)=>{XP[k]=v},lv:k=>lvOf(k),go:r=>{pr=r;px=4;fromR=r;fromX=4;mist=r-5;camY=r;ensure()},prizes:()=>[...rows.entries()].filter(([r])=>r>=pr-2&&r<=pr+8).map(([r,v])=>[r,v.type,v.prize&&v.prize.k,(v.items||[]).filter(i=>i.prize).length,(v.items||[]).length])};
+    window.PL4M_HOP={state:()=>({pr,px,score,dead,cause,started,full,coins,best,mist,rows:[...rows.entries()].filter(([r])=>r>=pr-1&&r<=pr+3).map(([r,v])=>[r,v.type])}),hop,die:w=>die(w),at:v=>{time=v},wx:k=>{wx.k=k;wx.t=0;wx.a=1;wx.dur=60;if(k==="rainbow"){wx.k="clear";wx.rainbow=12}if(k==="storm")wx.flash=.35},xp:(k,v)=>{XP[k]=v},lv:k=>lvOf(k),go:r=>{pr=r;px=4;fromR=r;fromX=4;mist=r-5;camY=r;ensure()},prizes:()=>[...rows.entries()].filter(([r])=>r>=pr-2&&r<=pr+8).map(([r,v])=>[r,v.type,v.prize&&v.prize.k,(v.items||[]).filter(i=>i.prize).length,(v.items||[]).length,v.bridge==null?null:v.bridge,(v.items||[]).reduce((t,i)=>t+i.w,0)])};
   }
 
 
