@@ -6034,7 +6034,10 @@ document.addEventListener("DOMContentLoaded",()=>{
       owl:{n:"Owl",cost:40,c:"#9C6B45"},panda:{n:"Panda",cost:80,c:"#F4F4F4"},unicorn:{n:"Unicorn",cost:150,c:"#FBF4FF"},
       // surprise friends: one is unlocked every GIFT coins collected
       kitten:{n:"Kitten",gift:1,c:"#F2A65A"},puppy:{n:"Puppy",gift:1,c:"#B5652A"},piggy:{n:"Piggy",gift:1,c:"#F6A6C1"},duck:{n:"Duckling",gift:1,c:"#FFD54A"},dragon:{n:"Dragon",gift:1,c:"#4FC08D"},
-      robot:{n:"Robot",gift:1,c:"#B8C2CC"},koala:{n:"Koala",gift:1,c:"#A8B0B8"},tiger:{n:"Tiger",gift:1,c:"#F08A3C"},dino:{n:"Dino",gift:1,c:"#9B7FD1"},mouse:{n:"Mouse",gift:1,c:"#C9CED6"}};
+      robot:{n:"Robot",gift:1,c:"#B8C2CC"},koala:{n:"Koala",gift:1,c:"#A8B0B8"},tiger:{n:"Tiger",gift:1,c:"#F08A3C"},dino:{n:"Dino",gift:1,c:"#9B7FD1"},mouse:{n:"Mouse",gift:1,c:"#C9CED6"},
+      bear:{n:"Bear",gift:1,c:"#8A5A36"},lion:{n:"Lion",gift:1,c:"#F2C14E"},cow:{n:"Cow",gift:1,c:"#F4F4F4"},sheep:{n:"Sheep",gift:1,c:"#F7F4EC"},monkey:{n:"Monkey",gift:1,c:"#9C6B45"},
+      raccoon:{n:"Raccoon",gift:1,c:"#8E949C"},hedgehog:{n:"Hedgehog",gift:1,c:"#8A6A4A"},turtle:{n:"Turtle",gift:1,c:"#4FA35F"},ladybug:{n:"Ladybug",gift:1,c:"#E5354F"},
+      alien:{n:"Alien",gift:1,c:"#7BE08A"},ghost:{n:"Ghost",gift:1,c:"#F4F7FB"},snowman:{n:"Snowman",gift:1,c:"#FFFFFF"},ted:{n:"Ted",gift:1,rare:1,c:"#B5652A"}};
     // kept on this device (works even when nobody is signed in): who's been unlocked and coins collected toward the next surprise
     const GIFT=15,GKEY="hop-gifts",gLoad=()=>{try{return JSON.parse(localStorage.getItem(GKEY))||{got:[],n:0}}catch(e){return {got:[],n:0}}};
     let GF=gLoad();const gSave=()=>{try{localStorage.setItem(GKEY,JSON.stringify(GF))}catch(e){}};
@@ -6201,7 +6204,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 
     // every GIFT coins collected: a surprise friend joins (or a coin bonus once everyone's been found)
     function giftTick(n){GF.n+=n;while(GF.n>=GIFT){GF.n-=GIFT;const left=Object.keys(CHARS).filter(k=>CHARS[k].gift&&!GF.got.includes(k));
-        if(left.length){const k=pick(left);GF.got.push(k);say(`🎁 Surprise! ${CHARS[k].n} wants to hop with you!`,3.2);SFX.level();burst(px+.5,pr,1.2,40,["#FFD54A","#F6A6C1","#72DCAE","#7FE3F0","#ffffff"],3.4,5);runGifts.push(k)}
+        if(left.length){const common=left.filter(k=>!CHARS[k].rare),k=!common.length||Math.random()<.06?pick(left):pick(common);GF.got.push(k);say(CHARS[k].rare?`🌟 Super rare! ${CHARS[k].n} wants to hop with you!`:`🎁 Surprise! ${CHARS[k].n} wants to hop with you!`,3.2);SFX.level();burst(px+.5,pr,1.2,40,["#FFD54A","#F6A6C1","#72DCAE","#7FE3F0","#ffffff"],3.4,5);runGifts.push(k)}
         else{coins+=10;runCoins+=10;say("🎁 Surprise bonus: +10 coins!",2.6);SFX.gem()}}gSave()}
     function collect(k,c,r){const rain=wx&&wx.rainbow>0?2:1,lucky=lvOf(char)>=3&&Math.random()<.25?2:1;
       if(k==="coin"||k==="gem"){const n=(k==="gem"?5:1)*rain*lucky;coins+=n;runCoins+=n;store2("pl4m-hop-coins",coins);(k==="gem"?SFX.gem:SFX.coin)();giftTick(n);
@@ -6335,7 +6338,35 @@ document.addEventListener("DOMContentLoaded",()=>{
       if(k==="dino"){S(.12,.28,.06,.12,"#8A6CC4",-.34,.04);S(.12,.1,0,.12,"#7A5CB4",-.12);S(.12,.1,0,.12,"#7A5CB4",.12);S(.4,.36,.1,.32,"#9B7FD1");S(.3,.34,.36,.22,"#A98CE0",.06,.04);
         [-.1,0,.1].forEach(d=>S(.06,.06,.42,.06,"#FFD54A",d-.04,-.06));fr(.38,.46,.06,.06,"#fff",.0);fr(.38,.47,.03,.03,"#222",.0);fr(.38,.4,.02,.16,"#5B3FA0",.08);fr(.36,.16,.06,.16,"#C9B6F5")}
       if(k==="mouse"){S(.14,.06,.04,.03,"#F4A9B8",-.3,.0);S(.4,.36,.04,.3,"#C9CED6");S(.18,.06,.3,.18,"#C9CED6",-.18,-.04);S(.18,.06,.3,.18,"#C9CED6",.18,-.04);fr(.06,.34,.12,.12,"#F4A9B8",-.18);fr(.06,.34,.12,.12,"#F4A9B8",.18);
-        S(.1,.08,.12,.08,"#DDE1E6",0,.2);fr(.48,.16,.04,.04,"#F08AA0");fr(.36,.22,.05,.05,"#222",-.08);fr(.36,.22,.05,.05,"#222",.08)}}
+        S(.1,.08,.12,.08,"#DDE1E6",0,.2);fr(.48,.16,.04,.04,"#F08AA0");fr(.36,.22,.05,.05,"#222",-.08);fr(.36,.22,.05,.05,"#222",.08)}
+      if(k==="bear"){S(.5,.44,.04,.42,"#8A5A36");S(.12,.08,.44,.1,"#8A5A36",-.17,-.06);S(.12,.08,.44,.1,"#8A5A36",.17,-.06);fr(.08,.46,.05,.06,"#5E3A1E",-.17);fr(.08,.46,.05,.06,"#5E3A1E",.17);
+        S(.2,.08,.12,.12,"#C9925A",0,.24);fr(.56,.18,.05,.07,"#222");fr(.44,.3,.06,.06,"#222",-.11);fr(.44,.3,.06,.06,"#222",.11)}
+      if(k==="lion"){S(.62,.54,.02,.48,"#C9822E",0,0,{top:"#D9963C"});S(.44,.46,.06,.4,"#F2C14E",0,.04);S(.1,.08,.42,.1,"#C9822E",-.15,-.04);S(.1,.08,.42,.1,"#C9822E",.15,-.04);
+        fr(.54,.12,.12,.24,"#FFE7B3",0,.04);fr(.54,.28,.06,.06,"#222",-.1);fr(.54,.28,.06,.06,"#222",.1);fr(.54,.2,.04,.07,"#7A4F30")}
+      if(k==="cow"){S(.1,.1,0,.08,"#444",-.14);S(.1,.1,0,.08,"#444",.14);S(.5,.44,.08,.38,"#F4F4F4");fr(.44,.24,.12,.12,"#333",.13);fr(.44,.12,.1,.1,"#333",-.15);S(.08,.06,.46,.12,"#E9E2D0",-.16);S(.08,.06,.46,.12,"#E9E2D0",.16);
+        S(.12,.16,.4,.06,"#333",-.27);S(.12,.16,.4,.06,"#333",.27);S(.26,.08,.14,.12,"#F6B8C8",0,.25);fr(.56,.2,.04,.03,"#B8577A",-.05);fr(.56,.2,.04,.03,"#B8577A",.05);fr(.44,.36,.06,.06,"#222",-.11);fr(.44,.36,.06,.06,"#222",.11)}
+      if(k==="sheep"){S(.1,.1,0,.1,"#3A3F47",-.13);S(.1,.1,0,.1,"#3A3F47",.13);S(.54,.46,.08,.34,"#F7F4EC",0,0,{top:"#FFFFFF"});[-.18,0,.18].forEach(d=>S(.16,.16,.42,.08,"#FFFFFF",d,-.04));
+        S(.24,.1,.16,.22,"#3A3F47",0,.24);fr(.64,.28,.05,.05,"#fff",-.06);fr(.64,.28,.05,.05,"#fff",.06);fr(.64,.29,.03,.03,"#222",-.06);fr(.64,.29,.03,.03,"#222",.06)}
+      if(k==="monkey"){S(.1,.34,.12,.08,"#7A4F30",-.34,.04);S(.46,.42,.04,.4,"#9C6B45");S(.12,.08,.26,.14,"#E9B88E",-.29);S(.12,.08,.26,.14,"#E9B88E",.29);
+        fr(.42,.1,.22,.32,"#F1C8A0");fr(.42,.28,.06,.06,"#222",-.08);fr(.42,.28,.06,.06,"#222",.08);fr(.42,.16,.03,.12,"#7A4F30")}
+      if(k==="raccoon"){S(.12,.32,.1,.1,"#8E949C",-.33,.02);S(.04,.33,.1,.1,"#3A3F47",-.33,.02);S(.46,.42,.04,.38,"#8E949C");S(.1,.08,.42,.1,"#8E949C",-.15,-.06);S(.1,.08,.42,.1,"#8E949C",.15,-.06);
+        fr(.42,.24,.12,.36,"#2E3238");fr(.42,.27,.05,.05,"#fff",-.1);fr(.42,.27,.05,.05,"#fff",.1);fr(.42,.08,.14,.22,"#E6E9EC");fr(.42,.16,.04,.06,"#222")}
+      if(k==="hedgehog"){S(.5,.44,.04,.3,"#8A6A4A");[-.18,-.06,.06,.18].forEach((d,i)=>S(.1,.3,.34,.1+(i%2)*.04,"#5E4630",d,-.06));S(.2,.1,.08,.18,"#E9C9A0",0,.24);
+        fr(.54,.2,.05,.05,"#222",-.05);fr(.54,.2,.05,.05,"#222",.05);fr(.54,.14,.04,.04,"#222")}
+      if(k==="turtle"){[-.2,.2].forEach(d=>[-.14,.14].forEach(e=>S(.1,.1,0,.08,"#6BBF6B",d,e)));S(.56,.5,.08,.22,"#4FA35F",0,0,{top:"#6BBF6B"});S(.34,.3,.3,.08,"#3E8A4E",0,0,{top:"#5BAF6B"});
+        S(.2,.16,.1,.16,"#6BBF6B",0,.32);fr(.48,.18,.04,.04,"#222",-.05);fr(.48,.18,.04,.04,"#222",.05)}
+      if(k==="ladybug"){S(.5,.46,.06,.22,"#E5354F",0,0,{top:"#F25C7A"});S(.04,.46,.28,.01,"#2B2B2B");[[-.14,-.1],[.14,-.1],[-.15,.1],[.15,.1],[0,0]].forEach(([a,b])=>S(.08,.08,.28,.01,"#2B2B2B",a,b));
+        S(.28,.14,.06,.18,"#2B2B2B",0,.26);S(.03,.03,.24,.12,"#2B2B2B",-.07,.3);S(.03,.03,.24,.12,"#2B2B2B",.07,.3);fr(.54,.14,.04,.04,"#fff",-.06);fr(.54,.14,.04,.04,"#fff",.06)}
+      if(k==="alien"){S(.12,.1,0,.08,"#5CC96B",-.1);S(.12,.1,0,.08,"#5CC96B",.1);S(.44,.38,.08,.4,"#7BE08A",0,0,{top:"#A6F0B0"});S(.03,.03,.48,.14,"#5CC96B",-.12);S(.03,.03,.48,.14,"#5CC96B",.12);
+        S(.07,.07,.62,.06,"#FFD54A",-.12);S(.07,.07,.62,.06,"#FFD54A",.12);fr(.38,.26,.12,.12,"#1B2B3A",-.1);fr(.38,.26,.12,.12,"#1B2B3A",.1);fr(.38,.33,.04,.04,"#fff",-.08);fr(.38,.33,.04,.04,"#fff",.12);fr(.38,.14,.02,.1,"#2E7A3E")}
+      if(k==="ghost"){S(.46,.4,.12,.46,"#F4F7FB",0,0,{top:"#FFFFFF"});[-.15,0,.15].forEach(d=>S(.12,.4,.02,.1,"#E6ECF3",d));S(.08,.24,.32,.12,"#E6ECF3",-.27);S(.08,.24,.32,.12,"#E6ECF3",.27);
+        fr(.4,.36,.1,.07,"#2B2B2B",-.09);fr(.4,.36,.1,.07,"#2B2B2B",.09);fr(.4,.22,.08,.08,"#2B2B2B");fr(.4,.28,.05,.08,"#F6A6C1",-.17);fr(.4,.28,.05,.08,"#F6A6C1",.17)}
+      if(k==="snowman"){S(.5,.44,0,.26,"#FFFFFF",0,0,{side:"#DCE6EF",front:"#EEF3F8"});S(.38,.34,.26,.24,"#FFFFFF",0,0,{side:"#DCE6EF",front:"#EEF3F8"});S(.4,.36,.5,.04,"#2B2B2B");S(.26,.24,.54,.16,"#2B2B2B");S(.26,.24,.62,.04,"#E5536B");
+        S(.06,.14,.34,.06,"#FF9A3C",0,.24);fr(.34,.4,.04,.04,"#222",-.07);fr(.34,.4,.04,.04,"#222",.07);fr(.44,.14,.04,.04,"#222");fr(.44,.06,.04,.04,"#222");fr(.34,.24,.04,.38,"#E5536B")}
+      // Ted himself: curly and brown with his blue collar and tag
+      if(k==="ted"){S(.12,.12,.1,.14,"#9A5222",-.3,-.02);S(.14,.12,0,.1,"#9A5222",-.14);S(.14,.12,0,.1,"#9A5222",.14);S(.5,.44,.08,.42,"#B5652A",0,0,{top:"#C9773A"});
+        [[-.14,.5],[0,.54],[.14,.5]].forEach(([d,z])=>S(.14,.14,z,.08,"#C9773A",d,-.04));S(.1,.2,.22,.24,"#8A4A1E",-.28,.02);S(.1,.2,.22,.24,"#8A4A1E",.28,.02);
+        fr(.44,.16,.05,.5,"#2F6FB2");fr(.44,.08,.07,.1,"#5BA3D9");S(.18,.1,.24,.1,"#D9A066",0,.24);fr(.54,.32,.06,.07,"#222");fr(.44,.38,.06,.06,"#222",-.11);fr(.44,.38,.06,.06,"#222",.11);fr(.44,.24,.04,.08,"#F08AA0",.07)}}
 
     // what your level shows: a scarf at 2, a star badge at 3, a shield bubble at 4 (while it's ready), a crown at 5
     function gear(cx,cy,z0){const l=lvOf(char);if(l>=2)box(cx,cy+T*.2,.42,.06,z0+.2,.06,"#E5536B",{top:"#F2788C"});
