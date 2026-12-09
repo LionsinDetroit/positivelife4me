@@ -2086,6 +2086,8 @@ section[id^="ov-"] .wrap{padding-top:0}
 .scan-t td{vertical-align:top}
 .scan-t input{margin:0;padding:.45rem .5rem;border-radius:9px;font-size:.95rem}
 .scan-t .sc-name{min-width:140px}
+.sc-grp{display:flex;align-items:center;gap:.45rem;margin-top:.4rem;font-size:.82rem;font-weight:700;color:var(--muted)}
+.sc-grp select{flex:1;min-width:0;font:inherit;font-size:.92rem;font-weight:600;padding:.4rem .5rem;border-radius:9px;border:1.5px solid var(--line);background:var(--card,transparent);color:inherit}
 .sc-set{display:grid;gap:.25rem;width:68px}
 .sc-set input{text-align:center}
 .sc-x2{border:1.5px solid var(--line);background:none;color:var(--muted);font:inherit;font-size:.78rem;font-weight:700;border-radius:8px;padding:.15rem 0;cursor:pointer}
@@ -4583,6 +4585,10 @@ A.forEach(a=>{if(!a.edited&&a.source!=="manual"&&a.type==="strength"&&/^(morning
     let best=null,sc=0;LIB.forEach(e=>{const h=w.filter(x=>e.w.includes(x)).length,v=h/Math.max(w.length,e.w.length);if(v>sc){sc=v;best=e}});if(best&&sc>=.6)return best.g;
     return tag||UNT};
   const groupFor=(name,tag)=>TAGS[String(name).trim().toLowerCase()]||autoGroup(name,tag);
+  // for the scan review: the group an exercise lands in, and a way to set it (kept with the other muscle-group choices)
+  window.PL4M_LIFT_GROUP={groups:GROUPS,of:(name,tag)=>{TAGS=readTags();return groupFor(name,tag)},
+    set:(name,g)=>{const k=String(name).trim().toLowerCase();if(!k||!GROUPS.includes(g))return;TAGS=readTags();if(groupFor(name)===g)return;
+      const T={...TAGS};if(autoGroup(name)===g)delete T[k];else T[k]=g;TAGS=T;try{localStorage.setItem(TAGK,JSON.stringify(T))}catch(x){}}};
   const slugOf=n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||encodeURIComponent(String(n).toLowerCase());
   const loadOf=z=>z.w*z.impl;
   const e1rm=z=>z.load>0?(z.reps===1?z.load:z.load*(1+z.reps/30)):0; // Epley
@@ -7423,6 +7429,7 @@ document.getElementById("whyTop").addEventListener("click",e=>{if(location.hash=
   // the Lift days a workout name can map to, and every exercise in the library
   const DAYS=[...new Set([...days.filter(d=>d!=="Rest"),...Object.keys(EX)])];
   const LIB=Object.values(EX).flat().map(e=>e[0]);
+  const LIBG={};Object.entries(EX).forEach(([g,l])=>l.forEach(e=>LIBG[e[0]]=g));
   $("scanExList").innerHTML=LIB.map(n=>`<option value="${esc(n)}">`).join("");
   const sing=w=>w.length>3?w.replace(/s$/,""):w;
   const words=s=>String(s||"").toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(Boolean).map(sing);
@@ -7431,11 +7438,16 @@ document.getElementById("whyTop").addEventListener("click",e=>{if(location.hash=
   function matchDay(name){const w=words(name).join(" ");if(!w)return "";
     if(DAY_ALIAS[w]&&DAYS.includes(DAY_ALIAS[w]))return DAY_ALIAS[w];
     return DAYS.find(d=>sing(d.toLowerCase())===w)||DAYS.find(d=>w.includes(sing(d.toLowerCase())))||""}
+  // a muscle named right in what was written ("Rope pulldown tri", "Cable abs"), or ""
+  // only clear muscle words count: "back" and "leg" don't ("Kick backs", "Leg raise")
+  const GW={tri:"Triceps",tricep:"Triceps",bi:"Biceps",bicep:"Biceps",ab:"Core",core:"Core",delt:"Shoulders",pec:"Chest"};
+  const writtenGroup=name=>{for(const x of words(name))if(GW[x])return GW[x];return ""};
   // the library exercise that best fits what was written, or the written name if nothing fits well
   function matchEx(name,day){const a=words(name);if(!a.length)return name;
     const exact=LIB.find(n=>words(n).join(" ")===a.join(" "));if(exact)return exact;
-    let best=null,score=0;
-    LIB.forEach(n=>{const b=words(n),hit=a.filter(x=>b.includes(x)).length,sc=hit/Math.max(a.length,b.length)+(EX[day]&&EX[day].some(e=>e[0]===n)?.05:0);if(sc>score){score=sc;best=n}});
+    const wg=writtenGroup(name);let best=null,score=0;
+    LIB.forEach(n=>{if(wg&&LIBG[n]&&LIBG[n]!==wg)return; // "Rope pulldown tri" is never the abs exercise
+      const b=words(n),hit=a.filter(x=>b.includes(x)).length,sc=hit/Math.max(a.length,b.length)+(EX[day]&&EX[day].some(e=>e[0]===n)?.05:0);if(sc>score){score=sc;best=n}});
     return score>=.6?best:name}
 
   let S=null,busy=false;
@@ -7474,10 +7486,13 @@ document.getElementById("whyTop").addEventListener("click",e=>{if(location.hash=
   function start(sc){
     const day=matchDay(sc.workoutName);
     S={date:sc.date||"",dateUnsure:!!sc.dateUnsure||!sc.date,workoutName:sc.workoutName||"",muscleDay:day,notes:sc.notes||"",
-      exercises:sc.exercises.map(e=>({name:matchEx(e.name,day),written:e.name,sets:Array.from({length:NSET},(_,i)=>{const s=e.sets[i];
-        return s?{reps:s.reps??"",weight:s.weight??"",implements:s.implements===2?2:1,repsUnsure:!!s.repsUnsure,weightUnsure:!!s.weightUnsure}:{reps:"",weight:"",implements:1}})}))};
+      exercises:sc.exercises.map(e=>{const name=matchEx(e.name,day);return {name,written:e.name,group:defGroup(name,e.name,day),sets:Array.from({length:NSET},(_,i)=>{const s=e.sets[i];
+        return s?{reps:s.reps??"",weight:s.weight??"",implements:s.implements===2?2:1,repsUnsure:!!s.repsUnsure,weightUnsure:!!s.weightUnsure}:{reps:"",weight:"",implements:1}})}})};
     review()}
-  const blankEx=()=>({name:"",written:"",sets:Array.from({length:NSET},()=>({reps:"",weight:"",implements:1}))});
+  const LG=()=>window.PL4M_LIFT_GROUP;
+  // what was written wins ("Tri"), then the group this exercise is already in, then the lift day
+  const defGroup=(name,written,day)=>{const w=writtenGroup(written)||writtenGroup(name);if(w)return w;const g=LG()&&name.trim()?LG().of(name,day):"";return g&&g!=="Untagged"?g:(day&&LG()&&LG().groups.includes(day)?day:"")};
+  const blankEx=()=>({name:"",written:"",group:"",sets:Array.from({length:NSET},()=>({reps:"",weight:"",implements:1}))});
 
   function review(){
     const today=iso(new Date());
@@ -7490,7 +7505,8 @@ document.getElementById("whyTop").addEventListener("click",e=>{if(location.hash=
       </div>
       <div class="scan-key"><span>Top box: reps · Bottom box: weight (lb)</span><span>×2 = that weight in each hand</span>${anyUnsure?"<span><i></i>Hard to read, please check</span>":""}</div>
       <div class="scan-wrap"><table class="scan-t"><thead><tr><th>Exercise</th>${Array.from({length:NSET},(_,i)=>`<th>Set ${i+1}</th>`).join("")}<th></th></tr></thead><tbody>
-      ${S.exercises.map((e,r)=>`<tr><td><input class="sc-name" list="scanExList" data-r="${r}" maxlength="80" value="${esc(e.name)}" aria-label="Exercise name"${e.written&&e.written!==e.name?` title="Written as: ${esc(e.written)}"`:""}>${e.written&&e.written!==e.name?`<small class="g-help" style="display:block;margin:.25rem 0 0">Written: ${esc(e.written)}</small>`:""}</td>
+      ${S.exercises.map((e,r)=>`<tr><td><input class="sc-name" list="scanExList" data-r="${r}" maxlength="80" value="${esc(e.name)}" aria-label="Exercise name"${e.written&&e.written!==e.name?` title="Written as: ${esc(e.written)}"`:""}>${e.written&&e.written!==e.name?`<small class="g-help" style="display:block;margin:.25rem 0 0">Written: ${esc(e.written)}</small>`:""}
+        <label class="sc-grp">Muscle<select data-r="${r}" aria-label="${esc(e.name||"Exercise")} muscle group"><option value="">Pick…</option>${(LG()?LG().groups:[]).map(g=>`<option${g===e.group?" selected":""}>${g}</option>`).join("")}</select></label></td>
         ${e.sets.map((s,i)=>`<td><div class="sc-set"><input inputmode="numeric" data-r="${r}" data-i="${i}" data-f="reps" value="${esc(s.reps)}" placeholder="reps" aria-label="${esc(e.name||"Exercise")} set ${i+1} reps" class="${s.repsUnsure?"unsure":""}"><input inputmode="decimal" data-r="${r}" data-i="${i}" data-f="weight" value="${esc(s.weight)}" placeholder="lb" aria-label="${esc(e.name||"Exercise")} set ${i+1} weight" class="${s.weightUnsure?"unsure":""}"><button type="button" class="sc-x2" data-r="${r}" data-i="${i}" aria-pressed="${s.implements===2}" aria-label="Set ${i+1}: one in each hand">×2</button></div></td>`).join("")}
         <td><button type="button" class="sc-del" data-r="${r}" aria-label="Remove ${esc(e.name||"this exercise")}">✕</button></td></tr>`).join("")}
       </tbody></table></div>
@@ -7502,7 +7518,9 @@ document.getElementById("whyTop").addEventListener("click",e=>{if(location.hash=
     $("scName").oninput=e=>{S.workoutName=e.target.value;const d=matchDay(S.workoutName);if(d){S.muscleDay=d;$("scDay").value=d}};
     $("scDay").onchange=e=>S.muscleDay=e.target.value;
     $("scNotes").oninput=e=>S.notes=e.target.value;
-    body.querySelectorAll(".sc-name").forEach(el=>el.oninput=()=>S.exercises[+el.dataset.r].name=el.value);
+    body.querySelectorAll(".sc-name").forEach(el=>el.oninput=()=>{const e=S.exercises[+el.dataset.r];e.name=el.value;
+      if(!e.picked){e.group=defGroup(e.name,"",S.muscleDay);const sel=body.querySelector(`.sc-grp select[data-r="${el.dataset.r}"]`);if(sel)sel.value=e.group}});
+    body.querySelectorAll(".sc-grp select").forEach(el=>el.onchange=()=>{const e=S.exercises[+el.dataset.r];e.group=el.value;e.picked=true});
     body.querySelectorAll(".sc-set input").forEach(el=>el.oninput=()=>{const s=S.exercises[+el.dataset.r].sets[+el.dataset.i];s[el.dataset.f]=el.value;s[el.dataset.f+"Unsure"]=false;unflag(el)});
     body.querySelectorAll(".sc-x2").forEach(el=>el.onclick=()=>{const s=S.exercises[+el.dataset.r].sets[+el.dataset.i];s.implements=s.implements===2?1:2;el.setAttribute("aria-pressed",String(s.implements===2))});
     body.querySelectorAll(".sc-del").forEach(el=>el.onclick=()=>{S.exercises.splice(+el.dataset.r,1);review()});
@@ -7532,6 +7550,7 @@ document.getElementById("whyTop").addEventListener("click",e=>{if(location.hash=
     catch(e){busy=false;btn.disabled=false;return m.textContent="Couldn't reach the server. Nothing was saved. Check your connection and try again."}
     busy=false;
     if(!r.ok||!j.id){btn.disabled=false;return m.textContent=(j.error||`Saving failed (${r.status}).`)+" Nothing was saved."}
+    if(LG())S.exercises.forEach(e=>{if(e.name.trim()&&e.group)LG().set(e.name.trim(),e.group)});
     mirror(j.id,S.date,exercises,S.workoutName.trim()||S.muscleDay,S.muscleDay);
     const d=new Date(S.date+"T12:00");
     msg(`Saved ${exercises.length} exercise${exercises.length>1?"s":""} for ${d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})}. Nice work.`)}
