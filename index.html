@@ -1833,6 +1833,21 @@ section[id^="ov-"] .wrap{padding-top:0}
 .tf-timer .bg{fill:none;stroke:rgba(255,255,255,.1);stroke-width:9}.tf-timer .fg{fill:none;stroke:#72DCAE;stroke-width:9;stroke-linecap:round;stroke-dasharray:339.3;transition:stroke-dashoffset .25s linear}
 .tf-timer.strike .fg{stroke:#FFD54A}.tf-timer b{position:absolute;inset:0;display:grid;place-items:center;font-size:1.4rem;font-weight:900}
 .tf-ctl{display:flex;gap:.6rem;justify-content:center;margin-top:1rem}
+.vp-card{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:1.2rem;align-items:center;border:1.5px solid var(--line);border-radius:18px;padding:1.1rem;margin:0 0 2.2rem}
+.vp-card h3{margin:0 0 .3rem}.vp-card .g-help{margin:0 0 .8rem}
+.vp-cardart svg{width:100%;height:auto;display:block}
+.vp-list{display:grid;gap:.5rem}
+.vp-list button{display:flex;justify-content:space-between;align-items:center;gap:.8rem;text-align:left;font:inherit;border:1.5px solid var(--line);background:none;color:inherit;border-radius:14px;padding:.75rem .95rem;cursor:pointer}
+.vp-list button:hover{border-color:#5B8DEF}.vp-list b{display:block}.vp-list small{color:var(--muted)}.vp-list span{flex:none;font-weight:800;color:#5B8DEF;font-size:.9rem}
+@media (max-width:640px){.vp-card{grid-template-columns:1fr}.vp-cardart{max-width:320px}}
+.vp-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.4rem}.vp-chips span{font-size:.8rem;font-weight:800;border-radius:999px;padding:.25rem .7rem;background:rgba(91,141,239,.2);color:#BBD0FF}
+.vp-chips span.sp{background:rgba(255,213,74,.16);color:#FFE38A}
+.vp-player .tf-art svg{background:#0F2630}
+.vp-shake{transform-box:fill-box;transform-origin:center}
+.vp-on .vp-shake{animation:vpShake var(--vps,.12s) linear infinite alternate}
+@keyframes vpShake{from{transform:rotate(calc(var(--vpa,1) * -1deg))}to{transform:rotate(calc(var(--vpa,1) * 1deg))}}
+@media (prefers-reduced-motion:reduce){.vp-on .vp-shake{animation:none}}
+.vp-msg{min-height:1.2em;color:#C9DCD5;margin:.6rem 0 0}
 .tf-ctl button,.tf-done button{font:inherit;font-weight:800;padding:.75rem 1.4rem;border-radius:999px;border:1.5px solid rgba(255,255,255,.2);background:transparent;color:#E6F5EC;cursor:pointer;min-width:96px}
 .tf-ctl button.go,.tf-done button.go{background:#72DCAE;border-color:#72DCAE;color:#06261A}.tf-ctl button:disabled{opacity:.35;cursor:default}
 .tf-done{margin:auto;text-align:center}.tf-done b{font-size:2rem}.tf-done p{color:#C9DCD5;margin:.4rem 0 1.2rem}.tf-done div{display:flex;gap:.6rem;justify-content:center}
@@ -2510,9 +2525,15 @@ footer{padding:1.1rem 0 1.3rem}
       <p class="sub">The anchor routine, in order.</p>
       <ol class="chain">
         <li><h3>Cardio</h3><p>Get the heart rate up with any cardio you like: a run, a ride, the rower, or a brisk walk.</p></li>
+        <li><h3>Vibration plate</h3><p>About 10 minutes to warm the legs and get blood moving, then straight into the heat. <a href="#recovery" data-vp-open="presauna">Start the guided routine</a></p></li>
         <li><h3>Infrared sauna</h3><p>20 to 30 minutes. Hydrate before and after.</p></li>
         <li><h3>Meditation</h3><p>Joe Dispenza "Self Healing" to close it out.</p></li>
       </ol>
+      <div class="vp-card" id="vpCard">
+        <div class="vp-cardart" aria-hidden="true" id="vpCardArt"></div>
+        <div><h3>Vibration plate routines</h3><p class="g-help">Step-by-step with a picture of where to put your feet and a timer for each move. Finish one and it's logged for you.</p>
+          <div class="vp-list" id="vpList"></div></div>
+      </div>
       <h3 style="margin-bottom:.9rem">Also in the rotation</h3>
       <ul class="extras">
         <li>Contrast therapy</li>
@@ -2529,6 +2550,7 @@ footer{padding:1.1rem 0 1.3rem}
         <li><b>Acupuncture</b><p>Fine needles placed by a licensed acupuncturist to ease pain and tension and calm the nervous system. Tell them about any medications or health conditions.</p><span class="hold">30 to 60 min<br>Weekly or as needed</span></li>
         <li><b>Tuning forks</b><p>Sound and vibration therapy. Strike the fork and hold it near the ears, or rest a weighted fork on a muscle or point of tension, and let the vibration settle you.</p><span class="hold">5 to 15 min<br>As needed</span></li>
         <li><b>Red light</b><p>Sit or stand facing the panel with skin bare, at the distance the device recommends. Supports recovery, skin, and energy. Protect your eyes with goggles or keep them closed.</p><span class="hold">15 min<br>Daily</span></li>
+        <li><b>Vibration plate</b><p>Stand with soft knees while the plate rocks side to side. Feet in the middle (Walking) is gentlest, Jogging is medium, and Running at the edges is strongest. Best right before the sauna. Skip it if you're pregnant or have an implant, recent surgery, or a clot.</p><span class="hold">5 to 10 min<br>Before the sauna</span></li>
         <li><b>Sauna</b><p>Infrared or traditional. Relaxes stiff muscles and helps you unwind after cardio. Hydrate before and after, and step out if you feel dizzy.</p><span class="hold">20 to 30 min</span></li>
         <li><b>Salt bath</b><p>A warm bath with 1 to 2 cups of Epsom salt. Soak to ease soreness and wind down before bed.</p><span class="hold">15 to 20 min</span></li>
         <li><b>Heating pad</b><p>Steady heat on a stiff back, neck, or tight muscle. Use a low or medium setting with a layer between it and your skin, and never fall asleep on it. Skip heat on a fresh injury or swelling for the first couple of days.</p><span class="hold">15 to 20 min</span></li>
@@ -2536,6 +2558,15 @@ footer{padding:1.1rem 0 1.3rem}
         <li><b>Ice pack</b><p>For a fresh strain, swelling, or a sore joint. Wrap it in a thin towel, never straight on skin, and give the area a break between rounds.</p><span class="hold">10 to 15 min<br>Up to every 2 hours</span></li>
         <li><b>Ice bath</b><p>Cold plunge, ice bath, or cold shower. Start with 30 seconds to 2 minutes at a temperature you can breathe calmly through. If building muscle is the goal, wait a few hours after lifting. Check with your doctor first if you have heart or blood pressure concerns.</p><span class="hold">1 to 3 min</span></li>
       </ul>
+    </div>
+    <div class="tf-player vp-player" id="vpPlayer" hidden role="dialog" aria-label="Vibration plate routine">
+      <div class="tf-head"><div><b id="vpTitle"></b><span id="vpStepN"></span></div><button type="button" id="vpX" aria-label="Close">✕</button></div>
+      <div class="tf-bar" aria-hidden="true"><i id="vpBar"></i></div>
+      <div class="tf-main" id="vpMain"><div class="tf-art" id="vpArt"></div>
+        <div class="tf-side"><div class="vp-chips" id="vpChips"></div><h4 id="vpStepT"></h4><p id="vpStepD" aria-live="polite"></p>
+          <div class="tf-timer" id="vpTimer" hidden><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" class="bg"/><circle cx="60" cy="60" r="54" class="fg" id="vpRing"/></svg><b id="vpLeft"></b></div></div></div>
+      <div class="tf-ctl" id="vpCtl"><button type="button" id="vpBack">Back</button><button type="button" id="vpPause">Pause</button><button type="button" class="go" id="vpNext">Next</button></div>
+      <div class="tf-done" id="vpDone" hidden><b>All done</b><p id="vpDoneT"></p><div><button type="button" class="go" id="vpLog">Log it</button><button type="button" id="vpDoneX">Close</button></div><p class="vp-msg" id="vpMsg" role="status"></p></div>
     </div>
   </section>
 
@@ -4071,12 +4102,12 @@ setDay(idx);
 /* ---------- Activity store (synced, Peloton, manual) ---------- */
 (function(){
   const KEY="pl4m-activities";
-  const I={ride:'<circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/><path d="M6 17l4-8h5l3 8M10 9l-1-3H7M15 9l2-3"/>',run:'<circle cx="14" cy="4" r="2"/><path d="M8 21l3-6 3 2v5M6 12l3-3 4 1 2 3 3 1"/>',walk:'<circle cx="13" cy="4" r="2"/><path d="M10 21l2-7 3 3v4M8 11l3-3 3 1v5"/>',hike:'<path d="M3 20l6-10 4 6 3-4 5 8z"/>',swim:'<path d="M2 16c2-2 4-2 6 0s4 2 6 0 4-2 6 0M8 11l4-4 4 3"/><circle cx="17" cy="6" r="1.5"/>',row:'<path d="M3 17h18M6 17l6-9 6 9M12 8V4"/>',hiit:'<path d="M3 12h4l2-4 3 8 2-5 1 1h6"/>',strength:'<path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/>',yoga:'<circle cx="12" cy="5" r="2"/><path d="M12 8v5M6 13c2 2 4 3 6 3s4-1 6-3M4 19h16"/>',stretch:'<circle cx="12" cy="5" r="2"/><path d="M4 9l8 2 8-2M12 11v4l-4 6M12 15l4 6"/>',pilates:'<circle cx="7" cy="9" r="2"/><path d="M3 17h18M9 11l4 2 6-3M13 13v4"/>',mind:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/>',sauna:'<path d="M3 20h18M5 20v-5h14v5"/><path d="M8 11c-1.2-1.5 1.2-2.5 0-4.5M12 11c-1.2-1.5 1.2-2.5 0-4.5M16 11c-1.2-1.5 1.2-2.5 0-4.5"/>',redlight:'<rect x="8" y="4" width="8" height="16" rx="1.5"/><circle cx="12" cy="8.5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="15.5" r="1"/><path d="M3.5 8.5h2M3.5 12h2M3.5 15.5h2M18.5 8.5h2M18.5 12h2M18.5 15.5h2"/>',other:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4M12 16h.01"/>'};
+  const I={ride:'<circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/><path d="M6 17l4-8h5l3 8M10 9l-1-3H7M15 9l2-3"/>',run:'<circle cx="14" cy="4" r="2"/><path d="M8 21l3-6 3 2v5M6 12l3-3 4 1 2 3 3 1"/>',walk:'<circle cx="13" cy="4" r="2"/><path d="M10 21l2-7 3 3v4M8 11l3-3 3 1v5"/>',hike:'<path d="M3 20l6-10 4 6 3-4 5 8z"/>',swim:'<path d="M2 16c2-2 4-2 6 0s4 2 6 0 4-2 6 0M8 11l4-4 4 3"/><circle cx="17" cy="6" r="1.5"/>',row:'<path d="M3 17h18M6 17l6-9 6 9M12 8V4"/>',hiit:'<path d="M3 12h4l2-4 3 8 2-5 1 1h6"/>',strength:'<path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/>',yoga:'<circle cx="12" cy="5" r="2"/><path d="M12 8v5M6 13c2 2 4 3 6 3s4-1 6-3M4 19h16"/>',stretch:'<circle cx="12" cy="5" r="2"/><path d="M4 9l8 2 8-2M12 11v4l-4 6M12 15l4 6"/>',pilates:'<circle cx="7" cy="9" r="2"/><path d="M3 17h18M9 11l4 2 6-3M13 13v4"/>',mind:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/>',sauna:'<path d="M3 20h18M5 20v-5h14v5"/><path d="M8 11c-1.2-1.5 1.2-2.5 0-4.5M12 11c-1.2-1.5 1.2-2.5 0-4.5M16 11c-1.2-1.5 1.2-2.5 0-4.5"/>',redlight:'<rect x="8" y="4" width="8" height="16" rx="1.5"/><circle cx="12" cy="8.5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="15.5" r="1"/><path d="M3.5 8.5h2M3.5 12h2M3.5 15.5h2M18.5 8.5h2M18.5 12h2M18.5 15.5h2"/>',vibe:'<rect x="3" y="9" width="18" height="8" rx="3"/><path d="M8 9V6M16 9V6M1.5 11.5v3M22.5 11.5v3M7 20h10"/>',other:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4M12 16h.01"/>'};
   // Workout types and the daily item each one checks off (Unsorted checks off nothing until you sort it)
   const T={ride:{n:"Ride",c:"#9BE8A7",k:"cardio"},run:{n:"Run",c:"#2C8FB3",k:"cardio"},walk:{n:"Walk",c:"#5BA3A0",k:"cardio"},hike:{n:"Hike",c:"#7C8B45",k:"cardio"},
     swim:{n:"Swim",c:"#3D7FC4",k:"cardio"},row:{n:"Row",c:"#457B9D",k:"cardio"},hiit:{n:"HIIT / Cardio",c:"#E07A5F",k:"cardio"},strength:{n:"Strength",c:"#7FB7C4",k:"move"},
     yoga:{n:"Yoga",c:"#9B8BD6",k:"stretch"},stretch:{n:"Stretch",c:"#B48EAE",k:"stretch"},pilates:{n:"Pilates",c:"#C98BB0",k:"stretch"},mind:{n:"Meditation",c:"#72DCAE",k:"meditate"},
-    sauna:{n:"Sauna",c:"#F08A4B",k:"recover"},redlight:{n:"Red light",c:"#E5484D",k:"recover"},
+    sauna:{n:"Sauna",c:"#F08A4B",k:"recover"},redlight:{n:"Red light",c:"#E5484D",k:"recover"},vibe:{n:"Vibration plate",c:"#5B8DEF",k:"recover"},
     other:{n:"Unsorted",c:"#B08A3E",k:null}};
   Object.keys(T).forEach(k=>T[k].i=I[k]);
   // Focus options per type, with the words that hint at each one in a class title
@@ -4096,6 +4127,7 @@ setDay(idx);
   function norm(s){s=String(s||"").toLowerCase();
     if(/sauna/.test(s))return "sauna";
     if(/red ?light|red ?vive|photobiomod/.test(s))return "redlight";
+    if(/vibrat|vibe plate|power plate|whole[- ]body vib/.test(s))return "vibe";
     if(/meditat|breath|mindful/.test(s))return "mind";
     if(/yoga/.test(s))return "yoga";
     if(/pilates|reformer/.test(s))return "pilates";
@@ -4219,7 +4251,7 @@ A.forEach(a=>{if(!a.edited&&a.source!=="manual"&&a.type==="strength"&&/^(morning
       d.start=Math.min(d.start,e.t);const n=String(e.ex).trim();if(!d.ex.some(x=>x.toLowerCase()===n.toLowerCase()))d.ex.push(n);d.sets+=Array.isArray(e.reps)?e.reps.length:0});
     return Object.values(by).map(d=>({id:"log-"+isoD(d.start),log:true,type:"strength",start:d.start,ex:d.ex,sets:d.sets}))}
   function drawFeed(){
-    const list=A.map(a=>({...a,type:effType(a)})).filter(a=>a.type!=="sauna"&&a.type!=="redlight").concat(logDays()).filter(pass).filter(inRange).sort((a,b)=>b.start-a.start),today=dayKey(Date.now()),yest=dayKey(Date.now()-864e5);
+    const list=A.map(a=>({...a,type:effType(a)})).filter(a=>a.type!=="sauna"&&a.type!=="redlight"&&a.type!=="vibe").concat(logDays()).filter(pass).filter(inRange).sort((a,b)=>b.start-a.start),today=dayKey(Date.now()),yest=dayKey(Date.now()-864e5);
     if(!list.length){feed.innerHTML=`<div class="act-empty"><b>No workouts here yet</b><p>Add one with the form, import your Peloton file, or sign in to sync your workouts automatically.</p></div>`;more.hidden=true;return}
     let out="",last="";
     list.slice(0,shown).forEach(a=>{const d=dayKey(a.start);if(d!==last){last=d;const lab=d===today?"Today":d===yest?"Yesterday":new Date(a.start).toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"});out+=`<p class="act-day">${lab}</p>`}
@@ -4324,7 +4356,7 @@ A.forEach(a=>{if(!a.edited&&a.source!=="manual"&&a.type==="strength"&&/^(morning
     fire:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-6 2 1 3 3 3-4z"/>',shoe:'<path d="M3 15c3 0 4-3 7-3 2 0 3 2 6 2h5v3H4a1 1 0 0 1-1-1z"/>',
     bike:'<circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5l3 7M10 9l2 7h-6M15 9l-.6-3h2"/>',
     lotus:'<path d="M12 18c-3 0-7-2-8-6 3 0 5 1 8 4 3-3 5-4 8-4-1 4-5 6-8 6z"/><path d="M12 16c-1.5-2-2-4-2-6 1 0 2 1 2 1s1-1 2-1c0 2-.5 4-2 6z"/>',
-    sauna:'<path d="M3 20h18M5 20v-5h14v5"/><path d="M8 11c-1.2-1.5 1.2-2.5 0-4.5M12 11c-1.2-1.5 1.2-2.5 0-4.5M16 11c-1.2-1.5 1.2-2.5 0-4.5"/>',redlight:'<rect x="8" y="4" width="8" height="16" rx="1.5"/><circle cx="12" cy="8.5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="15.5" r="1"/><path d="M3.5 8.5h2M3.5 12h2M3.5 15.5h2M18.5 8.5h2M18.5 12h2M18.5 15.5h2"/>',
+    sauna:'<path d="M3 20h18M5 20v-5h14v5"/><path d="M8 11c-1.2-1.5 1.2-2.5 0-4.5M12 11c-1.2-1.5 1.2-2.5 0-4.5M16 11c-1.2-1.5 1.2-2.5 0-4.5"/>',redlight:'<rect x="8" y="4" width="8" height="16" rx="1.5"/><circle cx="12" cy="8.5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="15.5" r="1"/><path d="M3.5 8.5h2M3.5 12h2M3.5 15.5h2M18.5 8.5h2M18.5 12h2M18.5 15.5h2"/>',vibe:'<rect x="3" y="9" width="18" height="8" rx="3"/><path d="M8 9V6M16 9V6M1.5 11.5v3M22.5 11.5v3M7 20h10"/>',
     clock:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a2 2 0 0 0 3 3M16 6h3a2 2 0 0 1-3 3M12 13v4M9 20h6"/>'};
   // Every source here gets a tile on Activity and its own page at #track/<slug> automatically
   const SRC=[
@@ -4337,9 +4369,10 @@ A.forEach(a=>{if(!a.edited&&a.source!=="manual"&&a.type==="strength"&&/^(morning
     {k:"mapmyrun",slug:"mapmyrun",n:"MapMyRun",sub:"Runs & routes",c:"#62C987",unit:"runs"},
     {k:"sauna",slug:"sauna",n:"Sauna",sub:"Clearlight infrared",c:"#F08A4B",unit:"sessions",rec:true},
     {k:"redlight",slug:"red-light",n:"Red light",sub:"RedVive panels",c:"#E5484D",unit:"sessions",rec:true},
+    {k:"vibe",slug:"vibration-plate",n:"Vibration plate",sub:"Before the sauna",c:"#5B8DEF",unit:"sessions",rec:true},
     {k:"other",slug:"unsorted",n:"Unsorted",sub:"Needs a type",c:"#C9A35E",unit:"workouts"}];
   const SK={};SRC.forEach(s=>SK[s.k]=s);
-  const keyOf=a=>a.type==="sauna"?"sauna":a.type==="redlight"?"redlight":a.type==="mind"?"mind":(a.type==="stretch"||a.type==="yoga")?"flex":a.app==="peloton"?"peloton":a.type==="pilates"?"pilates":a.app==="nike"?"nike":a.app==="mapmyrun"?"mapmyrun":a.type==="strength"?"lifting":"other";
+  const keyOf=a=>a.type==="sauna"?"sauna":a.type==="redlight"?"redlight":a.type==="vibe"?"vibe":a.type==="mind"?"mind":(a.type==="stretch"||a.type==="yoga")?"flex":a.app==="peloton"?"peloton":a.type==="pilates"?"pilates":a.app==="nike"?"nike":a.app==="mapmyrun"?"mapmyrun":a.type==="strength"?"lifting":"other";
   const isRun=a=>a.type==="run"||a.type==="walk"||a.type==="hike";
   const mi=m=>m/1609.344;
   const hm=min=>{min=Math.round(min);return min>=60?`${Math.floor(min/60)}h ${min%60}m`:`${min}m`};
@@ -4375,8 +4408,8 @@ A.forEach(a=>{if(!a.edited&&a.source!=="manual"&&a.type==="strength"&&/^(morning
     const inB=a=>a.start>=B.from&&a.start<B.to, inP=a=>B.mode==="month"&&a.start>=B.pFrom&&a.start<B.pTo;
     const lB=e=>e.t>=B.from&&e.t<B.to, lP=e=>B.mode==="month"&&e.t>=B.pFrom&&e.t<B.pTo;
     const thisM=A.filter(inB),lastM=A.filter(inP),LB=L.filter(lB),LP=L.filter(lP);
-    // sauna and red light are recovery, not workouts: they get their own tiles but stay out of workout counts and active minutes
-    const W=x=>x.filter(a=>a.type!=="sauna"&&a.type!=="redlight");
+    // sauna, red light and the vibration plate are recovery, not workouts: they get their own tiles but stay out of workout counts and active minutes
+    const W=x=>x.filter(a=>a.type!=="sauna"&&a.type!=="redlight"&&a.type!=="vibe");
     // header and range controls
     const n=new Date(),hr=n.getHours();let who="";try{const au=JSON.parse(localStorage.getItem("pl4m-auth"));if(au&&au.name)who=", "+au.name}catch(e){}
     $("adHello").textContent=(hr<12?"Good morning":hr<17?"Good afternoon":"Good evening")+who;
@@ -4760,6 +4793,7 @@ A.forEach(a=>{if(!a.edited&&a.source!=="manual"&&a.type==="strength"&&/^(morning
     flex:["Stretch and yoga classes from Peloton, your phone, or added by hand land here.",[["add:stretch","Add a stretch session"],["lengthen","Browse stretches"]]],
     sauna:["Log your first sauna session above. Each one checks off Recover for that day.",[]],
     redlight:["Log your first red light session above. Each one checks off Recover for that day.",[]],
+    vibe:["Log your first vibration plate session above, or follow a guided routine that logs itself when you finish. Each one checks off Recover for that day.",[["vibe","Start a guided routine"]]],
     other:["Nothing needs sorting. Workouts the app can't place land here until you pick a type.",[]]};
   // Recovery tools: a one-tap log and a short guide to what each one does
   const REC={
@@ -4772,11 +4806,16 @@ A.forEach(a=>{if(!a.edited&&a.source!=="manual"&&a.type==="strength"&&/^(morning
       ["What it is","Your RedVive panels shine red and near-infrared light, the wavelengths used in red light therapy (also called photobiomodulation). Red light works on the skin's surface, and near-infrared reaches deeper into muscles and joints. It doesn't heat you up or tan you; it's gentle, steady light."],
       ["How it helps",["<b>Cell energy.</b> The light is absorbed by mitochondria, the parts of your cells that make energy, helping them make more of it. That is the idea behind most of the benefits.","<b>Muscle recovery.</b> Studies show less soreness and faster recovery, especially when used before or soon after a workout.","<b>Skin.</b> Some of the best research: better collagen, smoother texture, and softer fine lines over a few months of regular use.","<b>Joints and aches.</b> Evidence supports easing joint pain and stiffness, including knees and lower back.","<b>Healing.</b> It can speed the healing of small cuts and skin irritation."]],
       ["How to use it",["Bare skin works best, so clothing blocks the light.","Stand or sit about 6 to 18 inches from the panel, or at the distance your RedVive manual suggests.","10 to 20 minutes per area is plenty. More time isn't better.","Use it 3 to 5 times a week. Results build over weeks, so consistency matters most."]],
-      ["Good to know","Wear the goggles or keep your eyes closed, and don't stare into the lights. If you take medication that makes you sensitive to light, or have a skin condition, check with your doctor first."]]}};
+      ["Good to know","Wear the goggles or keep your eyes closed, and don't stare into the lights. If you take medication that makes you sensitive to light, or have a skin condition, check with your doctor first."]]},
+    vibe:{min:10,name:"Vibration plate",guide:[
+      ["What it is","Your plate rocks side to side like a seesaw, so each foot rises and drops in turn. The muscles in your legs and hips make lots of tiny, automatic contractions to keep you steady. The farther your feet are from the middle, the bigger the movement: Walking in the center is the gentlest, then Jogging, and Running at the edges is the strongest."],
+      ["How it helps",["<b>Warms you up.</b> A few minutes gets blood moving through the legs, which is why it's a good lead-in to the sauna.","<b>Circulation and stiffness.</b> Many people find it loosens tight calves, hips and low back, and helps heavy, tired legs feel lighter.","<b>Balance and strength.</b> Holding squats and calf raises on the plate makes simple moves work harder, and studies in older adults show better balance and leg strength with regular use.","<b>Bones.</b> Some research suggests regular whole-body vibration may help bone density, though the results are mixed."]],
+      ["How to use it",["Barefoot or in socks, on a flat floor.","Keep your knees soft and slightly bent, never locked, so the shaking stays in your legs instead of traveling up to your head.","Start low and in the middle. Move your feet out or raise the speed only once it feels easy.","10 minutes is plenty. Before the sauna: plate first, a glass of water, then straight into the heat."]],
+      ["Good to know","Stop if you feel dizzy, sick, or get a headache. Skip it if you're pregnant, have a pacemaker or other implant, a recent surgery or fracture, joint replacements, blood clots, or serious back, eye (retina) or heart problems, and check with your doctor first if you're unsure."]]}};
   function recLog(src){const R=REC[src.k];if(!R)return "";
     return `<div class="ad-panel td-qlog" style="--c:${src.c}"><div><h3>Log a session</h3><p>Recovery, not a workout. Each session checks off Recover for that day.</p></div><div class="td-qrow"><label>Day<input type="date" id="tdQDay" value="${isoDay(Date.now())}" max="${isoDay(Date.now())}"></label><label>Minutes<input type="number" id="tdQMin" min="1" max="240" inputmode="numeric" value="${R.min}"></label><button type="button" class="btn btn-ink" data-act="quick:${src.k}">Log ${esc(src.n.toLowerCase())}</button></div>${QMSG?`<p class="td-qmsg" role="status">${esc(QMSG)}</p>`:""}</div>`}
   function recGuide(src){const R=REC[src.k];if(!R)return "";
-    return panel(`About ${src.k==="sauna"?"your infrared sauna":"red light therapy"}`,`<div class="td-guide" style="--c:${src.c}">${R.guide.map(([h,b])=>`<div><h4>${h}</h4>${Array.isArray(b)?`<ul>${b.map(x=>`<li>${x}</li>`).join("")}</ul>`:`<p>${b}</p>`}</div>`).join("")}</div><p class="td-muted">General information, not medical advice.</p>`)}
+    return panel(`About ${src.k==="sauna"?"your infrared sauna":src.k==="vibe"?"your vibration plate":"red light therapy"}`,`<div class="td-guide" style="--c:${src.c}">${R.guide.map(([h,b])=>`<div><h4>${h}</h4>${Array.isArray(b)?`<ul>${b.map(x=>`<li>${x}</li>`).join("")}</ul>`:`<p>${b}</p>`}</div>`).join("")}</div><p class="td-muted">General information, not medical advice.</p>`)}
   let QMSG="";
   function srcPage(src){
     const A=ACT.all().filter(a=>S.keyOf(a)===src.k).sort((a,b)=>b.start-a.start),now=new Date(),ico=ICO[src.k]||ICO.other;
@@ -4815,7 +4854,7 @@ A.forEach(a=>{if(!a.edited&&a.source!=="manual"&&a.type==="strength"&&/^(morning
   const goAct=fn=>{location.hash="#activity";setTimeout(fn,150)};
   const CTA={scan:()=>{const b=document.querySelector("#activity [data-scan]");if(b)b.click()},lift:()=>{location.hash="#exercises"},lifting:()=>{location.hash="#track/lifting"},activity:()=>{location.hash="#activity"},
     pelo:()=>{const f=$("peloFile");if(f)f.click()},sync:()=>{if(window.PL4M_SYNC)PL4M_SYNC.sync();goAct(()=>{const s=$("srcStrava");if(s)s.closest(".src").scrollIntoView({behavior:"smooth",block:"center"})})},
-    meditate:()=>{location.hash="#meditate"},lengthen:()=>{location.hash="#stretching"}};
+    meditate:()=>{location.hash="#meditate"},lengthen:()=>{location.hash="#stretching"},vibe:()=>{location.hash="#recovery";setTimeout(()=>{const c=$("vpCard");if(c)c.scrollIntoView({behavior:"smooth",block:"center"})},200)}};
   root.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const [k,v]=b.dataset.act.split(/:(.*)/s);
     if(k==="range"){R=v;draw()}else if(k==="fg"){FG=v;draw()}else if(k==="xt"){XT=v;draw()}else if(k==="gt"){GT=v;draw()}
     else if(k==="cm"){CM=v==="0"?0:Math.min(0,CM+(+v));draw()}
@@ -5356,7 +5395,7 @@ A.forEach(a=>{if(!a.edited&&a.source!=="manual"&&a.type==="strength"&&/^(morning
   const KEY="pl4m-sleep",DAY=864e5,SKY=window.PL4M_SKY;
   const SCORE=[["😫","Awful"],["😕","Poor"],["😐","Okay"],["🙂","Good"],["😴","Great"]];
   const ENERGY=[["🪫","Drained"],["😪","Groggy"],["😐","Okay"],["🙂","Fresh"],["⚡","Charged"]];
-  const TAGS=[["Workout","good"],["Sauna","good"],["Red light","good"],["Meditation","good"],["Caffeine after 2pm","bad"],["Alcohol","bad"],["Late meal","bad"],["Screens in bed","bad"],["Nap","bad"],["Stress","bad"]];
+  const TAGS=[["Workout","good"],["Sauna","good"],["Red light","good"],["Vibration plate","good"],["Meditation","good"],["Caffeine after 2pm","bad"],["Alcohol","bad"],["Late meal","bad"],["Screens in bed","bad"],["Nap","bad"],["Stress","bad"]];
   const EXTRAS=["Vivid dreams","Woke with headache","Night sweats","Restless legs","Sleep aid"];
   const esc=x=>String(x??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   const iso=t=>new Date(t).toLocaleDateString("en-CA");
@@ -5379,15 +5418,16 @@ A.forEach(a=>{if(!a.edited&&a.source!=="manual"&&a.type==="strength"&&/^(morning
     const a=st.auto.filter(x=>st.tags.includes(x));$("spAuto").textContent=a.length?`Ticked from what you logged: ${a.join(", ")}.`:"";
     const m=span($("spBed").value,$("spWake").value);$("spHrs").innerHTML=m==null?"":`You slept about <b>${hm(m)}</b>`}
 
-  // What you already logged the day before: workouts, sauna, red light, meditation
+  // What you already logged the day before: workouts, sauna, red light, vibration plate, meditation
   function autoTags(day){const y0=fromIso(day)-DAY,y1=y0+DAY,out=[];
     const A=window.PL4M_ACT?PL4M_ACT.all().filter(a=>a.start>=y0&&a.start<y1):[];
     let lifts=[];try{lifts=(JSON.parse(localStorage.getItem("pl4m-log"))||[]).filter(e=>e.t>=y0&&e.t<y1)}catch(e){}
     let H={};try{H=JSON.parse(localStorage.getItem("pl4m-history"))||{}}catch(e){}
     const hd=H[new Date(y0).toDateString()];
-    if(A.some(a=>a.type!=="sauna"&&a.type!=="redlight"&&a.type!=="mind")||lifts.length)out.push("Workout");
+    if(A.some(a=>a.type!=="sauna"&&a.type!=="redlight"&&a.type!=="vibe"&&a.type!=="mind")||lifts.length)out.push("Workout");
     if(A.some(a=>a.type==="sauna"))out.push("Sauna");
     if(A.some(a=>a.type==="redlight"))out.push("Red light");
+    if(A.some(a=>a.type==="vibe"))out.push("Vibration plate");
     if(A.some(a=>a.type==="mind")||(hd&&hd.done&&hd.done.includes("meditate")))out.push("Meditation");
     return out}
 
@@ -7341,6 +7381,89 @@ document.addEventListener("DOMContentLoaded",()=>{
   reset();
 })();
 
+/* ---------- Recovery > Vibration plate: guided routines with a picture of where to stand ---------- */
+(function(){
+  const pl=$("vpPlayer");if(!pl)return;
+  // where each zone sits on the plate (x from the middle) and how much it moves
+  const Z={walk:{n:"Walking",x:28,a:.6},jog:{n:"Jogging",x:84,a:1.2},run:{n:"Running",x:140,a:2}};
+  const SP={Low:".17s",Medium:".11s",High:".075s"};
+  function art(st){st=st||{};const cx=210,z=Z[st.z];
+    const zones=[[45,110,"run"],[110,165,"jog"],[165,255,"walk"],[255,310,"jog"],[310,375,"run"]];
+    const deck=zones.map(([a,b,k])=>`<rect x="${a}" y="58" width="${b-a}" height="150" fill="${st.z===k&&!st.seat?"rgba(91,141,239,.42)":k==="walk"?"#23282C":k==="jog"?"#1D2124":"#191C1F"}"/>`).join("")
+      +[110,165,255,310].map(x=>`<path d="M${x} 62V204" stroke="#3A4248" stroke-width="1.5"/>`).join("")
+      +zones.map(([a,b,k])=>`<text x="${(a+b)/2}" y="194" text-anchor="middle" font-size="${k==="walk"?11:9.5}" font-weight="800" fill="${st.z===k&&!st.seat?"#E6EEFF":"#7D878E"}" font-family="Arial,sans-serif">${Z[k].n.toUpperCase()}</text>`).join("");
+    const foot=(x,flip)=>`<g transform="translate(${x} 118)${flip?" scale(-1 1)":""}"><ellipse cx="0" cy="6" rx="13" ry="27" fill="#F2C9A8" stroke="#B9875F" stroke-width="2"/>${[[-7,-23,4.2],[-1.5,-26,3.4],[3.5,-25,3],[7.5,-22,2.6],[10.5,-18,2.2]].map(([a,b,r])=>`<circle cx="${a}" cy="${b}" r="${r}" fill="#F2C9A8" stroke="#B9875F" stroke-width="1.5"/>`).join("")}</g>`;
+    const feet=z&&!st.seat?foot(cx-z.x,true)+foot(cx+z.x,false):"";
+    // sitting behind the plate with the calves resting on the middle
+    const calves=st.seat?[cx-24,cx+24].map(x=>`<rect x="${x-15}" y="-10" width="30" height="150" rx="15" fill="#F2C9A8" stroke="#B9875F" stroke-width="2"/><ellipse cx="${x}" cy="150" rx="13" ry="11" fill="#F2C9A8" stroke="#B9875F" stroke-width="2"/>`).join(""):"";
+    // the band handles clipped to each side, pulled up to the hands
+    const band=st.band?`<path d="M30 140 C 20 90, 70 40, 120 18 M390 140 C 400 90, 350 40, 300 18" fill="none" stroke="#2B2B2B" stroke-width="5"/><rect x="104" y="6" width="34" height="13" rx="6" fill="#111" stroke="#555" stroke-width="2"/><rect x="282" y="6" width="34" height="13" rx="6" fill="#111" stroke="#555" stroke-width="2"/>`:"";
+    return `<svg viewBox="0 0 420 250" role="img" aria-label="${st.seat?"Calves resting on the middle of the plate":z?"Feet in the "+z.n+" zone":"The plate, top view"}"><g class="vp-shake" style="--vpa:${st.seat?.6:z?z.a:0};--vps:${SP[st.sp]||".12s"}">
+      <rect x="18" y="38" width="384" height="194" rx="72" fill="#9AA3AA"/><rect x="18" y="38" width="384" height="194" rx="72" fill="none" stroke="#C7CED3" stroke-width="3"/>
+      <clipPath id="vpClip${st.k||""}"><rect x="45" y="58" width="330" height="150" rx="48"/></clipPath><g clip-path="url(#vpClip${st.k||""})">${deck}</g>
+      <rect x="170" y="203" width="80" height="22" rx="11" fill="#2A2F33" stroke="#E5484D" stroke-width="2"/><circle cx="188" cy="214" r="3.5" fill="#72DCAE"/><circle cx="200" cy="214" r="3.5" fill="#E5484D"/><rect x="210" y="209" width="14" height="10" rx="2" fill="#E5484D" opacity=".7"/><rect x="228" y="209" width="14" height="10" rx="2" fill="#E5484D" opacity=".7"/>
+      ${feet}${calves}</g>${band}</svg>`}
+
+  const st=(t,d,z,sp,s,o)=>({t,d,z,sp,s,...(o||{})});
+  const SETUP=st("Set up the plate","Put it on a flat floor with room around you, and go barefoot or in socks. Press Power, use the Time buttons to set the minutes, and press Speed LOW so it starts gentle. Step on, press Start, then tap Next here.",null,null,0);
+  const EASY=(s,end)=>st(end?"Easy stand to finish":"Easy stand",end?"Back to the middle at low speed. Slow breaths in through the nose. When the timer ends, press Stop and step off slowly.":"Feet in the Walking zone, about hip-width. Knees soft, never locked, so the shake stays in your legs and not your head. Let your arms hang and breathe.","walk","Low",s);
+  const ROUT={
+    presauna:{n:"Pre-sauna shake",sub:"Warms the legs and gets blood moving, then straight into the heat",steps:[SETUP,EASY(90),
+      st("Quarter squat hold","Step out to the Jogging zone. Sit back a little, as if onto a high stool, chest tall and weight in your heels. Hold it.","jog","Medium",60),
+      st("Slow squats","Stay in Jogging. Small, slow squats: down for two counts, up for two. Stay in the top half of the squat.","jog","Medium",60),
+      st("Wide stance","Feet out to Running for the biggest movement. Stand tall with soft knees. Too much? Step back to Jogging.","run","Medium",60),
+      st("Calf raises","Back to the middle. Rise onto your toes, then lower slowly. Touch a wall or chair for balance if you need it.","walk","Medium",60),
+      st("Band rows","Grab the band handles. Pull your elbows back and squeeze your shoulder blades, then return slowly. Knees stay soft.","jog","Medium",60,{band:1}),
+      st("Band curls","Palms up, elbows by your sides. Curl the handles up toward your shoulders and lower them slowly.","jog","Medium",45,{band:1}),
+      st("Calves on the plate","Sit on the floor behind the plate and rest your calves across the middle. Lean back on your hands and let your legs go loose.","walk","Low",60,{seat:1}),
+      EASY(60,1)],done:"Drink a glass of water and head into the sauna."},
+    quick:{n:"Quick 5",sub:"Five minutes when you're short on time",steps:[SETUP,EASY(60),
+      st("Quarter squat hold","Step out to Jogging, sit back a little and hold, chest tall and weight in your heels.","jog","Medium",60),
+      st("Wide stance","Feet out to Running. Tall, soft knees. Step back to Jogging if it's too much.","run","Medium",60),
+      st("Calf raises","Back to the middle. Up onto your toes, then lower slowly.","walk","Medium",60),
+      st("Calves on the plate","Sit behind the plate, calves across the middle, and let your legs go loose.","walk","Low",60,{seat:1})],done:"Have some water, then on to the sauna."},
+    loosen:{n:"Heavy legs reset",sub:"Gentle, for sore legs or the day after a long run",steps:[SETUP,
+      st("Calves on the plate","Start seated. Calves across the middle of the plate, lean back on your hands, and let your legs go loose.","walk","Low",120,{seat:1}),
+      st("Easy stand","Stand in the middle with soft knees. Shift your weight slowly from one foot to the other.","walk","Low",90),
+      st("Gentle wide stance","Feet out to Jogging at low speed. Tall and relaxed, let your hips loosen.","jog","Low",90),
+      st("Calves on the plate","Sit back down for one more round. Point and flex your feet slowly.","walk","Low",60,{seat:1})],done:"Drink some water. Your legs should feel lighter."}};
+  const mins=r=>Math.round(r.steps.reduce((t,x)=>t+x.s,0)/60);
+  $("vpList").innerHTML=Object.entries(ROUT).map(([k,r])=>`<button type="button" data-vp="${k}"><div><b>${r.n}</b><small>${r.sub}</small></div><span>${mins(r)} min</span></button>`).join("");
+  $("vpCardArt").innerHTML=art({k:"card"});
+
+  let cur=null,key="",i=0,left=0,paused=false,tick=null,done=0,ac=null,last=0;
+  const beep=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=660;g.gain.setValueAtTime(.0001,ac.currentTime);g.gain.exponentialRampToValueAtTime(.25,ac.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.5);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.55)}catch(e){}
+    try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}};
+  const fmt=s=>{const c=Math.ceil(s);return `${Math.floor(c/60)}:${String(c%60).padStart(2,"0")}`};
+  function show(){const x=cur.steps[i],n=cur.steps.length;
+    $("vpTitle").textContent=cur.n;$("vpStepN").textContent=`Step ${i+1} of ${n}`;$("vpBar").style.width=(i/n*100)+"%";
+    $("vpArt").innerHTML=art({...x,k:"p"});$("vpStepT").textContent=x.t;$("vpStepD").textContent=x.d;
+    $("vpChips").innerHTML=(x.seat?"<span>Sitting, calves on the middle</span>":x.z?`<span>Feet: ${Z[x.z].n}</span>`:"")+(x.sp?`<span class="sp">Speed: ${x.sp}</span>`:"")+(x.band?"<span>Bands</span>":"");
+    $("vpTimer").hidden=!x.s;left=x.s;$("vpBack").disabled=i===0;$("vpNext").textContent=i===n-1?"Finish":"Next";paint()}
+  function paint(){const x=cur.steps[i];pl.classList.toggle("vp-on",!!(x.z||x.seat)&&!paused&&!!x.s);
+    if(x.s){$("vpLeft").textContent=fmt(left);$("vpRing").style.strokeDashoffset=String(339.3*(1-left/x.s))}
+    $("vpPause").textContent=paused?"Resume":"Pause";$("vpPause").disabled=!x.s}
+  function step(){const now=Date.now(),dt=(now-last)/1000;last=now;const x=cur&&cur.steps[i];if(!x||!x.s||paused)return;
+    left=Math.max(0,left-dt);done+=dt;paint();if(left<=0){beep();go(1)}}
+  function go(d){const n=cur.steps.length;if(i+d>=n)return finish();i=Math.max(0,i+d);paused=false;show()}
+  function finish(){clearInterval(tick);tick=null;pl.classList.remove("vp-on");$("vpMain").hidden=true;$("vpCtl").hidden=true;$("vpDone").hidden=false;$("vpBar").style.width="100%";
+    const m=Math.max(1,Math.round(done/60));$("vpDoneT").textContent=`${m} minute${m===1?"":"s"} on the plate. ${cur.done}`;$("vpLog").textContent=`Log ${m} minute${m===1?"":"s"}`;$("vpLog").disabled=false;$("vpMsg").textContent=""}
+  function open(k){cur=ROUT[k];if(!cur)return;key=k;i=0;done=0;paused=false;$("vpMain").hidden=false;$("vpCtl").hidden=false;$("vpDone").hidden=true;
+    pl.hidden=false;document.body.style.overflow="hidden";show();last=Date.now();clearInterval(tick);tick=setInterval(step,250)}
+  function close(){clearInterval(tick);tick=null;cur=null;pl.hidden=true;pl.classList.remove("vp-on");document.body.style.overflow=""}
+  $("vpList").addEventListener("click",e=>{const b=e.target.closest("[data-vp]");if(b)open(b.dataset.vp)});
+  document.querySelectorAll("[data-vp-open]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();open(a.dataset.vpOpen)}));
+  $("vpX").onclick=close;$("vpDoneX").onclick=close;
+  $("vpBack").onclick=()=>go(-1);$("vpNext").onclick=()=>go(1);
+  $("vpPause").onclick=()=>{paused=!paused;last=Date.now();paint()};
+  document.addEventListener("keydown",e=>{if(pl.hidden)return;if(e.key==="Escape")close();else if(e.key===" "&&!$("vpPause").disabled&&$("vpDone").hidden){e.preventDefault();$("vpPause").click()}});
+  $("vpLog").onclick=()=>{const m=Math.max(1,Math.round(done/60)),start=Date.now()-Math.round(done*1000),id="manual-vibe-"+start;
+    if(!window.PL4M_ACT)return;PL4M_ACT.add([{id,source:"manual",app:"manual",type:"vibe",name:"Vibration plate",cls:cur.n,start,sec:m*60}]);
+    let ok=false;try{ok=(JSON.parse(localStorage.getItem("pl4m-activities"))||[]).some(a=>a.id===id)}catch(e){}
+    if(ok){$("vpLog").disabled=true;$("vpMsg").textContent="Logged. Recover is checked off for today."}else{PL4M_ACT.reload();$("vpMsg").textContent="Not saved. Sign in to save sessions."}};
+  window.PL4M_VP={open,close,routines:ROUT,art};
+})();
+
 /* ---------- Pages ---------- */
 (function(){
   const GROUPS={
@@ -7349,7 +7472,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     soul:{n:"Soul",c:"#A67CF5",tag:"Grateful and connected. Slow down and reconnect.",pages:[["meditate","Meditate"],["gratitude","Gratitude"],["nature","Nature"],["grounding","Grounding"],["chakras","Chakras"],["connect","Connect"],["sky","Sky tonight"],["moon","Moon & horoscope"]]},
     track:{n:"Track",c:"#72DCAE",tag:"See how far you have come. Your history, your workouts, your dashboard, and your pressure.",pages:[["activity","Activity"],["insights","Insights"],["progress","History & streaks"],["feelings","Feelings"],["sleep","Sleep"],["pressure","Pressure"],["flare-forecast","Flare forecast","","/flare-forecast"]]}
   };
-  const DESC={insights:"Your week in one look: what your sleep, feelings, workouts, knots, pressure and flare forecasts had in common.",sleep:"Log bedtime, wake time and how you slept, see what helps or hurts your sleep, and how it lines up with the moon and pressure.",feelings:"Tap how you feel, add a note, and see a month of moods and your most common feelings.","flare-forecast":"A morning check-in that scores your flare risk green, yellow, or red, and tells you how hard to train today.",mindmap:"Your map of everything in the app. Move the bubbles, add your own thoughts, and reorganize them.",sky:"Where the Sun, Moon, and planets sit in the sky right now, calculated on your device.",moon:"The moon phase and a horoscope reflection page. A reflection tool, not a forecast.",pressure:"Your local air pressure, a live barometer, and a place to track how you feel.",sand:"See the pattern a tone would draw in sand. Play a sound and watch the grains settle.",progress:"Your daily check-offs, streaks, and the last 12 weeks at a glance.",activity:"Every workout in one place: your weekly totals, charts, and the activity sources, plus anything you add yourself.",exercises:"Today's lift, the exercise library with the body diagram, your workout log, and progression.",stretching:"Warm-ups, stretches, back and hips, rest day flow, yoga, and your band routine.",cardio:"Zone 2, intervals, runs, walks, and the Pilates Reformer.",recovery:"Your sauna routine plus massage, Theragun, fascia tool, heat, and cold.",diet:"Build every plate and fuel your training.",hydrate:"Water tips and today's glasses.",supplements:"Your daily stack.",
+  const DESC={insights:"Your week in one look: what your sleep, feelings, workouts, knots, pressure and flare forecasts had in common.",sleep:"Log bedtime, wake time and how you slept, see what helps or hurts your sleep, and how it lines up with the moon and pressure.",feelings:"Tap how you feel, add a note, and see a month of moods and your most common feelings.","flare-forecast":"A morning check-in that scores your flare risk green, yellow, or red, and tells you how hard to train today.",mindmap:"Your map of everything in the app. Move the bubbles, add your own thoughts, and reorganize them.",sky:"Where the Sun, Moon, and planets sit in the sky right now, calculated on your device.",moon:"The moon phase and a horoscope reflection page. A reflection tool, not a forecast.",pressure:"Your local air pressure, a live barometer, and a place to track how you feel.",sand:"See the pattern a tone would draw in sand. Play a sound and watch the grains settle.",progress:"Your daily check-offs, streaks, and the last 12 weeks at a glance.",activity:"Every workout in one place: your weekly totals, charts, and the activity sources, plus anything you add yourself.",exercises:"Today's lift, the exercise library with the body diagram, your workout log, and progression.",stretching:"Warm-ups, stretches, back and hips, rest day flow, yoga, and your band routine.",cardio:"Zone 2, intervals, runs, walks, and the Pilates Reformer.",recovery:"Your vibration plate and sauna routine plus massage, Theragun, fascia tool, heat, and cold.",diet:"Build every plate and fuel your training.",hydrate:"Water tips and today's glasses.",supplements:"Your daily stack.",
     breathe:"Box, 4-7-8, and Calm 5-5 with the glowing tree.",focus:"A focus timer and tips for deep work.",sound:"Guided tuning fork sessions, singing bowls, and calming sounds.",play:"Memory games: Echo and Match.",habits:"Unplug, sleep well, and clear your head.",
     meditate:"A meditation timer and gentle guidance.",gratitude:"Write three good things each day.",nature:"Simple ways to get outside.",grounding:"Barefoot time and the 5-4-3-2-1 guide.",chakras:"The seven chakras, how to nourish each one, and a crystal bowl for every one.",connect:"Ways to connect with the people in your life."};
   const EXTRA={exercises:["exercises","log","milestones","gym"]};
