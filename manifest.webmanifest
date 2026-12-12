@@ -25,6 +25,56 @@
       "purpose": "maskable"
     }
   ],
+  "shortcuts": [
+    {
+      "name": "Log a sauna session",
+      "short_name": "Sauna",
+      "url": "./?log=sauna#home",
+      "icons": [
+        {
+          "src": "shortcuts/sauna.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Log the vibration plate",
+      "short_name": "Vibration plate",
+      "url": "./?log=vibe#home",
+      "icons": [
+        {
+          "src": "shortcuts/vibe.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Log red light",
+      "short_name": "Red light",
+      "url": "./?log=redlight#home",
+      "icons": [
+        {
+          "src": "shortcuts/redlight.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Start the pre-sauna routine",
+      "short_name": "Pre-sauna",
+      "url": "./?go=presauna#recovery",
+      "icons": [
+        {
+          "src": "shortcuts/routine.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
   "share_target": {
     "action": "/share-run",
     "method": "POST",
