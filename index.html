@@ -1627,6 +1627,13 @@ input,select,textarea{background:#0C1F27!important;color:#E6F5EC!important;borde
 .dc-tile.bad .dc-front{border-color:#E5536B;background:#4A1C26;animation:dcShake .3s}@keyframes dcShake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .dc-msg{text-align:center;color:#B5CCC4;min-height:1.4em;margin:.5rem 0 0}.dc-msg b{color:var(--dq1)}
 @media (max-width:560px){.dc-grid{grid-template-columns:repeat(3,1fr)}}
+/* Suspense & Symbols: wordier cards than the decimal ones */
+.sq-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.sq-grid .dc-c{overflow-wrap:anywhere;hyphens:auto}.sq-grid .dc-tile{min-width:0;width:100%}.sq-grid .dc-tile{height:clamp(118px,17vw,140px)}.sq-grid .dc-face{font-size:clamp(.74rem,1.9vw,.9rem);line-height:1.22;padding:.35rem}
+.sq-grid .dc-front.sq-b{background:#1A2E44;border-color:#2B4C6E}.sq-grid .dc-back{font-size:1.5rem}
+@media (max-width:560px){.sq-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sq-grid .dc-tile{height:132px}.sq-grid .dc-face{font-size:.74rem}}
+.sq-fc{height:clamp(260px,52vw,320px)}.sq-fc .fc-face{font-size:clamp(1.05rem,3.4vw,1.4rem);line-height:1.35}.sq-fc .dc-c{max-width:30ch}
+.sq-fc.long{height:clamp(320px,80vw,380px)}.sq-fc.long .fc-face{font-size:clamp(.98rem,3vw,1.15rem)}.sq-fc.long .dc-c{max-width:38ch}
+.sq-choices button{font-size:1.02rem;font-weight:700;text-align:left;line-height:1.3}.sq-choices.tf button{text-align:center;font-size:1.2rem;font-weight:800}
 @media (max-width:560px){.dq-qwrap{flex-direction:column;text-align:center}.dq-ted{width:60px}.dq-choices{grid-template-columns:1fr}.dq-col{min-width:52px}}
 .hop-chars{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;margin:.2rem 0 .6rem}
 .hop-chars button{display:inline-flex;align-items:center;gap:.4rem;font:inherit;font-size:.82rem;font-weight:700;padding:.35rem .7rem;border-radius:999px;border:1.5px solid #1F3D47;background:#0F2630;color:#B5CCC4;cursor:pointer}
@@ -2833,7 +2840,7 @@ footer{padding:1.1rem 0 1.3rem}
     <div class="wrap">
       <h2>Games</h2>
       <p class="sub">Quick games that train memory and focus. A few minutes is a great mental warm-up or reset.</p>
-      <div class="breath-modes game-tabs" id="gameTabs"><button type="button" data-g="echo" aria-selected="true">Echo</button><button type="button" data-g="match" aria-selected="false">Match</button><button type="button" data-g="leaves" aria-selected="false">Leaf Catch</button><button type="button" data-g="chakra" aria-selected="false">Chakra Align</button><button type="button" data-g="hop" aria-selected="false">Hop Across</button><button type="button" data-g="fetch" aria-selected="false">Fetch with Ted</button><button type="button" data-g="water" aria-selected="false">Grow a Flower</button><button type="button" data-g="decimal" aria-selected="false">Decimal Quest</button><button type="button" data-g="cards" aria-selected="false">Decimal Cards</button></div>
+      <div class="breath-modes game-tabs" id="gameTabs"><button type="button" data-g="echo" aria-selected="true">Echo</button><button type="button" data-g="match" aria-selected="false">Match</button><button type="button" data-g="leaves" aria-selected="false">Leaf Catch</button><button type="button" data-g="chakra" aria-selected="false">Chakra Align</button><button type="button" data-g="hop" aria-selected="false">Hop Across</button><button type="button" data-g="fetch" aria-selected="false">Fetch with Ted</button><button type="button" data-g="water" aria-selected="false">Grow a Flower</button><button type="button" data-g="decimal" aria-selected="false">Decimal Quest</button><button type="button" data-g="cards" aria-selected="false">Decimal Cards</button><button type="button" data-g="story" aria-selected="false">Suspense &amp; Symbols</button></div>
       <div class="tool game" id="gameEcho">
         <h3>Echo</h3>
         <p class="g-help">Watch the pattern light up, then tap it back in the same order. Each round adds one more.</p>
@@ -2928,6 +2935,11 @@ footer{padding:1.1rem 0 1.3rem}
         <h3>Decimal Cards</h3>
         <p class="g-help">Flashcards and matching for the 5th grade decimals unit. Flip cards to practise, or find the pairs that mean the same thing.</p>
         <div id="dcRoot" class="dq"></div>
+      </div>
+      <div class="tool game dq-card" id="gameStory" hidden>
+        <h3>Suspense &amp; Symbols</h3>
+        <p class="g-help">Practice for the 8th grade Suspense &amp; Symbolism test: suspense, symbols, conflict, figurative language, point of view, Poe, gothic literature, and "The Monkey's Paw", "The Tell-Tale Heart" and "The Black Cat". Quiz like the test, flip flashcards, or match pairs.</p>
+        <div id="sqRoot" class="dq"></div>
       </div>
       <div class="tool game" id="gameWater" hidden>
         <h3>Grow a Flower</h3>
@@ -7191,6 +7203,294 @@ document.addEventListener("DOMContentLoaded",()=>{
   window.PL4M_DC={MK,deal:(t,n)=>deal(t,n),state:()=>({mode,topic,deck:deck.length,tiles:tiles.map(t=>({p:t.p,side:t.side,done:!!t.done})),moves,found})};
 })();
 
+
+/* ---------- Games > Suspense & Symbolism: test prep for "The Monkey's Paw", "The Tell-Tale Heart" and "The Black Cat" ---------- */
+(function(){
+  const root=$("sqRoot");if(!root)return;
+  const KEY="sq-progress",load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
+  let PRG=load();const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(PRG))}catch(e){}};
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+  const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  // [front, back, why]. Backs stay short so they fit a matching tile and work as quiz choices.
+  const C={
+    suspense:[
+      ["What is suspense?","Excited or anxious uncertainty about what will happen","It's the feeling that makes you need to know what happens next."],
+      ["Element of suspense: you care about the character","Reader empathy","One of the four elements: empathy, concern, impending danger, escalating tension."],
+      ["Element of suspense: you worry about what will happen to them","Reader concern","One of the four elements: empathy, concern, impending danger, escalating tension."],
+      ["Element of suspense: a threat that's getting closer","Impending danger","One of the four elements: empathy, concern, impending danger, escalating tension."],
+      ["Element of suspense: the stakes and stress keep rising","Escalating tension","One of the four elements: empathy, concern, impending danger, escalating tension."],
+      ["A hint about what will happen later","Foreshadowing","Morris warning about the paw and saying \"Better let it burn\" hints that the wishes will go wrong."],
+      ["The reader knows something a character doesn't","Dramatic irony","We know the old man's body is under the floor while the police sit and chat."],
+      ["A deadline or ticking clock","Time pressure","Pressure: the character has to act fast, so the reader feels rushed too."],
+      ["A scene stops at the most tense moment","Cliffhanger","It makes you keep reading to find out what happens."],
+      ["Going back in time to show an earlier event","Flashback","The Black Cat's narrator looks back on everything from his prison cell."],
+      ["You can't guess what will happen next","Unpredictability","When anything could happen, every moment feels risky."],
+      ["A narrator you can't fully trust","Unreliable narrator","Both Poe narrators insist they aren't mad, but their actions say otherwise."],
+      ["How fast or slow the story moves","Pacing","Short sentences and quick action speed up the story and raise the tension."]],
+    symbol:[
+      ["What is a symbol?","A concrete object that stands for an abstract idea","Concrete = you can see or touch it. Abstract = an idea or feeling."],
+      ["Concrete","Something you can see, hear or touch","A cat, a paw, an eye, a heartbeat."],
+      ["Abstract","An idea or feeling you can't touch","Guilt, fate, greed, fear."],
+      ["Clue it's a symbol: it keeps showing up","Repetition","The old man's eye is mentioned again and again."],
+      ["Clue it's a symbol: the story spends extra time on it","Importance","The author slows down to describe it in detail."],
+      ["Clue it's a symbol: it brings strong feelings","Feeling / emotion","The narrator's fear and hatred of the eye tell us it matters."],
+      ["Clue it's a symbol: it's named in the title","The title","All three titles name a symbol: the paw, the heart, the cat."],
+      ["The monkey's paw stands for","Fate, greed and temptation","The fakir made it \"to show that fate ruled people's lives.\""],
+      ["The heartbeat in The Tell-Tale Heart stands for","Guilt","He hears it getting louder until he confesses."],
+      ["The vulture eye stands for","The narrator's fear and obsession","He feels watched and judged by it, so he decides to kill the old man."],
+      ["The black cat stands for","Guilt and coming punishment","The second cat leads the police to the wife's body."],
+      ["The white patch shaped like the gallows stands for","The punishment that is coming","A gallows is where people were hanged. The narrator is executed at the end."]],
+    conflict:[
+      ["Person vs. Person","A character against another character","The Tell-Tale Heart narrator against the old man."],
+      ["Person vs. Self","A character fighting their own mind or choices","The Tell-Tale Heart narrator's guilt makes him confess."],
+      ["Person vs. Society","A character against laws, rules or a group","The Black Cat narrator against the police and the law."],
+      ["Person vs. Nature","A character against weather, animals or the wild","Lost in a storm, or chased by a wild animal."],
+      ["Internal conflict","A struggle inside a character's mind","Person vs. Self is internal."],
+      ["External conflict","A struggle against an outside force","Person vs. Person, Society and Nature are external."],
+      ["Mrs. White wants to wish Herbert back; Mr. White is afraid","Person vs. Person","Husband against wife over the second wish."],
+      ["The Black Cat narrator fights his drinking and his urge to do wrong","Person vs. Self","He blames \"the Fiend Intemperance\" and the \"spirit of perverseness.\""],
+      ["Not one of the four types on this test","Person vs. Fate","The study guide says Person vs. Fate/Other is NOT one of the four."]],
+    figlang:[
+      ["Figurative language","Words used in a special, non-literal way for effect","It makes writing more vivid and interesting."],
+      ["Simile","Compares two things using like or as","\"As slow as a turtle.\""],
+      ["Metaphor","Compares two things without like or as","\"The classroom was a zoo.\""],
+      ["Alliteration","The same beginning sound repeated in words close together","\"Big bad Bobby.\""],
+      ["Hyperbole","A huge exaggeration for effect","\"I'm so hungry I could eat a horse.\""],
+      ["Personification","Giving human traits to something not human","\"The wind whispered through the trees.\""],
+      ["Onomatopoeia","A word that sounds like the noise it names","\"Boom, buzz, sizzle.\""],
+      ["Idiom","A saying that doesn't mean what the words say","\"That test was a piece of cake.\""],
+      ["\"Her eyes were stars.\"","Metaphor","Compares without like or as."],
+      ["\"It's raining cats and dogs.\"","Idiom","It means raining hard, not actual animals."],
+      ["\"Peter Piper picked a peck of pickled peppers.\"","Alliteration","The P sound repeats."],
+      ["\"I've told you a million times!\"","Hyperbole","Nobody has really said it a million times."],
+      ["\"The old house groaned in the wind.\"","Personification","Houses can't really groan like a person."],
+      ["\"Crash! Bang! Sizzle!\"","Onomatopoeia","The words sound like the noises."],
+      ["\"a low, dull, quick sound, much such a sound as a watch makes when enveloped in cotton\"","Simile","From The Tell-Tale Heart: \"as\" compares the heartbeat to a muffled watch."]],
+    pov:[
+      ["1st person point of view","The narrator is a character and says I, me, my","The Tell-Tale Heart and The Black Cat are told in 1st person."],
+      ["3rd person objective","An outside narrator reports only what's seen and heard","Like a camera: no one's thoughts or feelings."],
+      ["3rd person limited","An outside narrator knows one character's thoughts","Clue words: he, she, they, plus one character's feelings."],
+      ["3rd person omniscient","An outside narrator knows every character's thoughts","Omniscient means all-knowing."],
+      ["Clue words for 1st person","I, me, my, we","\"True! nervous, very, very dreadfully nervous I had been and am.\""],
+      ["Clue words for 3rd person","He, she, they, the character's name","The narrator is outside the story."],
+      ["Point of view of The Tell-Tale Heart","1st person","The killer tells his own story and says \"I\"."],
+      ["Point of view of The Black Cat","1st person","The narrator writes his story from prison."],
+      ["Point of view of The Monkey's Paw","3rd person","An outside narrator tells the story of the White family."]],
+    poe:[
+      ["Poe was born","1809, in Boston","His parents were traveling actors."],
+      ["What Poe's father did","Left the family when Poe was a baby","Poe lost both parents very young."],
+      ["What happened to Poe's mother","Died of tuberculosis when he was 2","Eliza Poe died in 1811."],
+      ["Who raised Poe?","John and Frances Allan, in Richmond","They took him in but never formally adopted him. John Allan gave him little support."],
+      ["What happened to his foster mother","Frances Allan died in 1829","Another mother figure lost."],
+      ["What happened to his brother Henry","Died in 1831","Henry also died of tuberculosis."],
+      ["What happened to his wife Virginia","Died of tuberculosis in 1847","Losing her deepened the sadness in his writing."],
+      ["How these tragedies show up in his writing","Death, loss, grief and madness","His stories and poems keep coming back to death and losing loved ones."],
+      ["Poe's style","Dark and gothic, with mad or guilty narrators","Lots of dashes, exclamations and repetition, told in 1st person."],
+      ["Poe died","1849, in Baltimore, at 40","He was found delirious in someone else's clothes. No one knows exactly why he died."],
+      ["Death theory: forced to vote again and again","Cooping (voter fraud)","Gangs grabbed people, gave them alcohol and made them vote many times."],
+      ["Death theory: a disease from an animal bite","Rabies","His symptoms (confusion, shaking) fit rabies."],
+      ["Death theory: poisoned by gas from coal heat or lighting","Carbon monoxide poisoning","A common danger in homes back then."],
+      ["Death theory: his drinking","Alcohol","Even a little alcohol hit him very hard."],
+      ["Poe's most famous poem","\"The Raven\"","\"Quoth the Raven, 'Nevermore.'\""],
+      ["Poe is called the father of","The detective story","\"The Murders in the Rue Morgue\" (1841)."]],
+    paw:[
+      ["Who wrote \"The Monkey's Paw\"?","W. W. Jacobs","Published in 1902."],
+      ["The White family","Mr. White, Mrs. White and their son Herbert","They live at Laburnam Villa, a lonely, out-of-the-way house."],
+      ["Who brings the paw","Sergeant-Major Morris, back from India","An old friend of Mr. White's."],
+      ["Why the fakir put a spell on the paw","To show that fate rules people's lives","\"...and that those who interfered with it did so to their sorrow.\""],
+      ["How many wishes the paw gives","Three men, three wishes each","Morris had his three wishes and won't talk about them."],
+      ["What the first owner's third wish was","Death","That's how Morris got the paw."],
+      ["What Morris does with the paw","Throws it in the fire","Mr. White pulls it out. Morris: \"Better let it burn.\""],
+      ["The first wish","200 pounds to pay off the house","Herbert jokes about it: \"I don't see the money... and I bet I never shall.\""],
+      ["How they get the 200 pounds","Herbert is killed at work and the company pays","He's caught in the machinery at Maw and Meggins."],
+      ["The second wish","For Herbert to be alive again","Mrs. White begs for it."],
+      ["The third wish","Mr. White wishes the knocking thing away","He makes it just as Mrs. White gets the door open."],
+      ["The ending","Mrs. White opens the door to an empty road","We never see what was knocking."],
+      ["The chess game at the start foreshadows","Mr. White taking risks without thinking","He puts his king in danger, like he later does with the wishes."],
+      ["Theme of The Monkey's Paw","Be careful what you wish for","You can't change fate without paying a price."]],
+    heart:[
+      ["The narrator of The Tell-Tale Heart","Unnamed, and insists he is not mad","\"How, then, am I mad?\""],
+      ["Why he kills the old man","The old man's \"vulture eye\"","\"He had the eye of a vulture, a pale blue eye, with a film over it.\""],
+      ["Did the old man ever hurt him?","No, he says he loved the old man","\"He had never wronged me. He had never given me insult.\""],
+      ["How long he watches the old man","Seven nights at midnight","He kills him on the eighth night."],
+      ["Why he can't do it the first seven nights","The eye is always closed","It's the eye he hates, not the man."],
+      ["What wakes the old man on the eighth night?","The narrator's thumb slips on the lantern","The old man sits up and cries, \"Who's there?\""],
+      ["How he kills the old man","Pulls the heavy bed over him","Then he cuts up the body."],
+      ["Where he hides the body","Under the floorboards","He's proud there's no trace."],
+      ["Why the police come","A neighbor heard a shriek","They arrive at four in the morning."],
+      ["Where he puts his chair","Right over the body","He's so sure of himself he invites them to rest there."],
+      ["What he hears with the police","A heartbeat getting louder and louder","His guilt is getting louder."],
+      ["The ending","He confesses and tears up the floor","\"Tear up the planks! here, here! It is the beating of his hideous heart!\""],
+      ["Theme of The Tell-Tale Heart","Guilt can't stay hidden","You can't escape your conscience."]],
+    cat:[
+      ["Where the narrator of The Black Cat is","In prison, to be executed tomorrow","\"But to-morrow I die, and to-day I would unburthen my soul.\""],
+      ["The narrator as a child","Gentle and loved animals","That makes his change even more shocking."],
+      ["The first cat's name","Pluto","Named for the Roman god of the underworld."],
+      ["What his wife says about black cats","They're witches in disguise","An old superstition."],
+      ["What changes the narrator","Alcohol","He calls it \"the Fiend Intemperance.\""],
+      ["The first cruel thing he does to Pluto","Cuts out one of its eyes","With a penknife."],
+      ["What he does to Pluto next","Hangs it from a tree","He knows it's wrong and does it anyway."],
+      ["What happens the night Pluto dies","His house burns down","Only one wall is left standing."],
+      ["What appears on the wall","A giant cat with a rope around its neck","Like a mark of his crime."],
+      ["The second cat","Also missing an eye, with a white patch","He finds it at a tavern."],
+      ["The white patch slowly becomes","The shape of the gallows","A sign of the punishment to come."],
+      ["How he kills his wife","With an axe, when she stops him hurting the cat","He swings at the cat and she grabs his arm."],
+      ["Where he hides her body","Walls it up in the cellar","He's proud of his work."],
+      ["How he gets caught","He taps the wall and a cry comes from inside","The police are about to leave on the fourth day."],
+      ["The ending","The cat is on her head inside the wall","\"I had walled the monster up within the tomb!\""],
+      ["The \"spirit of perverseness\"","The urge to do wrong just because it's wrong","He blames it for hanging Pluto."],
+      ["Theme of The Black Cat","Evil you do comes back to you","Guilt and conscience catch up with him."]],
+    gothic:[
+      ["Gothic literature","Dark stories that mix horror, mystery, death and the supernatural","All three of our stories are gothic."],
+      ["Gothic element: old houses, darkness, isolation","Gloomy setting","The cold, lonely house in The Monkey's Paw; the dark cellar in The Black Cat."],
+      ["Gothic element: curses, magic, ghosts","The supernatural","The cursed monkey's paw."],
+      ["Gothic element: a mind falling apart","Madness","Both Poe narrators."],
+      ["Gothic element: graves, bodies, decay","Death","The body under the floor; the body in the wall."],
+      ["Gothic element: secrets and the unknown","Mystery and suspense","What was knocking at the Whites' door?"],
+      ["Gothic element: warning signs of what's coming","Omens","The gallows shape on the cat."],
+      ["Gothic element: intense fear, guilt or grief","Strong emotion","Mrs. White's grief; the narrator's terror of the eye."],
+      ["Which of our stories are gothic?","All three","Monkey's Paw, Tell-Tale Heart and Black Cat."]],
+    short:[
+      ["Short answer: Give a symbol from The Black Cat and back it up with evidence.","The second cat stands for the narrator's guilt. Its white patch slowly grows into the shape of \"the GALLOWS!\" and at the end its cry from inside the wall shows the police where his wife's body is."],
+      ["Short answer: Give a symbol from The Tell-Tale Heart and back it up with evidence.","The heartbeat stands for guilt. Even with the body hidden under the floor, he hears it get louder until he screams, \"It is the beating of his hideous heart!\""],
+      ["Short answer: Give a symbol from The Monkey's Paw and back it up with evidence.","The paw stands for fate and the danger of greed. The fakir made it \"to show that fate ruled people's lives,\" and every wish comes true in a terrible way: the 200 pounds is paid because Herbert dies."],
+      ["Short answer: Describe Poe's style with an example.","Poe's style is dark and gothic, with narrators who may be mad. In The Tell-Tale Heart the narrator kills an old man over his \"vulture eye\" and keeps insisting, \"How, then, am I mad?\""],
+      ["Short answer: What tragic childhood events influenced Poe's writing?","His father left, his mother died of tuberculosis when he was 2, and his foster father gave him little support. Later his foster mother, his brother Henry and his wife Virginia died too, so death and loss fill his writing."],
+      ["Short answer: Name the four elements of suspense.","Reader empathy, reader concern, impending danger and escalating tension."],
+      ["Short answer: Name 5 elements of gothic literature.","A gloomy setting, the supernatural, madness, death, and mystery and suspense. (Also: omens and strong emotion.)"],
+      ["Short answer: How do you know a story is in 1st person?","The narrator is a character in the story and uses \"I\" and \"me,\" like the narrator of The Black Cat telling his story from prison."]]};
+  // true/false, test style: [statement, true?, why, topic]
+  const TF=[["Person vs. Fate is one of the four major types of conflict.",0,"The four are Person vs. Person, Self, Society and Nature.","conflict"],
+    ["Person vs. Self is an internal conflict.",1,"It happens inside the character's mind.","conflict"],
+    ["Both Poe stories are told in first person.",1,"Both narrators say \"I\" and tell their own crimes.","pov"],
+    ["3rd person omniscient knows the thoughts of every character.",1,"Omniscient means all-knowing.","pov"],
+    ["The Monkey's Paw is told by Herbert in first person.",0,"An outside narrator tells it in 3rd person.","pov"],
+    ["A symbol is an abstract idea that stands for a concrete object.",0,"It's the other way around: a concrete object stands for an abstract idea.","symbol"],
+    ["Repetition is one clue that something is a symbol.",1,"Things that keep showing up usually matter.","symbol"],
+    ["A metaphor compares two things using like or as.",0,"That's a simile. A metaphor doesn't use like or as.","figlang"],
+    ["Alliteration repeats the same beginning sound.",1,"\"Big bad Bobby.\"","figlang"],
+    ["\"The wind whispered\" is an example of personification.",1,"Wind can't really whisper like a person.","figlang"],
+    ["Foreshadowing is a hint about what will happen later.",1,"Morris's warnings foreshadow the disaster.","suspense"],
+    ["Dramatic irony is when a character knows something the reader doesn't.",0,"It's the reader who knows something a character doesn't.","suspense"],
+    ["Poe's mother died when he was two.",1,"Eliza Poe died of tuberculosis in 1811.","poe"],
+    ["John and Frances Allan formally adopted Poe.",0,"They took him in but never adopted him.","poe"],
+    ["Poe's wife Virginia died of tuberculosis.",1,"She died in 1847.","poe"],
+    ["Doctors know exactly what killed Poe.",0,"No one knows for sure; there are many theories.","poe"],
+    ["In The Monkey's Paw, the first wish is for 200 pounds.",1,"Mr. White wishes for the money to pay off the house.","paw"],
+    ["Sergeant-Major Morris begs the Whites to keep the paw.",0,"He throws it in the fire and says, \"Better let it burn.\"","paw"],
+    ["Herbert is killed in the machinery at his work.",1,"At Maw and Meggins. The company pays 200 pounds.","paw"],
+    ["At the end, Mrs. White opens the door and sees Herbert.",0,"The road is empty. Mr. White used the third wish first.","paw"],
+    ["The Tell-Tale Heart narrator says the old man wronged him.",0,"\"He had never wronged me.\" It was only the eye.","heart"],
+    ["The narrator hides the old man's body under the floorboards.",1,"Then he puts his chair right over it.","heart"],
+    ["The police come because a neighbor heard a shriek.",1,"They arrive at four in the morning.","heart"],
+    ["The Tell-Tale Heart narrator walls the body up in the cellar.",0,"That's The Black Cat. In The Tell-Tale Heart it's under the floor.","heart"],
+    ["The first cat in The Black Cat is named Pluto.",1,"Named after the god of the underworld.","cat"],
+    ["The narrator of The Black Cat says alcohol changed him.",1,"\"The Fiend Intemperance.\"","cat"],
+    ["The white patch on the second cat turns into the shape of a heart.",0,"It becomes the shape of the gallows.","cat"],
+    ["The narrator of The Black Cat is caught because the cat cries out from the wall.",1,"He taps the wall to brag and the cat screams.","cat"],
+    ["Gothic literature is usually light and cheerful.",0,"It's dark: horror, death, mystery and the supernatural.","gothic"],
+    ["All three stories we read are examples of gothic literature.",1,"Dark settings, death, madness and the supernatural.","gothic"]];
+  const TOPICS=[["suspense","Suspense","Elements and methods","😰"],["symbol","Symbolism","Symbols and what they mean","🔑"],["conflict","Conflict","The four types","⚔️"],
+    ["figlang","Figurative language","Simile, metaphor, idiom and more","🎨"],["pov","Point of view","1st and 3rd person","👁️"],["poe","Edgar Allan Poe","His life, style and death","🪶"],
+    ["paw","The Monkey's Paw","W. W. Jacobs","🐒"],["heart","The Tell-Tale Heart","Poe","❤️"],["cat","The Black Cat","Poe","🐈‍⬛"],["gothic","Gothic literature","Elements of gothic stories","🏚️"],
+    ["short","Short answers","Practice answers with evidence","✍️"],["mix","Mix it up","Everything on the test","⭐"]];
+  const cards=t=>t==="mix"?Object.keys(C).filter(k=>k!=="short").flatMap(k=>C[k].map(c=>({t:k,f:c[0],b:c[1],w:c[2]||""}))):(C[t]||[]).map(c=>({t,f:c[0],b:c[1],w:c[2]||""}));
+  const modeTopics=m=>TOPICS.filter(x=>m==="flash"||x[0]!=="short");
+
+  let ac=null;function tone(f,d,v,w){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime+(w||0),o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v||.1,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
+  const flipS=()=>tone(660,.08,.05),yes=()=>[659,880].forEach((f,i)=>tone(f,.16,.09,i*.08)),no=()=>tone(260,.2,.06),win=()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.18,.1,i*.09));
+  const wrap=root.closest(".dq-card"),fs=on=>{wrap.classList.toggle("dq-fs",on);document.body.classList.toggle("dq-lock",on);if(on)wrap.scrollTop=0};
+  const fmt=s=>Math.floor(s/60)+":"+String(Math.round(s)%60).padStart(2,"0");
+  const tname=k=>(TOPICS.find(t=>t[0]===k)||[])[1]||"";
+  let mode="quiz",topic="";
+
+  // a flashcard deck in progress is kept, so she can stop and come back to it
+  const FKEY="sq-round",saveDeck=()=>{try{localStorage.setItem(FKEY,JSON.stringify({v:1,topic,deck,first,total,seen:[...seenIds]}))}catch(e){}},
+    loadDeck=()=>{try{const r=JSON.parse(localStorage.getItem(FKEY));return r&&r.v===1&&r.deck&&r.deck.length?r:null}catch(e){return null}},clearDeck=()=>{try{localStorage.removeItem(FKEY)}catch(e){}};
+  function home(){const b=PRG.best||{},rd=mode==="flash"?loadDeck():null;fs(false);clearInterval(tick);
+    const say={quiz:"Ten questions like the test: multiple choice and true or false. Skip any and come back to it.",flash:"Read the front, answer in your head, then tap to flip.",match:"Find the pairs that go together."}[mode];
+    root.innerHTML=`<div class="dc-home"><div class="dc-modes" role="group" aria-label="Game"><button type="button" data-m="quiz" aria-pressed="${mode==="quiz"}">📝 Quiz</button><button type="button" data-m="flash" aria-pressed="${mode==="flash"}">🃏 Flashcards</button><button type="button" data-m="match" aria-pressed="${mode==="match"}">🧩 Matching</button></div>
+      <p class="dc-say">${say}</p>
+      ${rd?`<button type="button" class="dq-resume" id="sqResume"><b>▶ Continue your deck</b><span>${tname(rd.topic)} · ${rd.total-rd.deck.length} of ${rd.total} done · ${rd.deck.length} to go</span></button>`:""}
+      ${mode==="match"?`<div class="dc-modes dc-sub" role="group" aria-label="Cards"><button type="button" data-v="up" aria-pressed="${(PRG.view||"up")==="up"}">Easy: cards face up</button><button type="button" data-v="down" aria-pressed="${PRG.view==="down"}">Memory: face down</button></div>`:""}
+      <div class="dq-skills">${modeTopics(mode).map(([k,n,ex,ic])=>{const s=b[mode+"-"+k+(mode==="match"?"-"+(PRG.view||"up"):"")];
+        return `<button type="button" class="dq-skill" data-t="${k}"><i>${ic}</i><b>${n}</b><span>${ex}</span><em>${s==null?"Not tried yet":mode==="quiz"?`Best: ${s} of 10`:mode==="flash"?`Best: ${s} first try`:`Best: ${s.m} moves · ${fmt(s.s)}`}</em></button>`}).join("")}</div></div>`;
+    root.querySelectorAll("[data-m]").forEach(x=>x.onclick=()=>{mode=x.dataset.m;home()});
+    root.querySelectorAll("[data-v]").forEach(x=>x.onclick=()=>{PRG.view=x.dataset.v;save();home()});
+    root.querySelectorAll("[data-t]").forEach(x=>x.onclick=()=>{topic=x.dataset.t;({quiz,flash,match})[mode]()});
+    if(rd)$("sqResume").onclick=()=>{topic=rd.topic;deck=rd.deck;first=rd.first;total=rd.total;seenIds=new Set(rd.seen);card()}}
+  const done=(title,score,line,nb,again)=>{win();root.innerHTML=`<div class="dq-done"><img src="ted-jump.webp" alt="" width="140"><h4>${title}</h4><p class="dq-score">${score}</p><p>${line}</p>${nb?'<p class="dq-nb">New best!</p>':""}
+      <div class="dq-acts"><button type="button" class="dq-hint" id="sqHome">Pick a topic</button><button type="button" class="dq-go" id="sqAgain">Go again</button></div></div>`;$("sqHome").onclick=home;$("sqAgain").onclick=again};
+  const best=(k,v,better)=>{const b=PRG.best=PRG.best||{},nb=b[k]==null||better(v,b[k]);if(nb)b[k]=v;save();return nb};
+
+  // ----- quiz: ten questions, about a third true/false; skipped ones come back at the end -----
+  let Q=[],qi=0,right=0,answered=false;
+  function makeQuiz(t){const pool=shuffle(cards(t)),tf=shuffle(TF.filter(x=>t==="mix"||x[3]===t)),out=[],nTF=Math.min(tf.length,3+Math.floor(Math.random()*2));
+    tf.slice(0,nTF).forEach(x=>out.push({kind:"tf",q:x[0],ok:x[1]?0:1,ch:["True","False"],w:x[2],t:x[3]}));
+    for(const c of pool){if(out.length>=10)break;const same=cards(c.t).filter(o=>o.b!==c.b&&o.f!==c.f),dis=shuffle([...new Set(same.map(o=>o.b))]).slice(0,3);if(dis.length<3)continue;
+      const ch=shuffle([c.b,...dis]);out.push({kind:"mc",q:c.f,ch,ok:ch.indexOf(c.b),w:c.w,t:c.t})}
+    return shuffle(out).slice(0,10)}
+  function quiz(){Q=makeQuiz(topic).map(x=>({...x,st:""}));qi=0;right=0;ask()}
+  function ask(){const left=Q.filter(x=>!x.st||x.st==="s");if(!left.length)return quizDone();if(Q[qi].st&&Q[qi].st!=="s")qi=Q.indexOf(left[0]);
+    const x=Q[qi];answered=false;fs(true);
+    root.innerHTML=`<div class="dc-play"><div class="dq-top"><button type="button" class="dq-back" aria-label="Back">✕</button><div class="dq-dots">${Q.map((y,i)=>`<i class="${y.st==="r"?"d":y.st==="w"?"x":y.st==="s"?"s":i===qi?"n":""}"></i>`).join("")}</div><span class="dq-st">${right} ✓</span></div>
+      <div class="dq-qwrap"><div class="dq-q"><span class="dq-unit">${x.kind==="tf"?"True or false?":"Multiple choice"}${topic==="mix"?" · "+tname(x.t):""}</span>${esc(x.q)}</div></div>
+      <div class="dq-choices sq-choices${x.kind==="tf"?" tf":""}">${x.ch.map((o,i)=>`<button type="button" data-c="${i}">${esc(o)}</button>`).join("")}</div>
+      <div class="dq-fb" id="sqFb" aria-live="polite"></div>
+      <div class="dq-acts"><button type="button" class="dq-hint dq-skip" id="sqSkip"${left.length<2?" hidden":""}>⏭ Skip for now</button><button type="button" class="dq-go" id="sqNext" hidden>Next →</button></div></div>`;
+    root.querySelector(".dq-back").onclick=home;
+    root.querySelectorAll(".sq-choices button").forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const c=+b.dataset.c,ok=c===x.ok;
+      root.querySelectorAll(".sq-choices button").forEach((e,i)=>e.classList.add(i===x.ok?"right":i===c?"wrong":"dim"));
+      x.st=ok?"r":"w";if(ok){right++;yes()}else no();
+      $("sqFb").innerHTML=ok?`<p class="dq-ok">Correct!${x.w?`<span>${esc(x.w)}</span>`:""}</p>`:`<div class="dq-why"><p class="dq-no">The answer is <b>${esc(x.ch[x.ok])}</b>.</p>${x.w?`<p>${esc(x.w)}</p>`:""}</div>`;
+      $("sqSkip").hidden=true;$("sqNext").hidden=false;$("sqNext").focus()});
+    $("sqSkip").onclick=()=>{x.st="s";const l=Q.map((y,i)=>i).filter(i=>(!Q[i].st||Q[i].st==="s")&&i!==qi);qi=l.find(i=>i>qi)??l[0];ask()};
+    $("sqNext").onclick=()=>{const l=Q.map((y,i)=>i).filter(i=>!Q[i].st||Q[i].st==="s");if(!l.length)return quizDone();qi=l.find(i=>i>qi)??l[0];ask()}}
+  function quizDone(){const nb=best("quiz-"+topic,right,(a,b)=>a>b);
+    done(right>=9?"Test ready!":right>=7?"Nice work!":"Keep practicing!",`${right} of ${Q.length}`,right===Q.length?"Perfect score!":"Try the flashcards for the ones you missed, then quiz again.",nb&&right,quiz)}
+
+  // ----- flashcards: "I knew it" clears a card, "Still learning" sends it back into the deck -----
+  let deck=[],first=0,total=0,flipped=false,seenIds=new Set();
+  function flash(){deck=shuffle(cards(topic)).slice(0,topic==="mix"?20:99).map((c,i)=>({...c,id:i}));total=deck.length;first=0;seenIds=new Set();card()}
+  function card(){if(!deck.length){clearDeck();return flashDone()}const c=deck[0],long=c.t==="short";flipped=false;saveDeck();fs(true);
+    root.innerHTML=`<div class="dc-play"><div class="dq-top"><button type="button" class="dq-back" aria-label="Save and go back">✕</button><div class="dq-dots">${Array.from({length:total},(_,i)=>`<i class="${i<total-deck.length?"d":i===total-deck.length?"n":""}"></i>`).join("")}</div><span class="dq-st">${deck.length} left</span></div>
+      <button type="button" class="fc sq-fc${long?" long":""}" id="sqFc" aria-label="Flashcard. Tap to flip."><span class="fc-in"><span class="fc-face fc-front"><small>${seenIds.has(c.id)?"Try again":long?"Say or write your answer first":topic==="mix"?tname(c.t):"What's the answer?"}</small><span class="dc-c">${esc(c.f)}</span><em>Tap to flip</em></span><span class="fc-face fc-back"><span class="dc-c">${esc(c.b)}</span>${c.w?`<small class="fc-why">${esc(c.w)}</small>`:""}</span></span></button>
+      <div class="dq-acts fc-acts" id="sqActs" hidden><button type="button" class="dq-hint" id="sqAgainC">↺ Still learning</button><button type="button" class="dq-go" id="sqGot">✓ I knew it</button></div>
+      <div class="dq-acts" id="sqPre"><button type="button" class="dq-hint dq-skip" id="sqSkipC"${deck.length<2?" hidden":""}>⏭ Skip for now</button></div></div>`;
+    root.querySelector(".dq-back").onclick=home;
+    $("sqFc").onclick=()=>{flipped=!flipped;$("sqFc").classList.toggle("flip",flipped);flipS();if(flipped){$("sqActs").hidden=false;$("sqPre").hidden=true}};
+    $("sqSkipC").onclick=()=>{deck.push(deck.shift());card()};
+    $("sqGot").onclick=()=>{if(!seenIds.has(c.id))first++;deck.shift();yes();card()};
+    $("sqAgainC").onclick=()=>{seenIds.add(c.id);deck.push(deck.shift());if(deck.length>2){const x=deck.pop();deck.splice(Math.min(deck.length,3),0,x)}no();card()}}
+  function flashDone(){const nb=best("flash-"+topic,first,(a,b)=>a>b);done("Deck done!",`${first} of ${total}`,`knew it the first time${first<total?". The rest you practiced until you got them.":"!"}`,nb&&first,flash)}
+
+  // ----- matching: six pairs with short text; face up or face down -----
+  let tiles=[],open=[],moves=0,t0=0,tick=null,lock=false,found=0,whyOf={};
+  function match(){fs(true);const down=PRG.view==="down",seen=new Set(),pairs=[];
+    for(const c of shuffle(cards(topic))){if(pairs.length>=6)break;if(c.f.length>72||c.b.length>56||seen.has(c.b)||seen.has(c.f))continue;seen.add(c.b);seen.add(c.f);pairs.push(c)}
+    whyOf={};pairs.forEach((c,i)=>whyOf[i]=c.w);const n=pairs.length;
+    tiles=shuffle(pairs.flatMap((c,i)=>[{p:i,h:c.f,side:"a"},{p:i,h:c.b,side:"b"}]));open=[];moves=0;found=0;lock=false;t0=Date.now();clearInterval(tick);
+    root.innerHTML=`<div class="dc-play"><div class="dq-top"><button type="button" class="dq-back" aria-label="Back">✕</button><span class="dc-stat" id="sqStat">0 moves · 0:00</span><span class="dq-st" id="sqFound">0 / ${n}</span></div>
+      <div class="dc-grid sq-grid${down?" down":""}">${tiles.map((t,i)=>`<button type="button" class="dc-tile" data-i="${i}"><span class="dc-tin"><span class="dc-face dc-back">📖</span><span class="dc-face dc-front sq-${t.side}"><span class="dc-c">${esc(t.h)}</span></span></span></button>`).join("")}</div>
+      <p class="dc-msg" id="sqMsg" aria-live="polite">${down?"Flip two cards. If they go together, they stay up.":"Tap a card, then tap the card that goes with it."}</p></div>`;
+    root.querySelector(".dq-back").onclick=()=>{clearInterval(tick);home()};
+    tick=setInterval(()=>{const el=$("sqStat");if(!el){clearInterval(tick);return}el.textContent=`${moves} moves · ${fmt((Date.now()-t0)/1000)}`},500);
+    root.querySelectorAll(".dc-tile").forEach(b=>b.onclick=()=>tap(+b.dataset.i,b,n))}
+  function tap(i,b,n){const t=tiles[i];if(lock||t.done||open.includes(i))return;
+    if(PRG.view==="down"){b.classList.add("show");flipS()}else b.classList.add("sel");
+    open.push(i);if(open.length<2)return;moves++;const [x,y]=open,A=tiles[x],B=tiles[y],els=open.map(k=>root.querySelector(`[data-i="${k}"]`));
+    if(A.p===B.p&&A.side!==B.side){A.done=B.done=true;found++;els.forEach(e=>{e.classList.remove("sel");e.classList.add("show","ok")});open=[];yes();$("sqFound").textContent=`${found} / ${n}`;$("sqMsg").innerHTML=`<b>Match!</b> ${esc(whyOf[A.p]||"")}`;
+      if(found===n)setTimeout(()=>{clearInterval(tick);const s=(Date.now()-t0)/1000,nb=best("match-"+topic+"-"+(PRG.view||"up"),{m:moves,s:Math.round(s)},(a,b)=>a.m<b.m||(a.m===b.m&&a.s<b.s));
+        done("All matched!",`${moves} moves`,`in ${fmt(s)}${moves===n?" · perfect, no misses!":""}`,nb,match)},700)}
+    else{lock=true;els.forEach(e=>e.classList.add("bad"));no();$("sqMsg").textContent="Not a pair. Try again!";
+      setTimeout(()=>{els.forEach(e=>{e.classList.remove("bad","sel");if(PRG.view==="down")e.classList.remove("show")});open=[];lock=false},PRG.view==="down"?1100:500)}}
+
+  window.addEventListener("pl4m-game-tab",()=>{if($("gameStory").hidden)fs(false)});window.addEventListener("pl4m-page",()=>fs(false));
+  document.addEventListener("keydown",e=>{if($("gameStory").hidden||!$("sqFc"))return;if(e.key===" "||e.key==="Enter"){if(e.target.id!=="sqFc"){e.preventDefault();$("sqFc").click()}}else if(e.key==="ArrowRight"&&flipped)$("sqGot").click();else if(e.key==="ArrowLeft"&&flipped)$("sqAgainC").click()});
+  home();
+  window.PL4M_SQ={C,TF,TOPICS,makeQuiz,cards,state:()=>({mode,topic,q:Q.length,qi,right,deck:deck.length,tiles:tiles.length,found,moves})};
+})();
 
 /* ---------- Grow a Flower: plant, water, pick, sell, and grow your land ---------- */
 (function(){
