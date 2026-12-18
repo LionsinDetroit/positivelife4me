@@ -1921,7 +1921,7 @@ section[id^="ov-"] .wrap{padding-top:0}
 @media (max-width:1000px){.plan-rest-bar{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 @media (max-width:560px){.plan-set{min-width:56px}.plan-w{width:76px}}
 /* ===== Home > Morning check-in ===== */
-.ci-card{display:flex;align-items:center;gap:1rem;margin:1rem 0 .4rem;padding:.9rem 1rem;border-radius:18px;background:linear-gradient(90deg,rgba(242,166,90,.16),rgba(114,220,174,.08));border:1px solid #2A4D57}
+.ci-card{display:flex;align-items:center;gap:.7rem;margin:.8rem 0 .4rem;padding:.5rem .6rem .5rem .7rem;border-radius:14px;background:linear-gradient(90deg,rgba(242,166,90,.16),rgba(114,220,174,.08));border:1px solid #2A4D57}
 .ci-card.done{background:rgba(114,220,174,.08)}
 .ql-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.2rem 0 .6rem}
 .ql-lab{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9FB2B7;margin-right:.2rem}
@@ -1935,10 +1935,11 @@ section[id^="ov-"] .wrap{padding-top:0}
 .ql-btns{display:flex;gap:.4rem;flex-basis:100%;justify-content:flex-end}
 .ql-btns button{font:inherit;font-weight:800;min-height:42px;padding:.4rem .9rem;border-radius:999px;border:1.5px solid rgba(255,255,255,.2);background:transparent;color:#E6F5EC;cursor:pointer}
 .ql-btns button.go{background:#72DCAE;border-color:#72DCAE;color:#06261A}
-.ci-card .ci-ic{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;background:#0F2630;color:#F2C76A}
+.ci-card .ci-ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:.95rem;background:#0F2630;color:#F2C76A}
 .ci-card.done .ci-ic{color:#72DCAE;font-weight:900}
-.ci-card>div{flex:1;min-width:0}.ci-card b{display:block;font-size:1.05rem}.ci-card small{display:block;color:var(--muted);font-size:.85rem;line-height:1.4}
-.ci-card .btn{flex:none;padding:.65rem 1.3rem}
+.ci-card>div{flex:1;min-width:0}.ci-card b{display:block;font-size:.98rem}.ci-card small{display:block;color:var(--muted);font-size:.8rem;line-height:1.35}
+.ci-card .btn{flex:none;padding:.4rem 1rem;min-height:38px}
+.ci-link{flex:none;color:#72DCAE;font-weight:800;text-decoration:none;padding:.4rem .3rem}
 .ci-card .btn-ghost{background:transparent!important;color:#E6F5EC!important;box-shadow:inset 0 0 0 2px #2A4D57!important;text-decoration:none}
 .ci-again{flex:none;border:0;background:none;color:var(--muted);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
 .ci-mcard{width:min(560px,100%)!important;max-height:92vh;overflow:auto}
@@ -1968,7 +1969,7 @@ section[id^="ov-"] .wrap{padding-top:0}
 .ci-nav{display:flex;justify-content:space-between;gap:.6rem;margin-top:1.1rem}.ci-nav .btn-ink{margin-left:auto}
 .ci-nav .btn:disabled{opacity:.45}
 #ciBack{background:transparent!important;color:var(--text)!important;box-shadow:inset 0 0 0 2px #2A4D57!important;border:0!important}
-@media (max-width:560px){.ci-faces{grid-template-columns:repeat(3,minmax(0,1fr))}.ci-faces svg{max-width:52px}.ci-score button{font-size:.7rem}.ci-card{flex-wrap:wrap}.ci-card .btn{width:100%}}
+@media (max-width:560px){.ci-faces{grid-template-columns:repeat(3,minmax(0,1fr))}.ci-faces svg{max-width:52px}.ci-score button{font-size:.7rem}}
 /* ===== Track > Insights ===== */
 .ins-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin:-.4rem 0 1rem}
 .ins-rng{margin:0!important;font-weight:700;color:var(--text)!important}
@@ -8352,8 +8353,8 @@ document.getElementById("whyTop").addEventListener("click",e=>{if(location.hash=
   function drawCard(){
     const d=doneToday(),hr=new Date().getHours();
     card.classList.toggle("done",d);
-    card.innerHTML=d?`<span class="ci-ic" aria-hidden="true">✓</span><div><b>Checked in this morning</b><small>Sleep, feeling and knots are logged. See how it fits your week.</small></div><a class="btn btn-ghost" href="#insights">Insights</a><button type="button" class="ci-again" id="ciAgain">Edit</button>`
-      :`<span class="ci-ic" aria-hidden="true">☀</span><div><b>${hr<12?"Morning check-in":"Daily check-in"}</b><small>Sleep, how you feel and any knots. About a minute, then your flare forecast.</small></div><button type="button" class="btn btn-ink" id="ciGo">Start</button>`;
+    card.innerHTML=d?`<span class="ci-ic" aria-hidden="true">✓</span><div><b>Checked in today</b></div><a class="ci-link" href="#insights">Insights</a><button type="button" class="ci-again" id="ciAgain">Edit</button>`
+      :`<span class="ci-ic" aria-hidden="true">☀</span><div><b>${hr<12?"Morning check-in":"Daily check-in"}</b><small>About a minute.</small></div><button type="button" class="btn btn-ink" id="ciGo">Start</button>`;
     const go=$("ciGo")||$("ciAgain");if(go)go.onclick=open}
 
   function open(){
