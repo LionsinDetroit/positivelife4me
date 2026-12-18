@@ -1922,9 +1922,6 @@ section[id^="ov-"] .wrap{padding-top:0}
 .ql-lab{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9FB2B7;margin-right:.2rem}
 .ql-row>button{display:inline-flex;align-items:center;gap:.5rem;font:inherit;font-weight:700;font-size:.92rem;color:#E6F5EC;background:#0F2630;border:1px solid #2A4D57;border-radius:999px;padding:.35rem .9rem .35rem .4rem;cursor:pointer;min-height:44px}
 .ql-row>button img{border-radius:9px;flex:none}.ql-row>button:hover{border-color:#72DCAE}
-.ql-row>button.ql-help{padding:.35rem .9rem;background:none;color:#9FB2B7;font-weight:600}
-.ql-helptx{flex-basis:100%;background:#0F2630;border:1px solid #2A4D57;border-radius:14px;padding:.8rem 1rem;color:#C9DCD5;font-size:.92rem}
-.ql-helptx ol{margin:.4rem 0;padding-left:1.2rem}.ql-helptx li{margin:.25rem 0}.ql-helptx p{margin:.3rem 0 0;color:#9FB2B7}
 .ql-sheet{position:fixed;left:50%;transform:translateX(-50%);bottom:max(88px,calc(env(safe-area-inset-bottom) + 80px));z-index:2900;width:min(520px,calc(100% - 24px))}
 .ql-sheet[hidden]{display:none}
 .ql-in{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1rem;background:#0F2630;color:#E6F5EC;border:1.5px solid #72DCAE;border-radius:18px;padding:.9rem 1rem;box-shadow:0 12px 40px rgba(0,0,0,.45)}
@@ -2359,8 +2356,6 @@ footer{padding:1.1rem 0 1.3rem}
         <button type="button" data-ql="sauna"><img src="shortcuts/sauna.png" alt="" width="28" height="28">Sauna</button>
         <button type="button" data-ql="vibe"><img src="shortcuts/vibe.png" alt="" width="28" height="28">Vibration plate</button>
         <button type="button" data-ql="redlight"><img src="shortcuts/redlight.png" alt="" width="28" height="28">Red light</button>
-        <button type="button" class="ql-help" data-ql-help aria-controls="qlHelp">📲 Put these on my phone</button>
-        <div class="ql-helptx" id="qlHelp" hidden><b>Make them home screen buttons</b><ol><li>Install the app: in Chrome or Samsung Internet, open the menu and tap <i>Add to Home screen</i> or <i>Install app</i>.</li><li>Press and hold the positiveLife4me icon. Sauna, Vibration plate and Red light pop up.</li><li>Drag any of them onto your home screen. Each one becomes its own button that logs with one tap.</li></ol><p>Already installed? Close and reopen the app once so it picks up the new buttons.</p></div>
       </div>
       <div class="ad-hero">
         <svg class="ad-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
@@ -7817,7 +7812,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     else setMin(cur.min+(+a))});
   const go=k=>{location.hash="#recovery";setTimeout(()=>{if(window.PL4M_VP)PL4M_VP.open(k)},250)};
   row.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-    if(b.dataset.ql)log(b.dataset.ql);else if(b.dataset.qlGo)go(b.dataset.qlGo);else if(b.dataset.qlHelp!==undefined)$("qlHelp").hidden=!$("qlHelp").hidden});
+    if(b.dataset.ql)log(b.dataset.ql);else if(b.dataset.qlGo)go(b.dataset.qlGo)});
   // home-screen buttons open ?log=sauna (older ones may open ?go=presauna): log it on the Activity page, then tidy the address so a reload doesn't log again
   const P=new URLSearchParams(location.search),lg=P.get("log"),gg=P.get("go");
   if(lg||gg){P.delete("log");P.delete("go");const qs=P.toString();history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")+(gg?"#recovery":"#activity"));
