@@ -29,7 +29,7 @@
     {
       "name": "Log a sauna session",
       "short_name": "Sauna",
-      "url": "./?log=sauna#home",
+      "url": "./?log=sauna#activity",
       "icons": [
         {
           "src": "shortcuts/sauna.png",
@@ -41,7 +41,7 @@
     {
       "name": "Log the vibration plate",
       "short_name": "Vibration plate",
-      "url": "./?log=vibe#home",
+      "url": "./?log=vibe#activity",
       "icons": [
         {
           "src": "shortcuts/vibe.png",
@@ -53,7 +53,7 @@
     {
       "name": "Log red light",
       "short_name": "Red light",
-      "url": "./?log=redlight#home",
+      "url": "./?log=redlight#activity",
       "icons": [
         {
           "src": "shortcuts/redlight.png",
