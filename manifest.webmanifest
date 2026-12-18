@@ -61,18 +61,6 @@
           "type": "image/png"
         }
       ]
-    },
-    {
-      "name": "Start the pre-sauna routine",
-      "short_name": "Pre-sauna",
-      "url": "./?go=presauna#recovery",
-      "icons": [
-        {
-          "src": "shortcuts/routine.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
     }
   ],
   "share_target": {

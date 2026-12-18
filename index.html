@@ -2359,9 +2359,8 @@ footer{padding:1.1rem 0 1.3rem}
         <button type="button" data-ql="sauna"><img src="shortcuts/sauna.png" alt="" width="28" height="28">Sauna</button>
         <button type="button" data-ql="vibe"><img src="shortcuts/vibe.png" alt="" width="28" height="28">Vibration plate</button>
         <button type="button" data-ql="redlight"><img src="shortcuts/redlight.png" alt="" width="28" height="28">Red light</button>
-        <button type="button" data-ql-go="presauna"><img src="shortcuts/routine.png" alt="" width="28" height="28">Pre-sauna routine</button>
         <button type="button" class="ql-help" data-ql-help aria-controls="qlHelp">📲 Put these on my phone</button>
-        <div class="ql-helptx" id="qlHelp" hidden><b>Make them home screen buttons</b><ol><li>Install the app: in Chrome or Samsung Internet, open the menu and tap <i>Add to Home screen</i> or <i>Install app</i>.</li><li>Press and hold the positiveLife4me icon. Sauna, Vibration plate, Red light and Pre-sauna routine pop up.</li><li>Drag any of them onto your home screen. Each one becomes its own button that logs with one tap.</li></ol><p>Already installed? Close and reopen the app once so it picks up the new buttons.</p></div>
+        <div class="ql-helptx" id="qlHelp" hidden><b>Make them home screen buttons</b><ol><li>Install the app: in Chrome or Samsung Internet, open the menu and tap <i>Add to Home screen</i> or <i>Install app</i>.</li><li>Press and hold the positiveLife4me icon. Sauna, Vibration plate and Red light pop up.</li><li>Drag any of them onto your home screen. Each one becomes its own button that logs with one tap.</li></ol><p>Already installed? Close and reopen the app once so it picks up the new buttons.</p></div>
       </div>
       <div class="ad-hero">
         <svg class="ad-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
@@ -7819,7 +7818,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   const go=k=>{location.hash="#recovery";setTimeout(()=>{if(window.PL4M_VP)PL4M_VP.open(k)},250)};
   row.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
     if(b.dataset.ql)log(b.dataset.ql);else if(b.dataset.qlGo)go(b.dataset.qlGo);else if(b.dataset.qlHelp!==undefined)$("qlHelp").hidden=!$("qlHelp").hidden});
-  // home-screen buttons open ?log=sauna (or ?go=presauna): log it on the Activity page, then tidy the address so a reload doesn't log again
+  // home-screen buttons open ?log=sauna (older ones may open ?go=presauna): log it on the Activity page, then tidy the address so a reload doesn't log again
   const P=new URLSearchParams(location.search),lg=P.get("log"),gg=P.get("go");
   if(lg||gg){P.delete("log");P.delete("go");const qs=P.toString();history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")+(gg?"#recovery":"#activity"));
     setTimeout(()=>{if(Q[lg])log(lg);else if(gg&&window.PL4M_VP&&PL4M_VP.routines[gg])go(gg)},400)}
