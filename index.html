@@ -963,8 +963,6 @@ footer{background:#0C2A33!important;color:#E6F5EC;border-top:1px solid #2A4D57!i
 .sr-card input,.sr-card select{font:inherit;padding:.55rem .6rem;border-radius:10px;border:1.5px solid var(--line);width:100%}
 .sr-src{display:flex;gap:.5rem;flex-wrap:wrap}.sr-src .btn{flex:1;min-width:140px;padding:.55rem .8rem;font-size:.9rem}
 .sr-found{margin:0;color:var(--muted);font-size:.9rem}.sr-found b{color:var(--text)}.sr-link{font-weight:700;font-size:.9rem;color:#5BA3D9}
-.sr-top{display:flex;align-items:center;gap:.8rem;width:100%;text-align:left;font:inherit;color:inherit;background:linear-gradient(90deg,rgba(29,111,184,.28),rgba(29,111,184,.1));border:1.5px solid rgba(91,163,217,.55);border-radius:16px;padding:.75rem 1rem;margin:0 0 1rem;cursor:pointer}
-.sr-top:hover{border-color:#5BA3D9}.sr-top .sr-ic{font-size:1.5rem}.sr-top b{display:block;font-size:1rem}.sr-top small{display:block;color:var(--muted);font-size:.82rem;margin-top:.1rem}.sr-top i{margin-left:auto;font-style:normal;font-weight:800;color:#5BA3D9}
 .sr-nav{display:flex;gap:.6rem;justify-content:flex-end;align-items:center}.sr-cancel{font:inherit;font-weight:700;background:none;border:0;color:var(--muted);padding:.6rem .9rem;cursor:pointer}.sr-paste{margin-top:.5rem}
 .modal-x{position:absolute;top:.8rem;right:.8rem;border:0;background:none;font-size:1.1rem;color:var(--muted);cursor:pointer;padding:.3rem .5rem;border-radius:8px}
 .si-users{justify-content:flex-start;margin:.6rem 0 1rem}
@@ -2354,9 +2352,10 @@ footer{padding:1.1rem 0 1.3rem}
         <div class="ad-seg" role="group" aria-label="Range"><button type="button" id="rgMonth" aria-pressed="true">Month</button><button type="button" id="rgAll" aria-pressed="false">All time</button></div>
         <div class="ad-mnav"><button type="button" id="rgPrev" aria-label="Previous month">‹</button><b id="rgLabel"></b><button type="button" id="rgNext" aria-label="Next month">›</button></div>
       </div>
-      <button type="button" class="sr-top" data-srpaste><span class="sr-ic" aria-hidden="true">🏃</span><span><b>Log a MapMyRun run</b><small>Share the run to positiveLife4me, or take a screenshot of it in MapMyRun and tap here.</small></span><i aria-hidden="true">→</i></button>
       <div class="ql-row" id="qlRow" aria-label="Quick log">
         <span class="ql-lab">Quick log</span>
+        <button type="button" data-srpaste title="Share the run to positiveLife4me, or pick a screenshot of it from MapMyRun"><img src="shortcuts/run.png" alt="" width="28" height="28">Log a run</button>
+        <button type="button" data-scan="upload" title="Pick a photo of your lifting logbook page"><img src="shortcuts/lift.png" alt="" width="28" height="28">Lifting photo</button>
         <button type="button" data-ql="sauna"><img src="shortcuts/sauna.png" alt="" width="28" height="28">Sauna</button>
         <button type="button" data-ql="vibe"><img src="shortcuts/vibe.png" alt="" width="28" height="28">Vibration plate</button>
         <button type="button" data-ql="redlight"><img src="shortcuts/redlight.png" alt="" width="28" height="28">Red light</button>
@@ -4889,7 +4888,7 @@ A.forEach(a=>{if(!a.edited&&a.source!=="manual"&&a.type==="strength"&&/^(morning
     else{html=src.k==="lifting"?liftPage():srcPage(src);title=src.n}
     root.innerHTML=html;document.title=title+" | Positive Life 4 Me"}
   const goAct=fn=>{location.hash="#activity";setTimeout(fn,150)};
-  const CTA={scan:()=>{const b=document.querySelector("#activity [data-scan]");if(b)b.click()},lift:()=>{location.hash="#exercises"},lifting:()=>{location.hash="#track/lifting"},activity:()=>{location.hash="#activity"},
+  const CTA={scan:()=>{const b=document.querySelector('#activity [data-scan]:not([data-scan="upload"])');if(b)b.click()},lift:()=>{location.hash="#exercises"},lifting:()=>{location.hash="#track/lifting"},activity:()=>{location.hash="#activity"},
     pelo:()=>{const f=$("peloFile");if(f)f.click()},sync:()=>{if(window.PL4M_SYNC)PL4M_SYNC.sync();goAct(()=>{const s=$("srcStrava");if(s)s.closest(".src").scrollIntoView({behavior:"smooth",block:"center"})})},
     meditate:()=>{location.hash="#meditate"},lengthen:()=>{location.hash="#stretching"},vibe:()=>{location.hash="#recovery";setTimeout(()=>{const c=$("vpCard");if(c)c.scrollIntoView({behavior:"smooth",block:"center"})},200)}};
   root.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const [k,v]=b.dataset.act.split(/:(.*)/s);
